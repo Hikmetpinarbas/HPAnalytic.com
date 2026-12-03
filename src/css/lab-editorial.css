@@ -1,0 +1,267 @@
+/* ═══════════════════════════════════════════════════════════════
+   DATA LAB — EDITORYAL KATMAN
+   Saha merkezli bölüm (chapter) kompozisyonu.
+   base.css'ten sonra yüklenir; dashboard kutu görünümünü kaldırır.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Bölüm indeksi ─────────────────────────────────────────────── */
+.lab-index-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding: 0 var(--gutter);
+  margin-bottom: 12px;
+}
+
+.lab-index {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 0 var(--gutter);
+}
+
+.lab-chapter {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  text-align: left;
+  min-height: 44px;
+  padding: 18px 16px 16px;
+  cursor: pointer;
+  color: var(--ink-soft);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.25s, color 0.25s;
+}
+.lab-chapter:last-child { border-right: none; }
+
+.lab-chapter::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 2px;
+  width: 100%;
+  background: var(--neon);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.35s;
+  opacity: 0;
+}
+
+.lab-chapter:hover { background: var(--bg-elev); color: var(--ink); }
+.lab-chapter.is-active { color: var(--ink); }
+.lab-chapter.is-active::after { transform: scaleX(1); opacity: 1; }
+
+.lc-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--ink-faint);
+  transition: color 0.25s;
+}
+.lab-chapter:hover .lc-num { color: var(--orange); }
+.lab-chapter.is-active .lc-num { color: var(--neon); }
+
+.lc-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.lc-title {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: inherit;
+  white-space: nowrap;
+}
+.lc-desc {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.lab-chapter:focus-visible,
+.lab-footnote .lf-link:focus-visible {
+  outline: 2px solid var(--neon);
+  outline-offset: 3px;
+}
+
+/* ── Bölüm başlığı — tenebrizm: büyük sayı, küçük serif ────────── */
+.lab-chapter-head {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 40px var(--gutter) 28px;
+  position: relative;
+}
+.lch-num {
+  font-family: var(--serif);
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  color: var(--line-bright);
+  user-select: none;
+}
+.lch-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(26px, 4vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0;
+}
+.lch-lede {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 8px 0 0;
+  max-width: 560px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lab-chapter-head.is-entering .lch-text {
+    animation: labHeadRise 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+  .lab-chapter-head.is-entering .lch-num {
+    animation: labNumFade 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+  @keyframes labHeadRise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes labNumFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+/* ── Saha — kutusuz, tam genişlik ──────────────────────────────── */
+.lab-stage {
+  padding: 0 var(--gutter);
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+
+.lab-panel { background: transparent; border: none; }
+.lab-panel:not(.active) { display: none !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lab-panel.active { animation: labPanelIn 0.5s cubic-bezier(0.2, 0.9, 0.3, 1); }
+  @keyframes labPanelIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* ── Editoryal dipnot: makaleye doğal geçiş ────────────────────── */
+.lab-footnote {
+  margin: 48px var(--gutter) 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.lf-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.lf-link {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(18px, 2.6vw, 24px);
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s, border-color 0.25s;
+}
+.lf-link:hover { color: var(--neon); border-bottom-color: var(--neon); }
+.lf-arrow {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 0.7em;
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lf-link:hover .lf-arrow { transform: translateX(6px); }
+}
+
+/* ── Hero meta ─────────────────────────────────────────────────── */
+.lab-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 32px 0 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.lab-meta span {
+  padding: 6px 18px;
+  border-left: 1px solid var(--line);
+}
+.lab-meta span:first-child { border-left: none; padding-left: 0; }
+
+/* ── Mobil öncelikli dokunmatik rail ───────────────────────────── */
+@media (max-width: 899px) {
+  .lab-index {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .lab-index::-webkit-scrollbar { display: none; }
+  .lab-chapter {
+    flex: 0 0 auto;
+    min-width: 172px;
+    min-height: 64px;
+    scroll-snap-align: start;
+    border-right: 1px solid var(--line);
+    padding: 16px 18px;
+  }
+  .lab-chapter-head {
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 28px;
+  }
+  .lch-num { font-size: 40px; }
+  .lab-footnote { margin-top: 36px; }
+}
+
+@media (max-width: 639px) {
+  .lab-index-label { margin-bottom: 8px; }
+  .lch-title { font-size: 26px; }
+  .lch-lede { font-size: 14px; }
+}
+
+/* ── Işık tema ─────────────────────────────────────────────────── */
+[data-theme="light"] .lab-chapter:hover { background: var(--bg-elev); }
+[data-theme="light"] .lch-num { color: var(--line-bright); }
+[data-theme="light"] .lab-footnote { border-top-color: var(--line); }
+[data-theme="light"] .lf-link { color: var(--ink); }
+[data-theme="light"] .lf-link:hover { color: var(--neon); }
