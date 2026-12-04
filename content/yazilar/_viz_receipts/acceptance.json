@@ -1,0 +1,5 @@
+{
+  "schema": "HPANALYTIC_VIZ_ACCEPTANCE_RECEIPTS_v1",
+  "note": "Bağımsız kabul makbuzu: üreticinin accepted beyanı yetmez; her asset_id için accepted_by, source_sha256 ve asset_sha256 burada bağımsız olarak kaydedilir.",
+  "receipts": {}
+}
