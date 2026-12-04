@@ -2,10 +2,20 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync, cpSync } from 'nod
 import { resolve } from 'node:path';
 import { marked } from 'marked';
 import * as esbuild from 'esbuild';
-import { parseVisualMeta, validateVisualMeta, buildVisualFigure, buildVisualBlockedComment } from './viz-embed-contract.mjs';
+import { renderVisualBlock } from './viz-embed-contract.mjs';
 
 const SRC = resolve('content/yazilar');
 const OUT = resolve('public/yazi');
+const VIZ_RECEIPTS_PATH = resolve('content/yazilar/_viz_receipts/acceptance.json');
+
+function loadVizReceipts() {
+  try { return JSON.parse(readFileSync(VIZ_RECEIPTS_PATH, 'utf8')); } catch { return null; }
+}
+const vizReceipts = loadVizReceipts();
+const vizDeps = {
+  readFile: (p) => { try { return readFileSync(resolve(p)); } catch { return null; } },
+  receipts: vizReceipts,
+};
 mkdirSync(OUT, { recursive: true });
 const semanticSource = resolve('_hazine/veri_beyni/HP_SEMANTIC_DATA_INTELLIGENCE');
 const semanticPublic = resolve('public/hazine/veri_beyni/HP_SEMANTIC_DATA_INTELLIGENCE');
@@ -342,7 +352,7 @@ html{opacity:1;transition:opacity .22s cubic-bezier(.2,.9,.3,1)}html.page-leavin
 `;
 
 
-function processBlocks(md) {
+function processBlocks(md, opts = {}) {
   let out = md;
   // Stat: :::stat VALUE|LABEL|SUB (satır içi, 1-N satır)
   out = out.replace(/^:::stat\s+([^|\n]+)\|([^|\n]+)\|([^\n]+)$/gm, (m, val, label, sub) =>
@@ -368,24 +378,9 @@ function processBlocks(md) {
   // Chart
   out = out.replace(/:::chart\s+([^|]+)\|([^|]+)\|([^\n]+)\n([\s\S]*?)\n:::/g, (m, type, title, note, body) =>
     `<div class="blk-chart"><div class="bc-head"><span class="bc-type">${type.trim()}</span><span class="bc-title">${title.trim()}</span></div><div class="bc-body">${body.trim()}</div><div class="bc-note">${note.trim()}</div></div>`);
-  // Visual (opsiyonel meta sözleşmesi: meta: {...} satırı varsa kabul kontrolü yapılır)
-  out = out.replace(/:::visual\s*\[([^\]]+)\]\s*\|\s*([^|]+?)\s*\|\s*([^\n]+?)\s*\n(?:([\s\S]*?)\n)?:::?/g, (m, type, title, note, body) => {
-    const parsed = parseVisualMeta(body);
-    if (!parsed.found) {
-      return `<figure class="blk-visual" data-visual="${type.trim()}"><figcaption class="bv-title">${title.trim()}</figcaption><div class="bv-body" data-visual-body="${type.trim()}"></div><div class="bv-note">${note.trim()}</div></figure>`;
-    }
-    if (parsed.parseError) {
-      const invalid = { asset_id: 'bilinmiyor', acceptance_status: 'meta-parse-hatasi' };
-      console.warn('⚠ Görsel meta JSON hatası, makaleye alınmadı: ' + type.trim() + ' (' + parsed.parseError + ')');
-      return buildVisualBlockedComment(invalid, ['meta JSON çözümlenemedi: ' + parsed.parseError]);
-    }
-    const verdict = validateVisualMeta(parsed.meta);
-    if (!verdict.accepted) {
-      console.warn('⚠ Kabul edilmemiş/geçersiz görsel makaleye alınmadı: ' + (parsed.meta.asset_id || '?') + ' (' + verdict.errors.join('; ') + ')');
-      return buildVisualBlockedComment(parsed.meta, verdict.errors);
-    }
-    return buildVisualFigure(type.trim(), title.trim(), note.trim(), parsed.meta);
-  });
+  // Visual (opsiyonel meta sözleşmesi: fiziksel özet + bağımsız kabul makbuzu doğrulaması)
+  out = out.replace(/:::visual\s*\[([^\]]+)\]\s*\|\s*([^|]+?)\s*\|\s*([^\n]+?)\s*\n((?:(?!:::)[^\n]*\n)*):::?/g, (m, type, title, note, body) =>
+    renderVisualBlock(type.trim(), title.trim(), note.trim(), body, opts, vizDeps));
   out = out.replace(/:::image\s+([^|]+)\|([^|]+)\|([^\n]+)/g, (m, src, alt, cap) =>
     `<figure class="blk-image"><img src="${src.trim()}" alt="${alt.trim()}" loading="lazy"><figcaption>${cap.trim()}</figcaption></figure>`);
   // Compare
@@ -505,7 +500,8 @@ for (const file of files) {
   const parsedRead = Number(meta.read);
   const read = Number.isFinite(parsedRead) && parsedRead > 0 ? parsedRead : Math.max(1, Math.ceil(m[2].split(/\s+/).length / 200));
   const sourceBody = m[2].trim();
-  const article = { slug, title: resolveTitle(meta, sourceBody, file), type: meta.type || 'articles', excerpt: meta.excerpt || '', date: meta.date || '', read, source: meta.source || '', portrait, portrait_credit, body: sourceBody.replace(/^#\s+.*$/m, '').trim() };
+  const vizContractRequired = meta.viz_contract_required === 'true' || meta.viz_contract === 'required';
+  const article = { slug, title: resolveTitle(meta, sourceBody, file), type: meta.type || 'articles', excerpt: meta.excerpt || '', date: meta.date || '', read, source: meta.source || '', portrait, portrait_credit, vizContractRequired, body: sourceBody.replace(/^#\s+.*$/m, '').trim() };
   const previous = selectedSources.get(slug);
   if (previous) {
     // The slug-named Markdown is canonical. Never allow a second filename
@@ -532,7 +528,7 @@ for (const a of all) {
     related.push(...extra);
   }
   const relatedData = related.map(r => ({ slug: r.slug, title: r.title, typeLabel: TYPE_LABEL[r.type] || 'Yazı' }));
-  const bodyHtml = marked.parse(processBlocks(a.body));
+  const bodyHtml = marked.parse(processBlocks(a.body, { requireContract: a.vizContractRequired }));
   const out = page({ portrait: a.portrait, portrait_credit: a.portrait_credit, title: a.title, bodyHtml, type: a.type, typeLabel, typeColor, date: a.date, read: a.read, excerpt: a.excerpt, source: a.source, related: relatedData });
   writeFileSync(resolve(OUT, a.slug + '.html'), out, 'utf-8');
   console.log('✓ ' + a.slug + ' · ' + out.length + ' bytes');

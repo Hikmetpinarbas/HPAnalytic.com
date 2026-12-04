@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseVisualMeta, validateVisualMeta, isVisualAccepted, buildVisualFigure, buildVisualBlockedComment, VIZ_EMBED_FIELDS } from '../scripts/viz-embed-contract.mjs';
+import { createHash } from 'node:crypto';
+import { parseVisualMeta, validateVisualMeta, isVisualAccepted, buildVisualFigure, buildVisualBlockedComment, VIZ_EMBED_FIELDS, verifyPhysicalDigests, verifyAcceptanceReceipt, renderVisualBlock, sha256Hex } from '../scripts/viz-embed-contract.mjs';
 
 const ACCEPTED = {
   asset_id: 'viz-gs-stuttgart-passnet-001',
@@ -15,7 +16,7 @@ const ACCEPTED = {
   acceptance_status: 'accepted',
 };
 
-const VISUAL_RE = /:::visual\s*\[([^\]]+)\]\s*\|\s*([^|]+?)\s*\|\s*([^\n]+?)\s*\n(?:([\s\S]*?)\n)?:::?/g;
+const VISUAL_RE = /:::visual\s*\[([^\]]+)\]\s*\|\s*([^|]+?)\s*\|\s*([^\n]+?)\s*\n((?:(?!:::)[^\n]*\n)*):::?/g;
 
 function render(md) {
   return md.replace(VISUAL_RE, (m, type, title, note, body) => {
@@ -27,6 +28,15 @@ function render(md) {
     return buildVisualFigure(type, title, note, parsed.meta);
   });
 }
+
+test('REGRESYON: çok bloklu eski makalede tüm :::visual blokları eşleşiyor', () => {
+  const multi = ':::visual [a] | A | 1.\n:::\n\nmetin\n\n:::visual [b] | B | 2.\nmeta: {"x":1}\n:::\n\n:::visual [c] | C | 3.\n:::';
+  const matches = [...multi.matchAll(VISUAL_RE)];
+  assert.equal(matches.length, 3);
+  assert.equal(parseVisualMeta(matches[0][4]).found, false);
+  assert.equal(parseVisualMeta(matches[1][4]).found, true);
+  assert.equal(parseVisualMeta(matches[2][4]).found, false);
+});
 
 test('sözleşme tam alan listesini tanımlıyor', () => {
   assert.deepEqual(VIZ_EMBED_FIELDS, ['asset_id', 'match_id', 'source_sha256', 'asset_sha256', 'paragraph_id', 'claim_id', 'caption', 'alt_text', 'aspect_ratio', 'acceptance_status']);
@@ -110,4 +120,56 @@ test('NEGATİF: engellenen görsel için HTML yorum çıktısı nedenleri taşı
   const comment = buildVisualBlockedComment({ asset_id: 'viz-x', acceptance_status: 'rejected' }, ['acceptance_status: "rejected" kabul edilmedi']);
   assert.match(comment, /asset_id=viz-x/);
   assert.match(comment, /acceptance_status=rejected/);
+});
+
+const REAL_SOURCE = 'kaynak veri: gs-stuttgart olay akışı v3';
+const REAL_ASSET = '{"pass_network":true}';
+const VERIFY_META = () => ({
+  ...ACCEPTED,
+  source_path: 'veri/kaynak.csv',
+  asset_path: 'varlik/gorsel.json',
+  source_sha256: sha256Hex(REAL_SOURCE),
+  asset_sha256: sha256Hex(REAL_ASSET),
+});
+const VERIFY_DEPS = () => ({
+  readFile: (p) => p === 'veri/kaynak.csv' ? Buffer.from(REAL_SOURCE) : p === 'varlik/gorsel.json' ? Buffer.from(REAL_ASSET) : null,
+  receipts: { receipts: { [ACCEPTED.asset_id]: { acceptance_status: 'accepted', accepted_by: 'bağımsız QA', source_sha256: sha256Hex(REAL_SOURCE), asset_sha256: sha256Hex(REAL_ASSET) } } },
+});
+
+test('NEGATİF: geçerli SHA biçimi fakat yanlış dosya özeti kabulü engelliyor', () => {
+  const meta = VERIFY_META();
+  meta.source_sha256 = 'c'.repeat(64);
+  const verdict = verifyPhysicalDigests(meta, VERIFY_DEPS().readFile);
+  assert.equal(verdict.ok, false);
+  assert.ok(verdict.errors.some(e => e.startsWith('source_sha256:') && e.includes('eşleşmiyor')));
+  const missing = verifyPhysicalDigests({ ...VERIFY_META(), asset_path: 'varlik/yok.json' }, VERIFY_DEPS().readFile);
+  assert.ok(missing.errors.some(e => e.includes('dosya bulunamadı')));
+  const blocked = renderVisualBlock('pass-network', 'T', 'N', 'meta: ' + JSON.stringify(meta) + '\n', {}, VERIFY_DEPS());
+  assert.doesNotMatch(blocked, /blk-visual/);
+  assert.match(blocked, /hpa-viz-blocked/);
+});
+
+test('NEGATİF: accepted beyanı fakat bağımsız kabul makbuzu yok', () => {
+  const meta = VERIFY_META();
+  assert.equal(validateVisualMeta(meta).accepted, true);
+  const noManifest = verifyAcceptanceReceipt(meta, null);
+  assert.equal(noManifest.ok, false);
+  assert.ok(noManifest.errors[0].includes('makbuz'));
+  const missing = verifyAcceptanceReceipt(meta, { receipts: {} });
+  assert.ok(missing.errors[0].includes('bağımsız makbuz yok'));
+  const unsigned = { receipts: { [meta.asset_id]: { acceptance_status: 'accepted', source_sha256: meta.source_sha256, asset_sha256: meta.asset_sha256 } } };
+  assert.ok(verifyAcceptanceReceipt(meta, unsigned).errors.some(e => e.includes('accepted_by')));
+  const blocked = renderVisualBlock('pass-network', 'T', 'N', 'meta: ' + JSON.stringify(meta) + '\n', {}, { ...VERIFY_DEPS(), receipts: null });
+  assert.doesNotMatch(blocked, /blk-visual/);
+  assert.match(blocked, /hpa-viz-blocked/);
+});
+
+test('NEGATİF: yeni makalede meta bilgisi olmayan görsel yayınlanmıyor', () => {
+  const blocked = renderVisualBlock('pass-network', 'Pas Ağı', 'Not.', '', { requireContract: true }, VERIFY_DEPS());
+  assert.doesNotMatch(blocked, /blk-visual/);
+  assert.match(blocked, /hpa-viz-blocked/);
+  assert.match(blocked, /meta yok: kabul sözleşmesi zorunlu/);
+  const fullChain = renderVisualBlock('pass-network', 'Pas Ağı', 'Not.', 'meta: ' + JSON.stringify(VERIFY_META()) + '\n', { requireContract: true }, VERIFY_DEPS());
+  assert.match(fullChain, /blk-visual/);
+  assert.match(fullChain, /data-viz-accepted="true"/);
 });
