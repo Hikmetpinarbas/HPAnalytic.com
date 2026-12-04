@@ -111,6 +111,12 @@ document.addEventListener('DOMContentLoaded', () => {
   targets.forEach((el, i) => {
     const type = el.dataset.visualBody;
     const renderer = VIZ_REGISTRY[type];
+    const figure = el.closest('figure');
+    if (figure && figure.dataset.vizAssetId && figure.dataset.vizAccepted !== 'true') {
+      el.classList.remove('viz-loading');
+      el.innerHTML = `<div class="viz-error">GÖRSEL ONAYLI DEĞİL · ${figure.dataset.vizAssetId || ''} · durum: ${figure.dataset.vizAcceptanceStatus || 'bilinmiyor'}</div>`;
+      return;
+    }
     el.classList.add('viz-loading');
 
     const observer = new IntersectionObserver(

@@ -2,6 +2,7 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync, cpSync } from 'nod
 import { resolve } from 'node:path';
 import { marked } from 'marked';
 import * as esbuild from 'esbuild';
+import { parseVisualMeta, validateVisualMeta, buildVisualFigure, buildVisualBlockedComment } from './viz-embed-contract.mjs';
 
 const SRC = resolve('content/yazilar');
 const OUT = resolve('public/yazi');
@@ -367,9 +368,24 @@ function processBlocks(md) {
   // Chart
   out = out.replace(/:::chart\s+([^|]+)\|([^|]+)\|([^\n]+)\n([\s\S]*?)\n:::/g, (m, type, title, note, body) =>
     `<div class="blk-chart"><div class="bc-head"><span class="bc-type">${type.trim()}</span><span class="bc-title">${title.trim()}</span></div><div class="bc-body">${body.trim()}</div><div class="bc-note">${note.trim()}</div></div>`);
-  // Image
-  out = out.replace(/:::visual\s*\[([^\]]+)\]\s*\|\s*([^|]+?)\s*\|\s*([^\n]+?)\s*\n:::?/g, (m, type, title, note) =>
-    `<figure class="blk-visual" data-visual="${type.trim()}"><figcaption class="bv-title">${title.trim()}</figcaption><div class="bv-body" data-visual-body="${type.trim()}"></div><div class="bv-note">${note.trim()}</div></figure>`);
+  // Visual (opsiyonel meta sözleşmesi: meta: {...} satırı varsa kabul kontrolü yapılır)
+  out = out.replace(/:::visual\s*\[([^\]]+)\]\s*\|\s*([^|]+?)\s*\|\s*([^\n]+?)\s*\n(?:([\s\S]*?)\n)?:::?/g, (m, type, title, note, body) => {
+    const parsed = parseVisualMeta(body);
+    if (!parsed.found) {
+      return `<figure class="blk-visual" data-visual="${type.trim()}"><figcaption class="bv-title">${title.trim()}</figcaption><div class="bv-body" data-visual-body="${type.trim()}"></div><div class="bv-note">${note.trim()}</div></figure>`;
+    }
+    if (parsed.parseError) {
+      const invalid = { asset_id: 'bilinmiyor', acceptance_status: 'meta-parse-hatasi' };
+      console.warn('⚠ Görsel meta JSON hatası, makaleye alınmadı: ' + type.trim() + ' (' + parsed.parseError + ')');
+      return buildVisualBlockedComment(invalid, ['meta JSON çözümlenemedi: ' + parsed.parseError]);
+    }
+    const verdict = validateVisualMeta(parsed.meta);
+    if (!verdict.accepted) {
+      console.warn('⚠ Kabul edilmemiş/geçersiz görsel makaleye alınmadı: ' + (parsed.meta.asset_id || '?') + ' (' + verdict.errors.join('; ') + ')');
+      return buildVisualBlockedComment(parsed.meta, verdict.errors);
+    }
+    return buildVisualFigure(type.trim(), title.trim(), note.trim(), parsed.meta);
+  });
   out = out.replace(/:::image\s+([^|]+)\|([^|]+)\|([^\n]+)/g, (m, src, alt, cap) =>
     `<figure class="blk-image"><img src="${src.trim()}" alt="${alt.trim()}" loading="lazy"><figcaption>${cap.trim()}</figcaption></figure>`);
   // Compare
