@@ -13,21 +13,21 @@
     "data_label": "Bu veri TÜREV; kaynaklar metadata.source_files ve provenance altında.",
     "source_files": {
       "csv_players": [
-        "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175306/stats/LOSC Lille 2-4 Galatasaray 21.10.2026, Full match.csv"
+        "LOSC Lille 2-4 Galatasaray 21.10.2026, Full match.csv"
       ],
       "xlsx": [
-        "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175306/spreadsheet/LOSC Lille 2-4 Galatasaray, Europe. UEFA Champions League, 21.10.2026.xlsx"
+        "LOSC Lille 2-4 Galatasaray, Europe. UEFA Champions League, 21.10.2026.xlsx"
       ]
     },
     "provenance": {
-      "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175305/spreadsheet/LOSC Lille 2-4 Galatasaray, Europe. UEFA Champions League, 21.10.2026 (1).xlsx": "XLSX okundu LOSC Lille 2-4 Galatasaray, Europe. UEFA Champions League, 21.10.2026 (1).xlsx (2 satır)",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175305/stats/LOSC Lille 2-4 Galatasaray 21.10.2026, Full match.xml": "XML LOSC Lille 2-4 Galatasaray 21.10.2026, Full match.xml",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175306/stats/LOSC Lille 2-4 Galatasaray 21.10.2026, Full match.csv": "PLAYERS seçildi: LOSC Lille 2-4 Galatasaray 21.10.2026, Full match.csv (3312 satır)",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175306/stats/LOSC Lille 2-4 Galatasaray 21.10.2026, Full match (1).xml": "XML LOSC Lille 2-4 Galatasaray 21.10.2026, Full match (1).xml",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175306/stats/LOSC Lille 2-4 Galatasaray 21.10.2026, Full match (1).csv": "CSV[goalkeepers] LOSC Lille 2-4 Galatasaray 21.10.2026, Full match (1).csv (172 satır)",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175306/stats/LOSC Lille 2-4 Galatasaray 21.10.2026, Full match (2).xml": "XML LOSC Lille 2-4 Galatasaray 21.10.2026, Full match (2).xml",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175306/stats/LOSC Lille 2-4 Galatasaray 21.10.2026, Full match (2).csv": "CSV[teams] LOSC Lille 2-4 Galatasaray 21.10.2026, Full match (2).csv (3971 satır)",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175306/spreadsheet/LOSC Lille 2-4 Galatasaray, Europe. UEFA Champions League, 21.10.2026.xlsx": "XLSX okundu LOSC Lille 2-4 Galatasaray, Europe. UEFA Champions League, 21.10.2026.xlsx (30 satır)"
+      "LOSC Lille 2-4 Galatasaray, Europe. UEFA Champions League, 21.10.2026 (1).xlsx": "XLSX okundu LOSC Lille 2-4 Galatasaray, Europe. UEFA Champions League, 21.10.2026 (1).xlsx (2 satır)",
+      "LOSC Lille 2-4 Galatasaray 21.10.2026, Full match.xml": "XML LOSC Lille 2-4 Galatasaray 21.10.2026, Full match.xml",
+      "LOSC Lille 2-4 Galatasaray 21.10.2026, Full match.csv": "PLAYERS seçildi: LOSC Lille 2-4 Galatasaray 21.10.2026, Full match.csv (3312 satır)",
+      "LOSC Lille 2-4 Galatasaray 21.10.2026, Full match (1).xml": "XML LOSC Lille 2-4 Galatasaray 21.10.2026, Full match (1).xml",
+      "LOSC Lille 2-4 Galatasaray 21.10.2026, Full match (1).csv": "CSV[goalkeepers] LOSC Lille 2-4 Galatasaray 21.10.2026, Full match (1).csv (172 satır)",
+      "LOSC Lille 2-4 Galatasaray 21.10.2026, Full match (2).xml": "XML LOSC Lille 2-4 Galatasaray 21.10.2026, Full match (2).xml",
+      "LOSC Lille 2-4 Galatasaray 21.10.2026, Full match (2).csv": "CSV[teams] LOSC Lille 2-4 Galatasaray 21.10.2026, Full match (2).csv (3971 satır)",
+      "LOSC Lille 2-4 Galatasaray, Europe. UEFA Champions League, 21.10.2026.xlsx": "XLSX okundu LOSC Lille 2-4 Galatasaray, Europe. UEFA Champions League, 21.10.2026.xlsx (30 satır)"
     },
     "setpieces_events_total": 0
   },

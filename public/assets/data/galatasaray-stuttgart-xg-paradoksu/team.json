@@ -1,8 +1,8 @@
 {
   "role": "TEAM",
   "source": {
-    "csv": "/sdcard/HPAnaliz/SportsBase/maclar/VfB Stuttgart 1-1 Atlético de Madrid 20.10/VfB Stuttgart 1-1 Atlético de Madrid 20.10.2026, Full match (2).csv",
-    "xml": "/sdcard/HPAnaliz/SportsBase/maclar/VfB Stuttgart 1-1 Atlético de Madrid 20.10/VfB Stuttgart 1-1 Atlético de Madrid 20.10.2026, Full match (2).xml",
+    "csv": "VfB Stuttgart 1-1 Atlético de Madrid 20.10.2026, Full match (2).csv",
+    "xml": "VfB Stuttgart 1-1 Atlético de Madrid 20.10.2026, Full match (2).xml",
     "csv_sha": "e341d39fe1e76f70",
     "xml_sha": "319913300e68eb32"
   },

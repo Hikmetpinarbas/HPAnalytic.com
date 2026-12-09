@@ -13,21 +13,21 @@
     "data_label": "Bu veri TÜREV; kaynaklar metadata.source_files ve provenance altında.",
     "source_files": {
       "csv_players": [
-        "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175305/stats/Konyaspor 0-4 Galatasaray 30.10.2026, Full match.csv"
+        "Konyaspor 0-4 Galatasaray 30.10.2026, Full match.csv"
       ],
       "xlsx": [
-        "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175305/spreadsheet/Konyaspor 0-4 Galatasaray, Turkey. Süper Lig, 30.10.2026.xlsx"
+        "Konyaspor 0-4 Galatasaray, Turkey. Süper Lig, 30.10.2026.xlsx"
       ]
     },
     "provenance": {
-      "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175305/spreadsheet/Konyaspor 0-4 Galatasaray, Turkey. Süper Lig, 30.10.2026.xlsx": "XLSX okundu Konyaspor 0-4 Galatasaray, Turkey. Süper Lig, 30.10.2026.xlsx (31 satır)",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175305/spreadsheet/Konyaspor 0-4 Galatasaray, Turkey. Süper Lig, 30.10.2026 (1).xlsx": "XLSX okundu Konyaspor 0-4 Galatasaray, Turkey. Süper Lig, 30.10.2026 (1).xlsx (3 satır)",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175305/stats/Konyaspor 0-4 Galatasaray 30.10.2026, Full match.xml": "XML Konyaspor 0-4 Galatasaray 30.10.2026, Full match.xml",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175305/stats/Konyaspor 0-4 Galatasaray 30.10.2026, Full match.csv": "PLAYERS seçildi: Konyaspor 0-4 Galatasaray 30.10.2026, Full match.csv (2806 satır)",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175305/stats/Konyaspor 0-4 Galatasaray 30.10.2026, Full match (1).xml": "XML Konyaspor 0-4 Galatasaray 30.10.2026, Full match (1).xml",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175305/stats/Konyaspor 0-4 Galatasaray 30.10.2026, Full match (1).csv": "CSV[goalkeepers] Konyaspor 0-4 Galatasaray 30.10.2026, Full match (1).csv (145 satır)",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175305/stats/Konyaspor 0-4 Galatasaray 30.10.2026, Full match (2).xml": "XML Konyaspor 0-4 Galatasaray 30.10.2026, Full match (2).xml",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/unknown-20261031-175305/stats/Konyaspor 0-4 Galatasaray 30.10.2026, Full match (2).csv": "CSV[teams] Konyaspor 0-4 Galatasaray 30.10.2026, Full match (2).csv (3328 satır)"
+      "Konyaspor 0-4 Galatasaray, Turkey. Süper Lig, 30.10.2026.xlsx": "XLSX okundu Konyaspor 0-4 Galatasaray, Turkey. Süper Lig, 30.10.2026.xlsx (31 satır)",
+      "Konyaspor 0-4 Galatasaray, Turkey. Süper Lig, 30.10.2026 (1).xlsx": "XLSX okundu Konyaspor 0-4 Galatasaray, Turkey. Süper Lig, 30.10.2026 (1).xlsx (3 satır)",
+      "Konyaspor 0-4 Galatasaray 30.10.2026, Full match.xml": "XML Konyaspor 0-4 Galatasaray 30.10.2026, Full match.xml",
+      "Konyaspor 0-4 Galatasaray 30.10.2026, Full match.csv": "PLAYERS seçildi: Konyaspor 0-4 Galatasaray 30.10.2026, Full match.csv (2806 satır)",
+      "Konyaspor 0-4 Galatasaray 30.10.2026, Full match (1).xml": "XML Konyaspor 0-4 Galatasaray 30.10.2026, Full match (1).xml",
+      "Konyaspor 0-4 Galatasaray 30.10.2026, Full match (1).csv": "CSV[goalkeepers] Konyaspor 0-4 Galatasaray 30.10.2026, Full match (1).csv (145 satır)",
+      "Konyaspor 0-4 Galatasaray 30.10.2026, Full match (2).xml": "XML Konyaspor 0-4 Galatasaray 30.10.2026, Full match (2).xml",
+      "Konyaspor 0-4 Galatasaray 30.10.2026, Full match (2).csv": "CSV[teams] Konyaspor 0-4 Galatasaray 30.10.2026, Full match (2).csv (3328 satır)"
     },
     "setpieces_events_total": 1
   },

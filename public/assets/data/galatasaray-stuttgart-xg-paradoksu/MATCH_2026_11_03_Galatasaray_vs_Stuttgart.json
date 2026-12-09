@@ -1,5 +1,5 @@
 {
-  "source_match": "/sdcard/HPAnaliz/SportsBase/maclar/MATCH_2026_11_03_Galatasaray_vs_Stuttgart",
+  "source_match": "MATCH_2026_11_03_Galatasaray_vs_Stuttgart",
   "3a_player": {
     "ok": true,
     "counts": {
@@ -8509,8 +8509,8 @@
       }
     ],
     "source_files": {
-      "player": "/sdcard/HPAnaliz/SportsBase/maclar/MATCH_2026_11_03_Galatasaray_vs_Stuttgart/MATCH_2026_11_03_Galatasaray_vs_Stuttgart__PLAYERS__XLSX.xlsx",
-      "gk": "/sdcard/HPAnaliz/SportsBase/maclar/MATCH_2026_11_03_Galatasaray_vs_Stuttgart/MATCH_2026_11_03_Galatasaray_vs_Stuttgart__GOALKEEPERS__XLSX.xlsx"
+      "player": "MATCH_2026_11_03_Galatasaray_vs_Stuttgart__PLAYERS__XLSX.xlsx",
+      "gk": "MATCH_2026_11_03_Galatasaray_vs_Stuttgart__GOALKEEPERS__XLSX.xlsx"
     },
     "team_stats": {
       "Galatasaray": {

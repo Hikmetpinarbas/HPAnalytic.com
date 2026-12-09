@@ -2,9 +2,12 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync, cpSync } from 'nod
 import { resolve } from 'node:path';
 import { marked } from 'marked';
 import * as esbuild from 'esbuild';
+import { heldSlugs, assertNoHeldRoutes } from './publication-hold.mjs';
 
 const SRC = resolve('content/yazilar');
 const OUT = resolve('public/yazi');
+const held = heldSlugs(SRC);
+assertNoHeldRoutes(resolve('public'), held, 'HELD_ARTICLE_STALE_OUTPUT');
 mkdirSync(OUT, { recursive: true });
 const semanticSource = resolve('_hazine/veri_beyni/HP_SEMANTIC_DATA_INTELLIGENCE');
 const semanticPublic = resolve('public/hazine/veri_beyni/HP_SEMANTIC_DATA_INTELLIGENCE');
@@ -486,6 +489,7 @@ for (const file of files) {
   });
   const slug = meta.slug || file.replace(/\.md$/, '');
   if (!/^[a-z0-9-]+$/.test(slug)) { console.warn('⚠ Geçersiz slug: ' + file); continue; }
+  if (held.has(slug) || held.has(file.slice(0,-3))) { console.log('Yayın dışı: ' + file); continue; }
   const parsedRead = Number(meta.read);
   const read = Number.isFinite(parsedRead) && parsedRead > 0 ? parsedRead : Math.max(1, Math.ceil(m[2].split(/\s+/).length / 200));
   const sourceBody = m[2].trim();
