@@ -8,6 +8,20 @@ on:
         required: true
         type: boolean
         default: false
+      operation:
+        description: Release new build or restore an archived successful Pages deployment
+        type: choice
+        options: [release, rollback]
+        default: release
+      rollback_run_id:
+        description: Original successful Pages workflow run ID
+        type: string
+      rollback_deployment_id:
+        description: Original successful github-pages deployment ID
+        type: string
+      rollback_receipt_sha256:
+        description: Independently recorded SHA-256 of the rollback artifact SHA256SUMS file
+        type: string
 
 permissions:
   contents: read
@@ -20,24 +34,56 @@ jobs:
   build:
     if: ${{ github.ref == 'refs/heads/main' && inputs.release_approved == true }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm ci --no-audit --no-fund
-      - run: npm run build
-      - run: node scripts/release-security-gate.mjs dist
-      - name: Verify approved Pages files
-        run: node scripts/release/verify-files.mjs release/pages.SHA256SUMS dist
+      - name: Build and audit release
+        if: inputs.operation == 'release'
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          node --test tests/*.test.mjs
+          node scripts/release-security-gate.mjs dist
+          node scripts/release/verify-files.mjs release/pages.SHA256SUMS dist
+      - name: Verify previous live deployment
+        if: inputs.operation == 'rollback'
+        id: origin
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ROLLBACK_RUN_ID: ${{ inputs.rollback_run_id }}
+          ROLLBACK_DEPLOYMENT_ID: ${{ inputs.rollback_deployment_id }}
+        run: bash scripts/release/check-pages-origin.sh
+      - name: Download original rollback artifact
+        if: inputs.operation == 'rollback'
+        uses: actions/download-artifact@v4
+        with:
+          name: pages-rollback
+          path: previous-pages
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.rollback_run_id }}
+      - name: Restore approved files without rebuilding
+        if: inputs.operation == 'rollback'
+        env:
+          ROLLBACK_RECEIPT_SHA256: ${{ inputs.rollback_receipt_sha256 }}
+          ROLLBACK_SOURCE_COMMIT: ${{ steps.origin.outputs.source_commit }}
+        run: python3 scripts/release/restore-pages.py previous-pages "$ROLLBACK_RECEIPT_SHA256" "$ROLLBACK_SOURCE_COMMIT" dist
       - name: Preserve verified rollback files
+        if: inputs.operation == 'release'
         run: |
           mkdir rollback
           tar -C dist -cf rollback/pages.tar .
           cp release/pages.SHA256SUMS rollback/pages.SHA256SUMS
           git rev-parse HEAD > rollback/SOURCE_COMMIT
           (cd rollback && sha256sum pages.tar pages.SHA256SUMS SOURCE_COMMIT > SHA256SUMS)
+          sha256sum rollback/SHA256SUMS >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
+        if: inputs.operation == 'release'
         with:
           name: pages-rollback
           path: rollback/

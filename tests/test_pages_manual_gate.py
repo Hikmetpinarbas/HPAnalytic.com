@@ -27,6 +27,17 @@ class PagesPublicationGateTest(unittest.TestCase):
         self.assertLess(verify, s.index("actions/upload-artifact@v4"))
         self.assertIn("path: ./dist", s)
 
+    def test_rollback_verifies_deployment_and_restores_before_upload(self):
+        s = WORKFLOW.read_text()
+        origin = s.index("bash scripts/release/check-pages-origin.sh")
+        download = s.index("actions/download-artifact@v4")
+        restore = s.index("python3 scripts/release/restore-pages.py")
+        upload = s.index("actions/upload-pages-artifact@v3")
+        self.assertLess(origin, download)
+        self.assertLess(download, restore)
+        self.assertLess(restore, upload)
+        self.assertIn("needs: build", s)
+
     def test_immutable_dependencies_and_least_privilege(self):
         s=WORKFLOW.read_text()
         self.assertIn("npm ci --no-audit --no-fund",s)
