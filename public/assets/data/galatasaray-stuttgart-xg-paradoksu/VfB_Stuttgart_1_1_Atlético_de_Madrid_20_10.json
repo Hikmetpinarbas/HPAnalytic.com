@@ -1,5 +1,5 @@
 {
-  "source_match": "/sdcard/HPAnaliz/SportsBase/maclar/VfB Stuttgart 1-1 Atlético de Madrid 20.10",
+  "source_match": "VfB Stuttgart 1-1 Atlético de Madrid 20.10",
   "3a_player": {
     "ok": true,
     "counts": {
@@ -10340,8 +10340,8 @@
       }
     ],
     "source_files": {
-      "player": "/sdcard/HPAnaliz/SportsBase/maclar/VfB Stuttgart 1-1 Atlético de Madrid 20.10/VfB Stuttgart 1-1 Atlético de Madrid, Europe. UEFA Champions League, 20.10.2026.xlsx",
-      "gk": "/sdcard/HPAnaliz/SportsBase/maclar/VfB Stuttgart 1-1 Atlético de Madrid 20.10/VfB Stuttgart 1-1 Atlético de Madrid, Europe. UEFA Champions League, 20.10.2026 (1).xlsx"
+      "player": "VfB Stuttgart 1-1 Atlético de Madrid, Europe. UEFA Champions League, 20.10.2026.xlsx",
+      "gk": "VfB Stuttgart 1-1 Atlético de Madrid, Europe. UEFA Champions League, 20.10.2026 (1).xlsx"
     },
     "team_stats": {
       "VfB Stuttgart": {

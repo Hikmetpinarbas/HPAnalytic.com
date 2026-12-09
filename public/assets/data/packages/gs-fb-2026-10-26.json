@@ -13,21 +13,21 @@
     "data_label": "Bu veri TÜREV; kaynaklar metadata.source_files ve provenance altında.",
     "source_files": {
       "csv_players": [
-        "/sdcard/HPAnalytic/data/raw/sportsbase/match-2026-10/stats/MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_CSV_PLAYERS.csv"
+        "MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_CSV_PLAYERS.csv"
       ],
       "xlsx": [
-        "/sdcard/HPAnalytic/data/raw/sportsbase/match-2026-10/spreadsheet/MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XLSX_PLAYERS.xlsx"
+        "MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XLSX_PLAYERS.xlsx"
       ]
     },
     "provenance": {
-      "/sdcard/HPAnalytic/data/raw/sportsbase/match-2026-10/stats/MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_CSV_GOALKEEPERS.csv": "CSV[goalkeepers] MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_CSV_GOALKEEPERS.csv (198 satır)",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/match-2026-10/stats/MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_CSV_TEAMS.csv": "CSV[teams] MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_CSV_TEAMS.csv (3397 satır)",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/match-2026-10/stats/MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XML_PLAYERS.xml": "XML MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XML_PLAYERS.xml",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/match-2026-10/stats/MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_CSV_PLAYERS.csv": "PLAYERS seçildi: MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_CSV_PLAYERS.csv (2877 satır)",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/match-2026-10/stats/MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XML_TEAMS.xml": "XML MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XML_TEAMS.xml",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/match-2026-10/stats/MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XML_GOALKEEPERS.xml": "XML MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XML_GOALKEEPERS.xml",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/match-2026-10/spreadsheet/MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XLSX_GOALKEEPERS.xlsx": "XLSX okundu MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XLSX_GOALKEEPERS.xlsx (2 satır)",
-      "/sdcard/HPAnalytic/data/raw/sportsbase/match-2026-10/spreadsheet/MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XLSX_PLAYERS.xlsx": "XLSX okundu MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XLSX_PLAYERS.xlsx (30 satır)"
+      "MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_CSV_GOALKEEPERS.csv": "CSV[goalkeepers] MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_CSV_GOALKEEPERS.csv (198 satır)",
+      "MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_CSV_TEAMS.csv": "CSV[teams] MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_CSV_TEAMS.csv (3397 satır)",
+      "MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XML_PLAYERS.xml": "XML MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XML_PLAYERS.xml",
+      "MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_CSV_PLAYERS.csv": "PLAYERS seçildi: MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_CSV_PLAYERS.csv (2877 satır)",
+      "MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XML_TEAMS.xml": "XML MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XML_TEAMS.xml",
+      "MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XML_GOALKEEPERS.xml": "XML MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XML_GOALKEEPERS.xml",
+      "MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XLSX_GOALKEEPERS.xlsx": "XLSX okundu MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XLSX_GOALKEEPERS.xlsx (2 satır)",
+      "MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XLSX_PLAYERS.xlsx": "XLSX okundu MATCH_2026-10-26_Galatasaray_vs_Fenerbahce_XLSX_PLAYERS.xlsx (30 satır)"
     },
     "setpieces_events_total": 2
   },

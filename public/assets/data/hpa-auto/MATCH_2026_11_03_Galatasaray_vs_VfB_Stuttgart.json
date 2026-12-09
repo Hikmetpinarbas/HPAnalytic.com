@@ -1,5 +1,5 @@
 {
-  "source_match": "/sdcard/HPAnaliz/SportsBase/maclar/MATCH_2026_11_03_Galatasaray_vs_VfB_Stuttgart",
+  "source_match": "MATCH_2026_11_03_Galatasaray_vs_VfB_Stuttgart",
   "3a_player": {
     "ok": true,
     "counts": {
@@ -8286,7 +8286,7 @@
     ],
     "goalkeepers": null,
     "source_files": {
-      "player": "/sdcard/HPAnaliz/SportsBase/maclar/MATCH_2026_11_03_Galatasaray_vs_VfB_Stuttgart/GOALKEEPERS__XLSX.xlsx",
+      "player": "GOALKEEPERS__XLSX.xlsx",
       "gk": null
     },
     "team_stats": {

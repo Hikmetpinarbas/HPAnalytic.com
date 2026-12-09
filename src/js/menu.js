@@ -70,7 +70,7 @@ if (langBtn) langBtn.addEventListener('click', () => {
 document.querySelectorAll('.nav-main .nav-btn').forEach(b => b.dataset.i18n = 'nav_analiz');
 document.querySelectorAll('.nav-main .nav-link').forEach(a => {
   const href = a.getAttribute('href');
-  if (href === '#lab') a.dataset.i18n = 'nav_data';
+  if (href === '/lab.html') a.dataset.i18n = 'nav_data';
   else if (href === '#journal') a.dataset.i18n = 'nav_gunluk';
   else if (href === '/hakkinda') a.dataset.i18n = 'nav_hak';
 });
@@ -95,7 +95,7 @@ if (burger && !document.querySelector('.mobile-drawer')) {
       <a href="#mac">Maç Dosyaları</a>
       <a href="#metrik">Metrik</a>
       <a href="#portre">Portre</a>
-      <a href="#lab">Data Lab</a>
+      <a href="/lab.html">Data Lab</a>
       <a href="#journal">Günlük</a>
       <a href="/hakkinda">Hakkımda</a>
     </nav>
