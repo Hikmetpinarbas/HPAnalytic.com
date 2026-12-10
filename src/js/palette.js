@@ -1,23 +1,5 @@
 import { gsap } from 'gsap';
 
-const COMMANDS = [
-  { id: 'top',      label: 'Başlangıç',              hint: 'Hero',       icon: '↑', action: () => window.scrollTo({top:0,behavior:'smooth'}) },
-  { id: 'onball',   label: 'On-Ball Manifesto',      hint: 'Bölüm 01',   icon: '⚡', action: () => go('onball') },
-  { id: 'radar',    label: 'Radar Profilleri',       hint: 'Bölüm 02',   icon: '◇', action: () => go('radar') },
-  { id: 'shotmap',  label: 'Şut Haritası',           hint: 'Bölüm 03',   icon: '◎', action: () => go('shotmap') },
-  { id: 'passnet',  label: 'Pas Ağı',                hint: 'Bölüm 04',   icon: '◈', action: () => go('passnet') },
-  { id: 'journal',  label: 'Mekanizma Günlüğü',      hint: 'Bölüm 05',   icon: '▤', action: () => go('journal') },
-  { id: 'glossary', label: 'Sözlük',                 hint: 'Bölüm 06',   icon: '§', action: () => go('glossary') },
-  { id: 'claim',    label: 'Claim Ceiling nedir?',   hint: 'Kavram',     icon: '⊤', action: () => go('glossary') },
-  { id: 'counter',  label: 'Counter-Evidence nedir?',hint: 'Kavram',     icon: '⊘', action: () => go('glossary') },
-  { id: 'phase',    label: 'Oyun Fazları',           hint: 'Kavram',     icon: '◐', action: () => go('glossary') },
-];
-
-function go(id) {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
 function fuzzy(q, t) {
   q = q.toLowerCase(); t = t.toLowerCase();
   if (!q) return true;
@@ -32,83 +14,92 @@ export function initPalette() {
   const list    = document.getElementById('cmd-list');
   const count   = document.getElementById('cmd-count');
   const openBtn = document.getElementById('cmd-open');
-  if (!overlay || !input || !list) return;
+  if (!(overlay instanceof HTMLDialogElement) || !input || !list || !count) return;
 
-  let items = [];
-  let activeIdx = 0;
+  const entries = [
+    ...[...document.querySelectorAll('#explore-latest .explore-card')].map(card => ({
+      label: card.querySelector('.ec-title')?.textContent.trim() || card.textContent.trim(),
+      url: card.getAttribute('href'),
+      hint: 'Yazı',
+    })),
+    { label: 'Son Yazılar', url: '#explore-latest', hint: 'Bölüm' },
+    { label: 'Seriler', url: '#series', hint: 'Bölüm' },
+    { label: 'Kadınlar', url: '#women', hint: 'Bölüm' },
+    { label: 'Data Lab', url: '/lab.html', hint: 'Sayfa' },
+    { label: 'Hazine Odası', url: '/lab/dokumanlar.html', hint: 'Sayfa' },
+  ];
+  let active = 0;
 
-  function render(query = '') {
-    items = COMMANDS.filter(c => fuzzy(query, c.label + ' ' + c.hint));
-    activeIdx = 0;
-    list.innerHTML = items.length
-      ? items.map((c, i) => `
-          <div class="cmd-item${i===0?' active':''}" data-idx="${i}">
-            <span class="ci">${c.icon}</span>
-            <span class="cn">${c.label}</span>
-            <span class="ch">${c.hint}</span>
-          </div>`).join('')
-      : `<div class="cmd-empty">Sonuç yok</div>`;
-    count.textContent = items.length + ' sonuç';
-    bindItems();
-  }
-
-  function bindItems() {
-    list.querySelectorAll('.cmd-item').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        activeIdx = parseInt(el.dataset.idx);
-        updateActive();
+  function render() {
+    const items = entries.filter(item => fuzzy(input.value.trim(), item.label + ' ' + item.hint));
+    active = 0;
+    list.replaceChildren(...items.map((item, i) => {
+      const link = document.createElement('a');
+      link.className = i === 0 ? 'cmd-item active' : 'cmd-item';
+      link.href = item.url;
+      const label = document.createElement('span');
+      label.className = 'cn';
+      label.textContent = item.label;
+      const hint = document.createElement('span');
+      hint.className = 'ch';
+      hint.textContent = item.hint;
+      link.append(label, hint);
+      link.addEventListener('click', () => overlay.close());
+      link.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') highlight(i);
       });
-      el.addEventListener('click', () => execute());
-    });
+      return link;
+    }));
+    if (!items.length) list.textContent = 'Sonuç yok';
+    count.textContent = items.length + ' sonuç';
   }
 
-  function updateActive() {
-    list.querySelectorAll('.cmd-item').forEach((el, i) => {
-      el.classList.toggle('active', i === activeIdx);
-    });
-    const el = list.querySelector('.cmd-item.active');
-    if (el) el.scrollIntoView({ block: 'nearest' });
-  }
-
-  function execute() {
-    const c = items[activeIdx];
-    if (!c) return;
-    close();
-    setTimeout(() => c.action(), 100);
+  function highlight(i) {
+    active = i;
+    for (const [index, link] of Array.from(list.children).entries()) {
+      link.classList.toggle('active', index === active);
+    }
   }
 
   function open() {
-    overlay.classList.add('on');
-    document.body.style.overflow = 'hidden';
+    if (document.querySelector('dialog[open]')) return;
     input.value = '';
-    render('');
-    setTimeout(() => input.focus(), 50);
+    render();
+    overlay.showModal();
+    openBtn?.setAttribute('aria-expanded', 'true');
   }
 
-  function close() {
-    overlay.classList.remove('on');
-    document.body.style.overflow = '';
-  }
-
-  // Events
-  if (openBtn) openBtn.addEventListener('click', open);
-  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
-
-  input.addEventListener('input', () => render(input.value));
-
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = (activeIdx + 1) % items.length; updateActive(); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = (activeIdx - 1 + items.length) % items.length; updateActive(); }
-    else if (e.key === 'Enter') { e.preventDefault(); execute(); }
-    else if (e.key === 'Escape') { close(); }
+  openBtn?.addEventListener('click', open);
+  overlay.addEventListener('close', () => {
+    openBtn?.setAttribute('aria-expanded', 'false');
+    openBtn?.focus({ preventScroll: true });
   });
-
-  document.addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      overlay.classList.contains('on') ? close() : open();
+  overlay.addEventListener('click', event => { if (event.target === overlay) overlay.close(); });
+  overlay.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      overlay.close();
     }
-    if (e.key === 'Escape' && overlay.classList.contains('on')) close();
+  });
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', event => {
+    const size = list.children.length;
+    if (!size) return;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      list.children[active].click();
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      highlight((active + (event.key === 'ArrowDown' ? 1 : -1) + size) % size);
+      list.children[active].scrollIntoView({ block: 'nearest' });
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      if (overlay.open) overlay.close();
+      else open();
+    }
   });
 }
 

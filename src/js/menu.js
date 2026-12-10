@@ -3,18 +3,37 @@ document.querySelectorAll('[data-mega]').forEach(item => {
   const btn = item.querySelector('.nav-btn');
   if (!btn) return;
   let timer;
+  const setOpen = open => {
+    item.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  };
+  setOpen(false);
   item.addEventListener('mouseenter', () => {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     clearTimeout(timer);
-    document.querySelectorAll('[data-mega]').forEach(i => { if (i !== item) i.classList.remove('is-open'); });
-    item.classList.add('is-open');
+    document.querySelectorAll('[data-mega].is-open').forEach(other => {
+      if (other === item) return;
+      other.classList.remove('is-open');
+      other.querySelector('.nav-btn')?.setAttribute('aria-expanded', 'false');
+    });
+    setOpen(true);
   });
   item.addEventListener('mouseleave', () => {
-    timer = setTimeout(() => item.classList.remove('is-open'), 160);
+    timer = setTimeout(() => { if (!item.contains(document.activeElement)) setOpen(false); }, 160);
   });
-  btn.addEventListener('click', (e) => { e.preventDefault(); item.classList.toggle('is-open'); });
-});
-document.addEventListener('click', (e) => {
-  if (!e.target.closest('[data-mega]')) document.querySelectorAll('[data-mega]').forEach(i => i.classList.remove('is-open'));
+  btn.addEventListener('click', event => { event.preventDefault(); setOpen(!item.classList.contains('is-open')); });
+  item.addEventListener('focusout', event => {
+    if (!item.contains(event.relatedTarget)) setOpen(false);
+  });
+  item.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && item.classList.contains('is-open')) {
+      setOpen(false);
+      btn.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!item.contains(event.target)) setOpen(false);
+  });
 });
 
 // ── Tema ──
@@ -81,51 +100,62 @@ document.querySelectorAll('.hero-meta > span').forEach(el => {
 });
 applyI18n(currentLang);
 
-// ── Mobile Drawer ──
-const burger = document.getElementById('mobile-burger');
-if (burger && !document.querySelector('.mobile-drawer')) {
-  const drawer = document.createElement('div');
-  drawer.className = 'mobile-drawer';
+// Both page templates use the existing drawer styles and one modal menu.
+const trigger = document.querySelector('#index-btn, #mobile-burger');
+if (trigger && !document.getElementById('site-menu')) {
+  const drawer = document.createElement('dialog');
+  drawer.id = 'site-menu';
+  drawer.className = 'mobile-drawer site-menu';
+  drawer.setAttribute('aria-labelledby', 'site-menu-label');
   drawer.innerHTML = `
     <div class="md-header">
-      <span class="md-brand">HP<span class="a">A</span>NAL<span class="logo-y">Y</span>TIC</span>
-      <button class="md-close" aria-label="Kapat">×</button>
+      <h2 class="md-brand" id="site-menu-label">Menü</h2>
+      <form method="dialog">
+        <button type="submit" class="md-close" aria-label="Menüyü kapat" autofocus>
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </form>
     </div>
-    <nav class="md-nav">
-      <a href="#mac">Maç Dosyaları</a>
-      <a href="#metrik">Metrik</a>
-      <a href="#portre">Portre</a>
-      <a href="/lab.html">Data Lab</a>
-      <a href="#journal">Günlük</a>
-      <a href="/hakkinda">Hakkımda</a>
+    <nav class="md-nav" aria-label="Site gezinmesi">
+      <a href="/">Ana Sayfa</a>
+      <details>
+        <summary>Yazılar</summary>
+        <a href="/#explore-latest">Son Yazılar</a>
+        <a href="/#series">Seriler</a>
+        <a href="/#women">Kadınlar</a>
+      </details>
+      <details>
+        <summary>Veri ve belgeler</summary>
+        <a href="/lab.html">Data Lab</a>
+        <a href="/lab/dokumanlar.html">Hazine Odası</a>
+      </details>
     </nav>
-    <div class="md-footer">
-      <button class="md-theme" data-i18n="md_tema">Tema Değiştir</button>
-    </div>
-  `;
-  document.body.appendChild(drawer);
-  const close = () => { drawer.classList.remove('open'); document.body.style.overflow = ''; };
-  burger.addEventListener('click', () => { drawer.classList.add('open'); document.body.style.overflow = 'hidden'; });
-  drawer.querySelector('.md-close').addEventListener('click', close);
-  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+    <div class="md-footer"><button type="button" class="md-theme" data-i18n="md_tema">Tema Değiştir</button></div>`;
+  document.body.append(drawer);
+  trigger.setAttribute('aria-controls', drawer.id);
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-expanded', 'false');
+
+  drawer.querySelectorAll('a').forEach(link => {
+    if (!link.hash && new URL(link.href).pathname === location.pathname) link.setAttribute('aria-current', 'page');
+  });
+  trigger.addEventListener('click', () => {
+    if (drawer.open) return;
+    drawer.showModal();
+    trigger.setAttribute('aria-expanded', 'true');
+  });
+  drawer.addEventListener('close', () => {
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.focus({ preventScroll: true });
+  });
+  drawer.addEventListener('click', event => {
+    if (event.target.closest('a')) drawer.close();
+    else if (event.target === drawer) {
+      const rect = drawer.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) drawer.close();
+    }
+  });
   drawer.querySelector('.md-theme').addEventListener('click', toggleTheme);
   applyI18n(currentLang);
-}
-
-// ── Mobil Tam Ekran Menü ──
-const mobileBurger = document.getElementById('mobile-burger');
-const mobileMenu = document.getElementById('mobile-menu');
-if (mobileBurger && mobileMenu) {
-  mobileBurger.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.toggle('is-open');
-    document.body.classList.toggle('menu-open', isOpen);
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-  });
-  mobileMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      mobileMenu.classList.remove('is-open');
-      document.body.classList.remove('menu-open');
-      document.body.style.overflow = '';
-    });
-  });
 }

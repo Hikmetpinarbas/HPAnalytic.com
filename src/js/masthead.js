@@ -6,7 +6,6 @@
  *   - Sticky shrink (72px → 56px)
  *   - Context indicator (page type)
  *   - ⌘K / Ctrl+K keycap (platform-aware)
- *   - Index button (+ → × morph)
  */
 import { gsap } from 'gsap';
 import { ease, duration } from './motion-tokens.js';
@@ -52,7 +51,6 @@ export function initMasthead() {
   let currentState = STATE.IDLE;
   let lastY = 0;
   let scrollDir = 'up';
-  let indexOpen = false;
 
   // --- Platform-aware keycap ---
   const kbdEl = header.querySelector('.cmd-btn kbd');
@@ -71,32 +69,6 @@ export function initMasthead() {
     contextEl.textContent = contextLabel;
     const logo = header.querySelector('.logo');
     if (logo) logo.after(contextEl);
-  }
-
-  // --- Index button (+ → ×) ---
-  const actions = header.querySelector('.nav-actions');
-  let indexBtn = null;
-  if (actions) {
-    indexBtn = document.createElement('button');
-    indexBtn.className = 'index-btn';
-    indexBtn.setAttribute('aria-label', 'İçindekiler');
-    indexBtn.innerHTML = '<span class="index-icon"></span>';
-    actions.insertBefore(indexBtn, actions.firstChild);
-
-    indexBtn.addEventListener('click', () => {
-      indexOpen = !indexOpen;
-      indexBtn.classList.toggle('is-open', indexOpen);
-      indexBtn.setAttribute('aria-expanded', String(indexOpen));
-      const icon = indexBtn.querySelector('.index-icon');
-      if (icon) {
-        gsap.to(icon, {
-          rotation: indexOpen ? 45 : 0,
-          duration: duration.ui,
-          ease: ease.structural,
-        });
-      }
-      document.dispatchEvent(new CustomEvent('masthead:index', { detail: { open: indexOpen } }));
-    });
   }
 
   // --- State machine tick ---

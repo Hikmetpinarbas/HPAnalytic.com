@@ -6376,3 +6376,65 @@ body { cursor: none; }
 
 .return-to-pitch-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--neon);text-decoration:none;padding:16px 24px;border:1px solid var(--neon);border-radius:4px;margin:40px auto;width:max-content;transition:all 0.3s}
 .return-to-pitch-btn:hover{background:rgba(180,255,57,0.1);box-shadow:0 0 20px rgba(180,255,57,0.2)}
+
+/* Shared site navigation */
+.site-menu:not([open]){display:none}
+.site-menu[open]{transform:none;inset:0 0 0 auto;margin:0;width:min(100%,26rem);max-width:100%;max-height:100%;height:100%;border:1px solid var(--line);color:var(--ink);overscroll-behavior:contain}
+.site-menu::backdrop{background:rgb(0 0 0 / .58)}
+.site-menu .md-header{margin-bottom:12px}
+.site-menu .md-nav a,.site-menu summary{font:400 clamp(1.25rem,6vw,1.8rem)/1.25 var(--serif);min-height:44px}
+.site-menu summary{padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.site-menu details a{display:block;padding:10px 18px;font-size:1.1rem}
+.site-menu [aria-current=page]{color:var(--neon)}
+.site-menu :focus-visible,.nav-actions :focus-visible,.journal-controls :focus-visible,.hpa-ticker-toggle:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+html:has(.site-menu[open]){overflow:hidden}
+:where(#explore-latest,#series,#women){scroll-margin-top:84px}
+@media (max-width:899px){
+  .site-header:has(#index-btn),.site-header:has(#mobile-burger){grid-template-columns:minmax(0,1fr) auto !important}
+  .nav-actions #index-btn,.nav-actions #mobile-burger{min-width:44px;min-height:44px}
+}
+
+/* Readable ticker and touch-first article rail */
+.editorial-marquee.marquee-section{display:flex;align-items:center;gap:12px;padding-inline:var(--gutter)}
+.editorial-marquee-window{min-width:0;flex:1;overflow:hidden}
+.editorial-marquee .hpa-ticker-toggle{flex:none;min-height:44px}
+.editorial-marquee .marquee-track{width:max-content;animation:editorial-marquee-scroll 32s linear infinite}
+.editorial-marquee-group{display:flex;flex:none;white-space:nowrap}
+.editorial-marquee-group span{padding:0 1.25rem}
+.editorial-marquee-group span::after{content:" · ";color:var(--neon);margin-inline-start:1.25rem}
+@keyframes editorial-marquee-scroll{to{transform:translateX(-50%)}}
+.editorial-marquee.is-paused .marquee-track{animation-play-state:paused}
+.journal-controls:not([hidden]){display:flex;justify-content:flex-end;gap:8px;margin-block:8px}
+.journal-controls .jnav{display:grid;place-items:center;min-width:44px;min-height:44px}
+.journal-controls .jnav:disabled{opacity:.4;cursor:default}
+@media (max-width:699px){
+  #explore-latest{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:85%;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 12px;overscroll-behavior-inline:contain;touch-action:pan-x pan-y}
+  #explore-latest .explore-card{scroll-snap-align:start;min-width:0;overflow-wrap:anywhere}
+  #explore-latest.is-grabbing{scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .editorial-marquee .marquee-track{animation:none}
+  .editorial-marquee .editorial-marquee-window{overflow-x:auto}
+  .editorial-marquee-group[aria-hidden=true],.editorial-marquee .hpa-ticker-toggle{display:none}
+  .site-menu,.site-menu .md-nav a{transition:none}
+}
+
+.cmd-overlay[open]{display:flex;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;color:var(--ink)}
+.cmd-overlay::backdrop{background:transparent}
+.cmd-overlay .cmd-item:focus-visible,.cmd-footer button:focus-visible{outline:2px solid var(--neon);outline-offset:-2px}
+.cmd-footer button{min-height:32px;padding-inline:8px}
+html:has(.cmd-overlay[open]){overflow:hidden}
+.lab-panel[hidden]{display:none !important}
+@media(max-width:899px){
+  html{overflow-x:clip}
+  .nav-actions #cmd-open{display:inline-flex !important;align-items:center;min-width:44px;min-height:44px;padding-inline:7px}
+  .nav-actions #cmd-open kbd{display:none}
+}
+@media(hover:none){
+  .editorial-marquee:not(.is-paused):hover .marquee-track{animation-play-state:running}
+  .site-menu .md-nav>a:hover{padding-left:0}
+  .site-menu .md-nav details a:hover{padding-left:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cmd-box{animation:none}
+}

@@ -28,21 +28,47 @@ function ensureSaha() {
   if (el) initPitchLayersView(el);
 }
 
-document.querySelectorAll('.lab-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    const target = tab.dataset.target;
-    document.querySelectorAll('.lab-tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.lab-panel').forEach(p => p.classList.remove('active'));
-    tab.classList.add('active');
-    const panel = document.getElementById(target);
-    if (panel) panel.classList.add('active');
+const tabs = [...document.querySelectorAll('.lab-tab')];
+const labTabs = document.querySelector('.lab-tabs');
+labTabs?.setAttribute('role', 'tablist');
+labTabs?.setAttribute('aria-label', 'Data Lab görünümleri');
 
-    if (target === 'shotmap-container') ensureShot();
-    if (target === 'passnet-container') ensurePass();
-    if (target === 'saha-container') ensureSaha();
+function selectTab(tab) {
+  const target = tab.dataset.target;
+  for (const button of tabs) {
+    const selected = button === tab;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-selected', String(selected));
+    button.tabIndex = selected ? 0 : -1;
+    const panel = document.getElementById(button.dataset.target);
+    panel?.classList.toggle('active', selected);
+    if (panel) panel.hidden = !selected;
+  }
+
+  if (target === 'shotmap-container') ensureShot();
+  if (target === 'passnet-container') ensurePass();
+  if (target === 'saha-container') ensureSaha();
+}
+
+tabs.forEach((tab, index) => {
+  tab.id = 'lab-tab-' + tab.dataset.target;
+  tab.type = 'button';
+  tab.setAttribute('role', 'tab');
+  tab.setAttribute('aria-controls', tab.dataset.target);
+  const panel = document.getElementById(tab.dataset.target);
+  panel?.setAttribute('role', 'tabpanel');
+  panel?.setAttribute('aria-labelledby', tab.id);
+  tab.addEventListener('click', () => selectTab(tab));
+  tab.addEventListener('keydown', event => {
+    const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    const next = event.key === 'Home' ? tabs[0]
+      : event.key === 'End' ? tabs.at(-1)
+      : offset ? tabs[(index + offset + tabs.length) % tabs.length] : null;
+    if (!next) return;
+    event.preventDefault();
+    selectTab(next);
+    next.focus();
   });
 });
 
-window.addEventListener('load', () => {
-  setTimeout(ensureShot, 100);
-});
+if (tabs.length) selectTab(tabs.find(tab => tab.classList.contains('active')) || tabs[0]);

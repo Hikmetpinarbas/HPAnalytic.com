@@ -1,7 +1,7 @@
 import SplitType from 'split-type';
 import { initMatrixHero } from './matrix-hero.js';
 import { initTacticalShowcase } from "./tactical-showcase.js";
-import './live-marquee.js';
+import { initLiveMarquee } from './live-marquee.js';
 import './menu.js';
 import './week-story.js';
 import './mechanism.js';
@@ -232,7 +232,6 @@ document.querySelectorAll('.lab-tab').forEach(tab => {
 function bootAll() {
   initTacticalShowcase();
   initMatrixHero();
-  initMatrixHero();
   
   initJersey('jersey-deck');
 }
@@ -244,23 +243,7 @@ if (document.readyState === "loading") {
 if (import.meta && import.meta.hot) {
   import.meta.hot.accept(() => { bootAll(); });
 }
-// ── Akan Yazı (Marquee) Enjeksiyonu ──
-(function injectMarquee() {
-  const jerseySection = document.querySelector('.jersey-section');
-  if (jerseySection && !document.querySelector('.marquee-section')) {
-    const marqueeHTML = `
-      <section class="marquee-section">
-        <div class="marquee-track">
-          <span>PAS AĞLARI <span class="hl">·</span> XG HARİTALARI <span class="hl">·</span> MEKANİZMA RAPORLARI <span class="hl">·</span> ON-BALL VERİ <span class="hl">·</span> SPORTSBASE <span class="hl">·</span> </span>
-          <span>PAS AĞLARI <span class="hl">·</span> XG HARİTALARI <span class="hl">·</span> MEKANİZMA RAPORLARI <span class="hl">·</span> ON-BALL VERİ <span class="hl">·</span> SPORTSBASE <span class="hl">·</span> </span>
-        </div>
-      </section>
-    `;
-    jerseySection.insertAdjacentHTML('afterend', marqueeHTML);
-  }
-})();
-
-
+initLiveMarquee();
 
 // -- YAZIYA ÖZEL İNTERAKTİF GRAFİKLER --
 import { initShotMap } from '../charts/shotmap.js';
