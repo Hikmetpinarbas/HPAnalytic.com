@@ -1,0 +1,183 @@
+{
+  "package": "hpa-portable-donors.migration-002",
+  "version": "1.0.0",
+  "provenance": {
+    "sourcePullRequest": "Hikmetpinarbas/HPAnalytic.com#108",
+    "sourceBranch": "vibe/lab-product-migration-62ca0d",
+    "sourceHeadCommit": "97c19cf",
+    "deliveredTo": "review/dot-mobile-ui (telefon adayı)",
+    "deliveryBranch": "vibe/portable-donor-pack-ea2dbb",
+    "pr108Touched": false,
+    "note": "PR #108 üzerinde yeni push veya merge yapılmadı; dosyalar salt-okunur kopyalandı."
+  },
+  "donors": [
+    {
+      "id": "D1",
+      "name": "dynamic-manifest",
+      "purpose": "Katalog sayılarını sabit değerlerden koparır; public/assets/data gerçek veri dosyalarından üretir. Kaynak yoksa veya pipeline HOLD derse kayıt 'hold' listelenir, sayı uydurulmaz.",
+      "files": ["dynamic-manifest/build-lab-manifest.mjs"],
+      "sourceFiles": {
+        "scripts/build-lab-manifest.mjs": {
+          "originCommit": "d4fe5ff",
+          "blobSha@97c19cf": "8797f0f95d1659f89ef9ea9379d39669f5130b0a",
+          "copiedVerbatim": true
+        }
+      },
+      "dependencies": {
+        "runtime": ["node:fs", "node:path"],
+        "npm": [],
+        "browser": []
+      },
+      "imports": {
+        "inbound": "npm run ile çağrılır: node donors/migration-002/dynamic-manifest/build-lab-manifest.mjs",
+        "outbound": []
+      },
+      "css": null,
+      "dataContract": {
+        "output": "public/assets/data/lab_manifest.json",
+        "schema": "hpa.lab_manifest.v1",
+        "schemaFile": "payload/lab-manifest.schema.json",
+        "inputs": [
+          "/assets/data/shot_map.json",
+          "/assets/data/pass_network.json",
+          "/assets/data/sl_rankings.json",
+          "/assets/data/sl_advanced.json",
+          "/assets/data/crystal-palace/pitch_layers_meta.json"
+        ],
+        "rules": [
+          "HOLD kayıtta count ve unit null'dır; hiçbir sayı uydurulmaz.",
+          "Kaynak dosya yoksa kayıt 'hold' durumunda listelenir."
+        ]
+      },
+      "tests": ["tests/lab-manifest.test.mjs"],
+      "integration": "phone build zincirine 'node donors/migration-002/dynamic-manifest/build-lab-manifest.mjs' adımı eklenebilir (opsiyonel); mevcut veri dosyaları telefon adayında mevcut.",
+      "adaptations": []
+    },
+    {
+      "id": "D2",
+      "name": "status-system",
+      "purpose": "Ortak asenkron durum sistemi (hpa.status.v1): her mount noktası ve katalog yüklemesi yalnızca loading/ready/error/hold durumlarından birinde olur. HOLD hata değildir; veri bilinçli olarak yayınlanmamıştır.",
+      "files": ["status-system/status-system.js", "status-system/status.css"],
+      "sourceFiles": {
+        "src/js/status-system.js": {
+          "originCommit": "d4fe5ff",
+          "blobSha@97c19cf": "9d5523e8c8edf43e5100b541cf2af9022c142c45",
+          "copiedVerbatim": true
+        },
+        "src/css/status.css": {
+          "originCommit": "33f1cc1",
+          "blobSha@97c19cf": "ee50b71def0d8e12d662f5cefbc2aa54afcc00be",
+          "copiedVerbatim": true
+        }
+      },
+      "dependencies": {
+        "runtime": ["DOM (document.createElement)"],
+        "npm": [],
+        "browser": ["ES2020 modules"]
+      },
+      "imports": {
+        "inbound": "import { renderStatus, mountStatus, clearStatus, resolveStatusView, STATUS_STATES } from 'donors/migration-002/status-system/status-system.js'",
+        "outbound": []
+      },
+      "css": {
+        "file": "status-system/status.css",
+        "scope": ".hpa-status ve .hpa-status--{loading,ready,error,hold} alt sınıfları; tüm kurallar .hpa-status önekiyle kapsamlıdır.",
+        "tokensUsed": ["--line", "--bg-elev", "--ink-soft", "--ink-faint", "--mono", "--orange", "--proxy", "--neon"],
+        "tokenNote": "Telefon adayının src/css/tokens.css dosyası bu tokenların tamamını tanımlar (--proxy, --orange, --neon, --ink-faint dahil); fallback değerleri korunmuştur.",
+        "reducedMotion": "prefers-reduced-motion ile spinner kapatılır."
+      },
+      "dataContract": {
+        "payloadSchema": "payload/status-payload.schema.json",
+        "states": ["loading", "ready", "error", "hold"],
+        "domMapping": "role=alert yalnızca error'da; aria-live loading'de off, diğerlerinde polite; ready'de kutu DOM'dan tamamen kaldırılır."
+      },
+      "tests": ["tests/status-contract.test.mjs"],
+      "integration": "import edilip renderStatus(host, { state, label, detail, retry }) ile çağrılır; status.css Vite girişine eklenir.",
+      "adaptations": []
+    },
+    {
+      "id": "D3",
+      "name": "viz-mount",
+      "purpose": "Idempotent mount adaptörü: her grafik mount noktası bir kez init edilir; motorların hesaplama mantığı değiştirilmez, yalnızca UI durumları sarılır. Hata durumunda eski panel içeriği korunur ve yeniden deneme sunulur.",
+      "files": ["viz-mount/viz-mount.js"],
+      "sourceFiles": {
+        "src/js/viz-mount.js": {
+          "originCommit": "d4fe5ff",
+          "blobSha@97c19cf": "b2746bb4cf2f51809c47800d118a90cb6d620e9f",
+          "copiedVerbatim": false
+        }
+      },
+      "dependencies": {
+        "runtime": ["DOM (getElementById, dataset)"],
+        "npm": [],
+        "browser": ["ES2020 modules"],
+        "packageInternal": ["D2 status-system"]
+      },
+      "imports": {
+        "inbound": "import { mountViz, isMounted } from 'donors/migration-002/viz-mount/viz-mount.js'",
+        "outbound": ["../status-system/status-system.js"]
+      },
+      "css": null,
+      "cssNote": "Durum görselliğini D2'nin kapsamlı CSS'i üzerinden alır; kendi CSS'i yoktur.",
+      "dataContract": {
+        "payloadSchema": "payload/status-payload.schema.json",
+        "mountGuards": ["dataset.vizMounted === 'true' → tekrar init etmez", "dataset.vizPending === 'true' → çifte mount etmez"],
+        "holdWhen": "init sonucu holdWhen(result, container) true dönerse panel HOLD durumuna geçer."
+      },
+      "tests": ["tests/viz-mount.test.mjs"],
+      "integration": "mountViz({ containerId, init, loadingLabel, holdWhen }) — init(container) mevcut grafik motorunu çağırır; motor dosyası değiştirilmez.",
+      "adaptations": [
+        "Yalnızca import yolu paket düzenine uyarlanmıştır: './status-system.js' → '../status-system/status-system.js'. Kod gövdesi birebirdir."
+      ]
+    },
+    {
+      "id": "D4",
+      "name": "catalog-filter",
+      "purpose": "Katalog filtreleme / yayın kapısı: published=false veya status∈{draft,taslak,wip,review,hold} olan içerik kataloglara ve public alana düşmez. Geriye dönük uyumlu: meta bildirmiyorsa içerik yayına hazırdır.",
+      "files": ["catalog-filter/catalog-filter.js"],
+      "sourceFiles": {
+        "scripts/lib/publication-gate.mjs": {
+          "originCommit": "7f0f921",
+          "blobSha@97c19cf": "28f9298bab8fdc0c229fc21247d70895ee9cc6ed",
+          "copiedVerbatim": false
+        }
+      },
+      "dependencies": {
+        "runtime": [],
+        "npm": [],
+        "browser": []
+      },
+      "imports": {
+        "inbound": "import { isPublished, filterPublished } from 'donors/migration-002/catalog-filter/catalog-filter.js'",
+        "outbound": []
+      },
+      "css": null,
+      "dataContract": {
+        "input": "frontmatter meta nesnesi (published, status alanları)",
+        "output": "{ published: boolean, reason: string|null }",
+        "unpublishedStatuses": ["draft", "taslak", "wip", "review", "hold", "gözden geçirme"],
+        "rules": [
+          "HOLD/filtrelenen kayıt için hiçbir sayı veya özet üretilmez.",
+          "isPublished saf fonksiyondur; DOM ve dosya sistemine dokunmaz."
+        ]
+      },
+      "tests": ["tests/catalog-filter.test.mjs"],
+      "integration": "Derleme adımında katalog üretimi öncesi filterPublished(records, getMeta) ile uygulanır. Telefon adayının mevcut scripts/publication-hold.mjs kapısı ile çakışmaz: donör opt-in'dir, hiçbir mevcut boru hattı değiştirilmedi.",
+      "adaptations": [
+        "isPublished ve UNPUBLISHED_STATUS kümesi birebir kopyalandı.",
+        "Ek olarak saf yardımcı filterPublished(records, getMeta) eklendi; mevcut mantık değiştirilmedi."
+      ]
+    }
+  ],
+  "sharedArtifacts": [
+    { "file": "payload/status-payload.schema.json", "origin": "docs/migration/payload/status-payload.schema.json @ 97c19cf (0e9aa640)" },
+    { "file": "payload/lab-manifest.schema.json", "origin": "docs/migration/payload/lab-manifest.schema.json @ 97c19cf (ca71b2a5)" },
+    { "file": "SHA256SUMS", "origin": "bu paket için üretilmiştir" }
+  ],
+  "verification": {
+    "donorTests": { "command": "node --test \"donors/migration-002/tests/*.test.mjs\"", "result": "20/20 geçti" },
+    "phoneTests": { "command": "node --test \"tests/*.test.mjs\"", "result": "23/23 geçti (npm run build sonrası)" },
+    "phoneBuild": { "command": "npm run build", "result": "geçti (build-yazi + vite + verify-publication-hold)" },
+    "generated": "test çalıştırması public/assets/data/lab_manifest.json üretir; bu dosya pakete dahil değildir ve commitlenmez."
+  }
+}

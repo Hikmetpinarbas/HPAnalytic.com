@@ -1,0 +1,52 @@
+/* HPAnalytic ortak asenkron durum göstergesi.
+   Tüm mount noktaları ve kataloglar aynı ürün dilini kullanır. */
+
+.hpa-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 20px;
+  margin: 12px 0;
+  border: 1px solid var(--line, #1B1B21);
+  background: var(--bg-elev, #0F0F13);
+  color: var(--ink-soft, #8A8A93);
+  font-family: var(--mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.hpa-status-icon {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  border: 1.5px solid currentColor;
+}
+
+.hpa-status--loading .hpa-status-icon { border-radius: 50%; border-top-color: transparent; animation: hpa-status-spin 0.9s linear infinite; }
+.hpa-status--ready .hpa-status-icon { display: none; }
+.hpa-status--error .hpa-status-icon { border-color: var(--orange, #FF6B35); }
+.hpa-status--hold .hpa-status-icon { background: var(--proxy, #D4A548); border-color: var(--proxy, #D4A548); }
+
+.hpa-status--hold { color: var(--proxy, #D4A548); }
+.hpa-status--error { color: var(--orange, #FF6B35); border-color: color-mix(in srgb, var(--orange, #FF6B35) 45%, transparent); }
+
+.hpa-status-detail { color: var(--ink-faint, #4A4A52); }
+.hpa-status--hold .hpa-status-detail { color: inherit; opacity: 0.75; }
+
+.hpa-status-retry {
+  margin-left: auto;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid currentColor;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.hpa-status-retry:hover { color: var(--neon, #B4FF39); }
+
+@keyframes hpa-status-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hpa-status--loading .hpa-status-icon { animation: none; }
+}
