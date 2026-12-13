@@ -77,11 +77,13 @@ export function initMasthead() {
   const actions = header.querySelector('.nav-actions');
   let indexBtn = null;
   if (actions) {
-    indexBtn = document.createElement('button');
+    indexBtn = actions.querySelector('#index-btn') || document.createElement('button');
     indexBtn.className = 'index-btn';
     indexBtn.setAttribute('aria-label', 'İçindekiler');
-    indexBtn.innerHTML = '<span class="index-icon"></span>';
-    actions.insertBefore(indexBtn, actions.firstChild);
+    if (!indexBtn.parentElement) {
+      indexBtn.innerHTML = '<span class="index-icon"></span>';
+      actions.insertBefore(indexBtn, actions.firstChild);
+    }
 
     indexBtn.addEventListener('click', () => {
       indexOpen = !indexOpen;

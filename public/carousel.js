@@ -10,12 +10,22 @@
     const res = await fetch('/assets/data/articles.json');
     articles = await res.json();
   } catch (e) {
-    articles = [
-      { slug: 'mac-besiktas-crystal-palace-2026-10-22', type: 'mac', date: '22.10.2026', title: 'Kristal köşk nasıl yıkılır?', excerpt: "Palace'ın en sık tekrarlayan pas zinciri geriye gidiyor.", read: 8 },
-      { slug: 'mac-lille-galatasaray-2026-10-21', type: 'mac', date: '21.10.2026', title: 'Lille — Galatasaray', excerpt: 'Lille topu kendi yarısında Avrupa\'da en çok kaybeden ikinci takım.', read: 9 },
-      { slug: 'articles-matematik-yalan-soylemeyi-bilmez', type: 'metrik', date: '29.10.2026', title: 'Matematik yalan söylemeyi bilmez', excerpt: 'Tukey, Box ve Goodhart ile istatistik ve yorumun sınırları.', read: 10 },
-      { slug: 'portraits-vosse-de-boode', type: 'portre', date: '28.10.2026', title: 'Vosse de Boode', excerpt: 'Bilimin sahayla buluştuğu yer.', read: 6 },
-    ];
+    track.innerHTML = `
+      <div class="hpa-status hpa-status--hold" data-state="hold" role="status" aria-live="polite">
+        <span class="hpa-status-icon" aria-hidden="true"></span>
+        <span class="hpa-status-text">Askıda</span>
+        <span class="hpa-status-detail">Yazı kataloğu doğrulanamadı; yayınlanmamış içerik gösterilmez.</span>
+      </div>`;
+    return;
+  }
+  if (!Array.isArray(articles) || !articles.length) {
+    track.innerHTML = `
+      <div class="hpa-status hpa-status--hold" data-state="hold" role="status" aria-live="polite">
+        <span class="hpa-status-icon" aria-hidden="true"></span>
+        <span class="hpa-status-text">Askıda</span>
+        <span class="hpa-status-detail">Katalogda yayına hazır yazı yok.</span>
+      </div>`;
+    return;
   }
 
   const LABEL = { mac: 'MAÇ DOSYASI', metrik: 'METRİK', portre: 'PORTRE', scouting: 'SCOUTING', kultur: 'KÜLTÜR', articles: 'ANALİZ', portraits: 'PORTRE' };
