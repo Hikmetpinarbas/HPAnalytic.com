@@ -1,0 +1,71 @@
+{
+  "$schema": "hpa/migration/dependency-map.v1",
+  "title": "HPAnalytic Bileşen Bağımlılık Haritası",
+  "generatedAt": "vibe/lab-product-migration-62ca0d",
+  "head": "33f1cc1 (base: d1dbb09 vibe/lab-frontend-integration-f1cfd9 ← main 68d0fdc)",
+  "pages": {
+    "index.html": {
+      "role": "Ana sayfa (Vite build input)",
+      "css": ["/src/css/tokens.css", "/src/css/base.css", "/assets/hpa-editorial.css"],
+      "jsModules": ["src/js/main.js"],
+      "jsModuleImports": [
+        "src/js/main.js → split-type, lenis, gsap, gsap/ScrollTrigger",
+        "src/js/main.js → matrix-hero, tactical-showcase, live-marquee, menu, week-story, mechanism, explore, dl-teaser, lig, oyuncular, kars, jersey, palette, motion-tokens, masthead"
+      ],
+      "legacyScripts": ["/reveal.js", "/carousel.js", "/page-transition.js", "/progress-indicator.js", "/extras.js", "/extras2.js", "/src/js/gsap-micro.js"],
+      "data": ["/assets/data/articles.json", "/assets/data/marquee_texts.json"],
+      "mountPoints": ["#journal-carousel (carousel.js → articles.json)", "#explore-latest (HPA_LATEST markers, build-yazi)", "[data-viz] scroll reveal"],
+      "generatedBlocks": ["<!-- HPA_LATEST_START/END --> scripts/build-yazi.mjs tarafından yazılır"]
+    },
+    "lab.html": {
+      "role": "Data Lab interaktif sayfa (Vite build input, donör çalışması)",
+      "css": ["/src/css/tokens.css", "/src/css/base.css", "/src/css/lab-editorial.css", "/src/css/status.css"],
+      "jsModules": ["src/js/lab-main.js"],
+      "jsModuleImports": [
+        "src/js/lab-main.js → menu, palette, lig, oyuncular, kars",
+        "src/js/lab-main.js → charts/shotmap, charts/passnet, js/viz/pitch-layers-view",
+        "src/js/lab-main.js → viz-mount (mount adaptörü), lab-catalog (manifest)"
+      ],
+      "data": ["/assets/data/shot_map.json", "/assets/data/pass_network.json", "/assets/data/sl_rankings.json", "/assets/data/sl_advanced.json", "/assets/data/crystal-palace/*", "/assets/data/lab_manifest.json"],
+      "mountPoints": ["#shotmap-container", "#passnet-container", "#lig-container", "#oyuncular-container", "#kars-container", "#saha-container"],
+      "stateBehavior": "Tüm mount noktaları src/js/viz-mount.js adaptöründen geçer: loading→ready/error/hold"
+    },
+    "public/lab/index.html": {
+      "role": "Hazine Odası hub (statik)",
+      "links": ["/lab/manifesto.html", "/lab/veri-sozlugu.html", "/lab/arsiv.html", "/lab.html", "/lab/datalab-gallery.html"],
+      "jsModules": [],
+      "notes": "Statik; 05 numaralı kapı yeni görsel kataloğa bağlanır"
+    },
+    "public/lab/datalab-gallery.html": {
+      "role": "Data Lab görsel katalog sayfası (statik, YENİ)",
+      "css": ["/assets/css/status.css", "inline tema/token CSS"],
+      "jsModules": ["/assets/js/lab-catalog-embed.js (esbuild bundle)"],
+      "data": ["/assets/data/lab_manifest.json"],
+      "mountPoints": ["[data-lab-catalog]"],
+      "dependencyOnLabHtml": "yok — yalnızca bağlantı verir, modül lab.html'i import etmez"
+    },
+    "public/yazi/*.html": {
+      "role": "Makale sayfaları (scripts/build-yazi.mjs üretimi)",
+      "generator": "content/yazilar/*.md → marked + esbuild article-viz bundle",
+      "gate": "scripts/lib/publication-gate.mjs — published:false / status:draft içerenler üretilmez"
+    },
+    "_arsiv, public/hazine": {
+      "role": "Arşiv ve hazine varlıkları (statik)"
+    }
+  },
+  "sharedModules": {
+    "src/js/status-system.js": ["lab-main.js", "lab-catalog.js", "lab-catalog-embed.js", "viz-mount.js"],
+    "src/js/lab-catalog.js": ["lab-main.js (Vite sayfası)", "lab-catalog-embed.js (statik sayfalar)"],
+    "src/js/viz-mount.js": ["lab-main.js"],
+    "src/js/menu.js": ["main.js (index)", "lab-main.js (lab)"],
+    "src/js/motion-tokens.js": ["main.js", "charts/*"],
+    "scripts/build-lab-manifest.mjs": ["npm run build", "npm run build:manifest"],
+    "scripts/build-yazi.mjs": ["npm run build", "public/assets/js/article-viz.js", "public/assets/js/lab-catalog-embed.js", "public/assets/css/status.css", "public/gsap-micro.js"],
+    "scripts/lib/publication-gate.mjs": ["scripts/build-yazi.mjs"]
+  },
+  "dataFlow": {
+    "katalogSayilari": "public/assets/data/*.json → scripts/build-lab-manifest.mjs → lab_manifest.json → lab-catalog (lab.html + datalab-gallery.html). Sabit sayı bağlantısı kaldırıldı.",
+    "editorialKatalog": "content/yazilar/*.md → build-yazi (gate) → public/yazi/*.html + index HPA_LATEST + articles.json (html varlığı doğrulanır)",
+    "durumSözleşmesi": "hpa.status.v1 → hpa-status CSS sınıfları"
+  }
+}

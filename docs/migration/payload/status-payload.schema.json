@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hpa/migration/payload/status-payload.schema.json",
+  "title": "HPAnalytic Ortak Durum Payload Sözleşmesi (hpa.status.v1)",
+  "description": "Her mount noktası ve katalog yüklemesi için dört durum: loading, ready, error, hold. HOLD hata değildir: veri bilinçli olarak yayınlanmadı.",
+  "type": "object",
+  "required": ["state"],
+  "properties": {
+    "state": {
+      "type": "string",
+      "enum": ["loading", "ready", "error", "hold"],
+      "description": "loading: veri bekleniyor; ready: panel içeriği görünür; error: yüklenemedi, retry sunulur; hold: pipeline/publication kararı askıda, sayı gösterilmez."
+    },
+    "label": {
+      "type": "string",
+      "description": "Varsayılan etiketler: Yükleniyor / (boş) / Yüklenemedi / Askıda."
+    },
+    "detail": {
+      "type": ["string", "null"],
+      "description": "İnsan okur ek bilgi. HOLD için pipeline karar gerekçesi (örn. 'pipeline kararı: HOLD (publication_approved=false)')."
+    },
+    "retry": {
+      "type": ["string", "null"],
+      "description": "DOM sözleşmesinde yeniden deneme çağrısı; JSON payload'ta null."
+    }
+  },
+  "domMapping": {
+    "cssClassPrefix": "hpa-status--",
+    "stateClasses": {
+      "loading": "hpa-status--loading",
+      "ready": "hpa-status--ready",
+      "error": "hpa-status--error",
+      "hold": "hpa-status--hold"
+    },
+    "roles": { "error": "alert", "others": "status" },
+    "ariaLive": { "loading": "off", "error": "polite", "hold": "polite" },
+    "stylesheet": "/src/css/status.css (Vite sayfaları) · /assets/css/status.css (statik public sayfaları)",
+    "module": "src/js/status-system.js → resolveStatusView / renderStatus"
+  },
+  "consumers": [
+    "src/js/viz-mount.js (tüm grafik mount noktaları)",
+    "src/js/lab-catalog.js (katalog yükleme)",
+    "public/carousel.js (yazı kataloğu fetch hatası / boş katalog)"
+  ],
+  "rules": [
+    "HOLD durumunda hiçbir sayı/metrik uydurulmaz; count null gösterilir.",
+    "error durumunda eski panel içeriği korunur ve 'Yeniden dene' sunulur.",
+    "ready durumunda durum kutusu DOM'dan tamamen kaldırılır."
+  ]
+}

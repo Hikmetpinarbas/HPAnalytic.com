@@ -1,0 +1,113 @@
+{
+  "$schema": "hpa/migration/ui-compat-matrix.v1",
+  "title": "UI Uyumluluk Matrisi — eski tasarım → yeni tasarım geçişi",
+  "scope": "index.html, lab.html, public/lab/*, public/yazi (build), yeni bileşenler",
+  "areas": [
+    {
+      "area": "CSS çakışmaları",
+      "status": "fixed",
+      "finding": "lab-editorial.css panel gizleme (.lab-panel:not(.active)) ile status kutuları çakışma riski taşımıyor; status.css ayrı katman, tema değişkenleri var(--line/--bg-elev) üzerinden fallback'li.",
+      "fix": "src/css/status.css bağımsız sınıf ad alanı (hpa-status--*) ile eklendi; donör CSS'i korunmuş durumda.",
+      "tests": ["tests/ui-compat.test.mjs: ortak durum CSS'i dört durumu kapsar", "tests/lab-integration.test.mjs (donör): editorial katman kuralları"]
+    },
+    {
+      "area": "Tema değişkenleri",
+      "status": "fixed",
+      "finding": "datalab-gallery.html (statik) tokens.css'i import edemez; lab.html ile tema kopması riski vardı.",
+      "fix": "Statik sayfaya tokens ile uyumlu [data-theme=\"light\"] fallback değişken seti inline verildi; tema boot betiği (hpa-theme) her sayfada zorunlu kılındı.",
+      "tests": ["tests/ui-compat.test.mjs: tema boot + data-theme her sayfada", "tests/ui-compat.test.mjs: font aile sözleşmesi"]
+    },
+    {
+      "area": "Mobil menü",
+      "status": "fixed",
+      "finding": "Ana sayfada #index-btn statik butonunun hiçbir handler'ı yoktu; menu.js mobil çekmecesi yalnızca #mobile-burger'a bağlanıyordu → mobilde menü çalışmıyordu.",
+      "fix": "menu.js: #mobile-burger yoksa #index-btn'e fallback. masthead.js: mevcut #index-btn'i yeniden kullanıyor (kopya hamburger butonu üretimi durduruldu).",
+      "tests": ["tests/ui-compat.test.mjs: mobil menü tetikleyicileri her menü yüklü sayfada çözülür"]
+    },
+    {
+      "area": "Navigasyon",
+      "status": "ok",
+      "finding": "lab.html navigasyonu ve hazine hub bağlantıları donör çalışmasıyla tutarlı; /lab.html kapısı açık.",
+      "fix": "Hazine hub'ına 05 · Görsel katalog kapısı eklendi (datalab-gallery.html).",
+      "tests": ["tests/lab-integration.test.mjs (donör): hub /lab.html kapısı"]
+    },
+    {
+      "area": "Başlıklar",
+      "status": "ok",
+      "finding": "lab-chapter-head aria-live başlık güncellemesi donör çalışmasında mevcut ve korunmuş durumda.",
+      "fix": null,
+      "tests": ["tests/lab-integration.test.mjs (donör): tablist semantiği"]
+    },
+    {
+      "area": "Grafik mount noktaları",
+      "status": "fixed",
+      "finding": "ensure* fonksiyonları boolean flag tabanlıydı; çift init, hata durumunda boş panel ve tekrar deneme yoktu.",
+      "fix": "src/js/viz-mount.js: dataset tabanlı idempotent mount, loading/hold/error durumları, retry. Motor mantığı (shotmap/passnet/pitch-layers) değiştirilmedi.",
+      "tests": ["tests/viz-mount.test.mjs: idempotency, hata+retry, hold"]
+    },
+    {
+      "area": "Animasyon lifecycle",
+      "status": "ok",
+      "finding": "prefers-reduced-motion donör katmanında ve yeni status.css'te karşılanıyor; GSAP lifecycle motorlarına dokunulmadı.",
+      "fix": "status.css reduced-motion kuralı eklendi.",
+      "tests": ["tests/ui-compat.test.mjs: reduced motion kapsamı"]
+    },
+    {
+      "area": "Font yükleme",
+      "status": "ok",
+      "finding": "Dört sayfa da aynı üç aileyi (Hanken Grotesk, Newsreader, JetBrains Mono) aynı Google Fonts sözleşmesiyle yüklüyor.",
+      "fix": null,
+      "tests": ["tests/ui-compat.test.mjs: font ailesi sözleşmesi"]
+    },
+    {
+      "area": "Tekrarlanan bileşenler",
+      "status": "fixed",
+      "finding": "İki mobil menü sistemi (menu.js mobile-drawer vs masthead index-btn) aynı sayfada çift buton üretiyordu; katalog modülü lab.html'e kilitliydi.",
+      "fix": "masthead yeniden kullanım guard'ı; lab-catalog.js paylaşımlı modül tek kaynaktan iki sayfaya servis ediyor.",
+      "tests": ["tests/ui-compat.test.mjs: masthead yeniden kullanım", "tests/ui-compat.test.mjs: duplicate DOM id taraması"]
+    },
+    {
+      "area": "Statik asset yolları",
+      "status": "fixed",
+      "finding": "datalab-gallery.html'in ihtiyaç duyduğu /assets/js ve /assets/css çıktıları yoktu.",
+      "fix": "build-yazi.mjs lab-catalog-embed.js bundle'ı ve status.css kopyasını public/assets altına üretir; test tüm href/src yollarını varlık olarak doğrular.",
+      "tests": ["tests/ui-compat.test.mjs: statik sayfa asset yolları çözülür"]
+    },
+    {
+      "area": "split-type bağımlılığı",
+      "status": "fixed",
+      "finding": "src/js/main.js 'split-type' import ediyordu ama main dalında package.json bağımlılığı yoktu → npm run build kırılıyor (kanıtlandı: Rollup resolution hatası). Donör dalında bağımlılık tanımlı; main'e taşıma integration.patch ile.",
+      "fix": "Kaynak çözümü: dependency tanımı (yeniden ekleme yok, donör satırı korunuyor) + regresyon testi.",
+      "tests": ["tests/ui-compat.test.mjs: split-type tanımı + bare import sözleşmesi"]
+    },
+    {
+      "area": "Yayın kapısı (katalog bütünlüğü)",
+      "status": "fixed",
+      "finding": "draft.md doğrudan public/yazi/draft.html olarak üretiliyor ve ana sayfa HPA_LATEST'e giriyordu (canlı yeniden üretimde kanıtlandı); articles.json'da HTML'i olmayan 15 hayalet kayıt vardı.",
+      "fix": "scripts/lib/publication-gate.mjs (published/status), draft.md published:false işaretlendi, articles.json yayın-varlığı prune'ı, carousel.js fetch hatasında HOLD.",
+      "tests": ["tests/publication-gate.test.mjs", "tests/build-publication.test.mjs (güncellenmiş sözleşme)"]
+    },
+    {
+      "area": "Grafik kataloğu sayı bağlama",
+      "status": "fixed",
+      "finding": "lab.html ve lab-main.js sabit sayılar taşıyordu (21 şut, 325 oyuncu, 18 takım, 162 maç); saha bölümünün pipeline HOLD kararı görünmüyordu.",
+      "fix": "scripts/build-lab-manifest.mjs gerçek veriden sayı üretir; saha kaydı pipeline'ın publication_approved=false kararını HOLD olarak taşır; HTML sabit sayılardan arındırıldı.",
+      "tests": ["tests/lab-manifest.test.mjs"]
+    },
+    {
+      "area": "Framework/paralel site",
+      "status": "ok",
+      "finding": "Yeni framework eklenmedi; mevcut Vite + esbuild + node:test zinciri kullanıldı. Paralel site yok; datalab-gallery.html mevcut public/lab yapısına oturur.",
+      "fix": null,
+      "tests": ["package.json scripts sözleşmesi"]
+    }
+  ],
+  "legend": {
+    "fixed": "uyumsuzluk bulundu ve test edilebilir düzeltme uygulandı",
+    "ok": "incelendi, uyumsuzluk bulunmadı"
+  },
+  "knownGaps": [
+    "public/yazi altında md kaynağı olmayan 2 eski HTML (galatasaray-stuttgart-gecis-haritasi, galatasaray-stuttgart-xg-paradoksu) URL olarak korunuyor; kataloglara alınmıyor. Kaynak md geri getirilirse otomatik kataloğa girer.",
+    "articles.json'u repo dışı bir süreç de üretebildiğinden prune adımı her build'de tekrar doğrular."
+  ]
+}

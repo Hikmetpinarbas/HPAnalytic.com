@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hpa/migration/payload/lab-manifest.schema.json",
+  "title": "Data Lab Katalog Manifesti (hpa.lab_manifest.v1)",
+  "description": "public/assets/data gerçek veri dosyalarından scripts/build-lab-manifest.mjs tarafından üretilir. Katalog kayıtları sabit sayılara bağlı değildir.",
+  "type": "object",
+  "required": ["schema", "entries"],
+  "properties": {
+    "schema": { "const": "hpa.lab_manifest.v1" },
+    "generatedFrom": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "status", "sources"],
+        "properties": {
+          "id": { "enum": ["sut", "pas", "lig", "oyuncular", "kars", "saha"] },
+          "label": { "type": "string" },
+          "status": { "enum": ["ready", "hold"] },
+          "count": { "type": ["number", "null"], "description": "HOLD'ta null; uydurma yok." },
+          "unit": { "type": ["string", "null"] },
+          "hold_reason": { "type": ["string", "null"] },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": { "type": "string", "pattern": "^/assets/data/" },
+                "exists": { "type": "boolean" },
+                "note": { "type": "string" }
+              }
+            }
+          },
+          "pipeline": {
+            "type": ["object", "null"],
+            "properties": {
+              "hold": { "type": "boolean" },
+              "reason": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "buildEntry": "npm run build:manifest · çıktı: public/assets/data/lab_manifest.json",
+  "holdSources": [
+    "kaynak dosya yok",
+    "pipeline_validation.release === 'HOLD' veya publication_approved === false",
+    "boş veri (0 kayıt)"
+  ],
+  "consumers": [
+    "src/js/lab-main.js (lab.html bölüm sayıları ve lab-meta)",
+    "src/js/lab-catalog-embed.js → public/lab/datalab-gallery.html katalog kartları"
+  ]
+}

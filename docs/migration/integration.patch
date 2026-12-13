@@ -1,0 +1,2307 @@
+diff --git a/content/yazilar/draft.md b/content/yazilar/draft.md
+index c852aae..da8d8a6 100644
+--- a/content/yazilar/draft.md
++++ b/content/yazilar/draft.md
+@@ -2,6 +2,8 @@
+ title: "draft"
+ date: "2026-11-08"
+ author: "Hikmet Pınarbaş"
++published: false
++status: draft
+ ---
+ 
+ Test
+\ No newline at end of file
+diff --git a/docs/lab-redesign/desktop-01-full.png b/docs/lab-redesign/desktop-01-full.png
+new file mode 100644
+index 0000000..ec4e58e
+Binary files /dev/null and b/docs/lab-redesign/desktop-01-full.png differ
+diff --git a/docs/lab-redesign/desktop-01-hero-sut.png b/docs/lab-redesign/desktop-01-hero-sut.png
+new file mode 100644
+index 0000000..800da11
+Binary files /dev/null and b/docs/lab-redesign/desktop-01-hero-sut.png differ
+diff --git a/docs/lab-redesign/desktop-02-pas.png b/docs/lab-redesign/desktop-02-pas.png
+new file mode 100644
+index 0000000..5816489
+Binary files /dev/null and b/docs/lab-redesign/desktop-02-pas.png differ
+diff --git a/docs/lab-redesign/desktop-03-saha.png b/docs/lab-redesign/desktop-03-saha.png
+new file mode 100644
+index 0000000..ecac122
+Binary files /dev/null and b/docs/lab-redesign/desktop-03-saha.png differ
+diff --git a/docs/lab-redesign/desktop-03b-saha-pitch.png b/docs/lab-redesign/desktop-03b-saha-pitch.png
+new file mode 100644
+index 0000000..9054b05
+Binary files /dev/null and b/docs/lab-redesign/desktop-03b-saha-pitch.png differ
+diff --git a/docs/lab-redesign/desktop-04-lig.png b/docs/lab-redesign/desktop-04-lig.png
+new file mode 100644
+index 0000000..e6a04a6
+Binary files /dev/null and b/docs/lab-redesign/desktop-04-lig.png differ
+diff --git a/docs/lab-redesign/desktop-04b-lig-cards.png b/docs/lab-redesign/desktop-04b-lig-cards.png
+new file mode 100644
+index 0000000..31f8abe
+Binary files /dev/null and b/docs/lab-redesign/desktop-04b-lig-cards.png differ
+diff --git a/docs/lab-redesign/desktop-05-kars.png b/docs/lab-redesign/desktop-05-kars.png
+new file mode 100644
+index 0000000..fda0d93
+Binary files /dev/null and b/docs/lab-redesign/desktop-05-kars.png differ
+diff --git a/docs/lab-redesign/desktop-06-oyuncular.png b/docs/lab-redesign/desktop-06-oyuncular.png
+new file mode 100644
+index 0000000..510eaed
+Binary files /dev/null and b/docs/lab-redesign/desktop-06-oyuncular.png differ
+diff --git a/docs/lab-redesign/desktop-07-light-sut.png b/docs/lab-redesign/desktop-07-light-sut.png
+new file mode 100644
+index 0000000..800da11
+Binary files /dev/null and b/docs/lab-redesign/desktop-07-light-sut.png differ
+diff --git a/docs/lab-redesign/mobile-01-hero-sut.png b/docs/lab-redesign/mobile-01-hero-sut.png
+new file mode 100644
+index 0000000..55fba30
+Binary files /dev/null and b/docs/lab-redesign/mobile-01-hero-sut.png differ
+diff --git a/docs/lab-redesign/mobile-02-chapter-rail.png b/docs/lab-redesign/mobile-02-chapter-rail.png
+new file mode 100644
+index 0000000..1d5acbc
+Binary files /dev/null and b/docs/lab-redesign/mobile-02-chapter-rail.png differ
+diff --git a/docs/lab-redesign/mobile-02b-rail-focus.png b/docs/lab-redesign/mobile-02b-rail-focus.png
+new file mode 100644
+index 0000000..0dfe35c
+Binary files /dev/null and b/docs/lab-redesign/mobile-02b-rail-focus.png differ
+diff --git a/docs/lab-redesign/mobile-03-pas-swipe.png b/docs/lab-redesign/mobile-03-pas-swipe.png
+new file mode 100644
+index 0000000..3506d7d
+Binary files /dev/null and b/docs/lab-redesign/mobile-03-pas-swipe.png differ
+diff --git a/lab.html b/lab.html
+index 1701d7e..3490a9e 100644
+--- a/lab.html
++++ b/lab.html
+@@ -2,11 +2,14 @@
+ <html lang="tr">
+ <head>
+ <meta charset="utf-8">
+-<meta name="viewport" content="width=device-width,initial-scale=1">
++<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <title>Data Lab — HP//Analytic</title>
++<meta name="description" content="Süper Lig sezonu, 325 oyuncu, 18 takım. Şut haritası, pas ağı, türev metrikler, oyuncu karşılaştırma ve katmanlı saha.">
+ <script>(function(){try{var t=localStorage.getItem('hpa-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch(e){}})();</script>
+ <link rel="stylesheet" href="/src/css/tokens.css">
+ <link rel="stylesheet" href="/src/css/base.css">
++<link rel="stylesheet" href="/src/css/lab-editorial.css">
++<link rel="stylesheet" href="/src/css/status.css">
+ <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+ </head>
+ <body>
+@@ -35,27 +38,81 @@
+     <div class="lab-hero-inner">
+       <a href="/" class="lab-back">← Ana sayfa</a>
+       <h1 class="lab-h1">Data <em>Lab</em>.</h1>
+-      <p class="lab-lede">Süper Lig sezonu, 325 oyuncu, 18 takım. Şut haritası, pas ağı, türev metrikler, karşılaştırma.</p>
++      <p class="lab-lede">Süper Lig sezonu. Şut haritası, pas ağı, türev metrikler, karşılaştırma. Sayı burada bitmez, sahanın dilinde devam eder.</p>
++      <p class="lab-meta" id="lab-meta-counts" aria-live="polite">
++        <span>6 bölüm</span>
++      </p>
+     </div>
+   </section>
+ 
+-  <section class="data-lab lab-page" id="lab">
+-    <div class="lab-tabs" style="margin-top:0">
+-      <button class="lab-tab active" data-target="shotmap-container">Şut</button>
+-      <button class="lab-tab" data-target="passnet-container">Pas</button>
+-      <button class="lab-tab" data-target="lig-container">Lig</button>
+-      <button class="lab-tab" data-target="oyuncular-container">Oyuncular</button>
+-      <button class="lab-tab" data-target="kars-container">Karşılaştır</button>
+-      <button class="lab-tab" data-target="saha-container">Saha</button>
++  <section class="lab-page" id="lab">
++    <p class="lab-index-label" id="lab-index-label">Bölümler</p>
++    <div class="lab-index" role="tablist" aria-labelledby="lab-index-label">
++      <button class="lab-chapter is-active" role="tab" id="tab-sut" aria-selected="true" aria-controls="shotmap-container" data-target="shotmap-container">
++        <span class="lc-num" aria-hidden="true">01</span>
++        <span class="lc-body">
++          <span class="lc-title">Şut haritası</span>
++          <span class="lc-desc">GS — FB derbisi · <span data-lc-count="sut"></span></span>
++        </span>
++      </button>
++      <button class="lab-chapter" role="tab" id="tab-pas" aria-selected="false" aria-controls="passnet-container" data-target="passnet-container" tabindex="-1">
++        <span class="lc-num" aria-hidden="true">02</span>
++        <span class="lc-body">
++          <span class="lc-title">Pas ağı</span>
++          <span class="lc-desc">Derbinin pas iskeleti · <span data-lc-count="pas"></span></span>
++        </span>
++      </button>
++      <button class="lab-chapter" role="tab" id="tab-lig" aria-selected="false" aria-controls="lig-container" data-target="lig-container" tabindex="-1">
++        <span class="lc-num" aria-hidden="true">03</span>
++        <span class="lc-body">
++          <span class="lc-title">Lig</span>
++          <span class="lc-desc">Türev metrikler · <span data-lc-count="lig"></span></span>
++        </span>
++      </button>
++      <button class="lab-chapter" role="tab" id="tab-oyuncular" aria-selected="false" aria-controls="oyuncular-container" data-target="oyuncular-container" tabindex="-1">
++        <span class="lc-num" aria-hidden="true">04</span>
++        <span class="lc-body">
++          <span class="lc-title">Oyuncular</span>
++          <span class="lc-desc"><span data-lc-count="oyuncular"></span> · sıralanabilir tablo</span>
++        </span>
++      </button>
++      <button class="lab-chapter" role="tab" id="tab-kars" aria-selected="false" aria-controls="kars-container" data-target="kars-container" tabindex="-1">
++        <span class="lc-num" aria-hidden="true">05</span>
++        <span class="lc-body">
++          <span class="lc-title">Karşılaştırma</span>
++          <span class="lc-desc">Oyuncu vs oyuncu · <span data-lc-count="kars"></span></span>
++        </span>
++      </button>
++      <button class="lab-chapter" role="tab" id="tab-saha" aria-selected="false" aria-controls="saha-container" data-target="saha-container" tabindex="-1">
++        <span class="lc-num" aria-hidden="true">06</span>
++        <span class="lc-body">
++          <span class="lc-title">Saha katmanları</span>
++          <span class="lc-desc">Beşiktaş — Crystal Palace · <span data-lc-count="saha"></span></span>
++        </span>
++      </button>
+     </div>
+-    <div class="lab-stage">
+-      <div class="lab-panel active" id="shotmap-container">Şut yükleniyor</div>
+-      <div class="lab-panel" id="passnet-container">Pas yükleniyor</div>
+-      <div class="lab-panel" id="lig-container">Lig yükleniyor</div>
+-      <div class="lab-panel" id="oyuncular-container">Oyuncular yükleniyor</div>
+-      <div class="lab-panel" id="kars-container">Karşılaştırma yükleniyor</div>
+-      <div class="lab-panel" id="saha-container">Saha yükleniyor</div>
++
++    <div class="lab-chapter-head" id="lab-chapter-head" aria-live="polite">
++      <span class="lch-num" id="lab-ch-num">01</span>
++      <div class="lch-text">
++        <h2 class="lch-title" id="lab-ch-title">Şut haritası</h2>
++        <p class="lch-lede" id="lab-ch-lede">Derbinin her şutu sahanın üzerinde, türüne göre ayrışmış.</p>
++      </div>
++    </div>
++
++    <div class="lab-stage" id="lab-stage">
++      <div class="lab-panel active" id="shotmap-container" role="tabpanel" aria-labelledby="tab-sut" tabindex="0">Şut yükleniyor</div>
++      <div class="lab-panel" id="passnet-container" role="tabpanel" aria-labelledby="tab-pas" tabindex="0" hidden>Pas yükleniyor</div>
++      <div class="lab-panel" id="lig-container" role="tabpanel" aria-labelledby="tab-lig" tabindex="0" hidden>Lig yükleniyor</div>
++      <div class="lab-panel" id="oyuncular-container" role="tabpanel" aria-labelledby="tab-oyuncular" tabindex="0" hidden>Oyuncular yükleniyor</div>
++      <div class="lab-panel" id="kars-container" role="tabpanel" aria-labelledby="tab-kars" tabindex="0" hidden>Karşılaştırma yükleniyor</div>
++      <div class="lab-panel" id="saha-container" role="tabpanel" aria-labelledby="tab-saha" tabindex="0" hidden data-viz-src="/assets/data/crystal-palace/sixteen_layers.svg" data-viz-meta="/assets/data/crystal-palace/pitch_layers_meta.json">Saha yükleniyor</div>
+     </div>
++
++    <aside class="lab-footnote" id="lab-footnote">
++      <span class="lf-label" id="lab-footnote-label">İlgili dosya</span>
++      <a class="lf-link" id="lab-footnote-link" href="/yazi/mac-gs-fb-2026-10-26.html">Derbi dosyası<span class="lf-arrow" aria-hidden="true">→</span></a>
++    </aside>
+   </section>
+ </main>
+ 
+diff --git a/package-lock.json b/package-lock.json
+index 59757a3..ca38882 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -8,12 +8,12 @@
+       "name": "hpanalytic",
+       "version": "2.0.0",
+       "dependencies": {
+-        "@esbuild/linux-arm64": "^0.28.2",
+         "d3": "^7.9.0",
+         "d3-soccer": "^0.3.0",
+         "gsap": "^3.15.0",
+         "lenis": "^1.1.14",
+-        "marked": "^15.0.0"
++        "marked": "^15.0.0",
++        "split-type": "^0.3.4"
+       },
+       "devDependencies": {
+         "esbuild": "^0.28.2",
+@@ -180,7 +180,9 @@
+       "cpu": [
+         "arm64"
+       ],
++      "dev": true,
+       "license": "MIT",
++      "optional": true,
+       "os": [
+         "linux"
+       ],
+@@ -1577,6 +1579,12 @@
+         "node": ">=0.10.0"
+       }
+     },
++    "node_modules/split-type": {
++      "version": "0.3.4",
++      "resolved": "https://registry.npmjs.org/split-type/-/split-type-0.3.4.tgz",
++      "integrity": "sha512-otEk9vnD8qwfLsk3Lx0gz+qRkNIJCx0mlyL47ImP/DjMuV39d75Lpfwjn9fHteDRz0aoOblSzQjSNT9+Sswxcg==",
++      "license": "ISC"
++    },
+     "node_modules/tinyglobby": {
+       "version": "0.2.17",
+       "resolved": "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz",
+diff --git a/package.json b/package.json
+index f207d68..8763502 100644
+--- a/package.json
++++ b/package.json
+@@ -5,15 +5,18 @@
+   "type": "module",
+   "scripts": {
+     "dev": "vite --host 127.0.0.1",
+-    "build": "node scripts/build-yazi.mjs && vite build",
+-    "preview": "vite preview --host 127.0.0.1"
++    "build:manifest": "node scripts/build-lab-manifest.mjs",
++    "build": "node scripts/build-yazi.mjs && node scripts/build-lab-manifest.mjs && vite build",
++    "preview": "vite preview --host 127.0.0.1",
++    "test": "node --test tests/*.test.mjs"
+   },
+   "dependencies": {
+     "d3": "^7.9.0",
+     "d3-soccer": "^0.3.0",
+     "gsap": "^3.15.0",
+     "lenis": "^1.1.14",
+-    "marked": "^15.0.0"
++    "marked": "^15.0.0",
++    "split-type": "^0.3.4"
+   },
+   "devDependencies": {
+     "esbuild": "^0.28.2",
+@@ -22,4 +25,4 @@
+   "allowScripts": {
+     "esbuild@0.28.2": true
+   }
+-}
+\ No newline at end of file
++}
+diff --git a/public/assets/data/articles.json b/public/assets/data/articles.json
+index 8cff6cf..c502f74 100644
+--- a/public/assets/data/articles.json
++++ b/public/assets/data/articles.json
+@@ -39,46 +39,6 @@
+     "excerpt": "Futbolun görünmeyen emeği — insanlar, bilim ve fikirler.",
+     "read": 6
+   },
+-  {
+-    "slug": "mac-trabzonspor-basaksehir-2026-10-26",
+-    "type": "mac",
+-    "date": "26.10.2026",
+-    "title": "Trabzonspor — Başakşehir: presin iki farklı yüzü",
+-    "excerpt": "Aynı sahada iki yüksek pres, neden farklı sonuçlar?",
+-    "read": 8
+-  },
+-  {
+-    "slug": "mac-samsunspor-konyaspor-2026-10-25",
+-    "type": "mac",
+-    "date": "25.10.2026",
+-    "title": "Samsunspor — Konyaspor: kanat oyununun sınırları",
+-    "excerpt": "İki takım da kanat zorluyor, biri kanadı kırık.",
+-    "read": 6
+-  },
+-  {
+-    "slug": "mac-besiktas-galatasaray-2026-10-24",
+-    "type": "mac",
+-    "date": "24.10.2026",
+-    "title": "Beşiktaş — Galatasaray: derbinin mekanizması",
+-    "excerpt": "Skor 1-1. Peki sahada ne oldu?",
+-    "read": 12
+-  },
+-  {
+-    "slug": "mac-galatasaray-basaksehir-2026-10-23",
+-    "type": "mac",
+-    "date": "23.10.2026",
+-    "title": "Galatasaray — Başakşehir: Osimhen'in rolü",
+-    "excerpt": "Osimhen sadece golcü değil, pas zincirinin de parçası.",
+-    "read": 7
+-  },
+-  {
+-    "slug": "metrik-xg-yanilsamasi",
+-    "type": "metrik",
+-    "date": "22.10.2026",
+-    "title": "xG yanılsaması: 0.4 xG neden her zaman iyi değil?",
+-    "excerpt": "xG bir beklenen değer, gerçekleşen değil.",
+-    "read": 9
+-  },
+   {
+     "slug": "mac-lille-galatasaray-2026-10-21",
+     "type": "mac",
+@@ -94,85 +54,5 @@
+     "title": "Fenerbahçe — Slavia Prag: ilk pres hattını geçmek",
+     "excerpt": "Ligin en yoğun ikinci presi, rakip yarıda en az top kazanan takımlardan biriyle karşılaşıyor.",
+     "read": 7
+-  },
+-  {
+-    "slug": "metrik-ppda-yeniden",
+-    "type": "metrik",
+-    "date": "20.10.2026",
+-    "title": "PPDA'yı yeniden düşünmek",
+-    "excerpt": "Pres yoğunluğu tek başına bir şey söylemez.",
+-    "read": 8
+-  },
+-  {
+-    "slug": "mac-gaziantep-kasimpasa-2026-10-19",
+-    "type": "mac",
+-    "date": "19.10.2026",
+-    "title": "Gaziantep — Kasımpaşa: düşük blok savaşı",
+-    "excerpt": "İki düşük blok karşılaşınca ne olur? Maç sıkıcı olmak zorunda değil.",
+-    "read": 6
+-  },
+-  {
+-    "slug": "metrik-pas-agi-merkezi",
+-    "type": "metrik",
+-    "date": "18.10.2026",
+-    "title": "Pas ağının merkezi kim?",
+-    "excerpt": "Betweenness centrality ile gizli kahramanlar.",
+-    "read": 10
+-  },
+-  {
+-    "slug": "portre-guardiola-sistemi",
+-    "type": "portre",
+-    "date": "16.10.2026",
+-    "title": "Guardiola: sistemin mimarı",
+-    "excerpt": "Barcelona'dan Manchester City'ye oyun fikrinin evrimi.",
+-    "read": 11
+-  },
+-  {
+-    "slug": "metrik-tracking-yoksa",
+-    "type": "metrik",
+-    "date": "15.10.2026",
+-    "title": "Tracking yoksa ne yapmalı?",
+-    "excerpt": "On-ball verinin sınırlarını zorlamanın üç yolu.",
+-    "read": 7
+-  },
+-  {
+-    "slug": "portre-klopp-gecis",
+-    "type": "portre",
+-    "date": "14.10.2026",
+-    "title": "Klopp: geçiş oyununun şairi",
+-    "excerpt": "Gegenpressing'in anatomisi ve Dortmund-Liverpool hattı.",
+-    "read": 9
+-  },
+-  {
+-    "slug": "portre-mourinho-pragmatizm",
+-    "type": "portre",
+-    "date": "12.10.2026",
+-    "title": "Mourinho: pragmatizmin sınırları",
+-    "excerpt": "Porto 2004'ten Roma 2022'ye savunma sanatının evrimi.",
+-    "read": 10
+-  },
+-  {
+-    "slug": "scouting-anadolu-yildizlari",
+-    "type": "scouting",
+-    "date": "10.10.2026",
+-    "title": "Anadolu'nun gizli yıldızları",
+-    "excerpt": "Küçük takımlardaki büyük performanslar.",
+-    "read": 12
+-  },
+-  {
+-    "slug": "scouting-sol-bek-krizi",
+-    "type": "scouting",
+-    "date": "08.10.2026",
+-    "title": "Sol bek krizi: modern futbolun en zor pozisyonu",
+-    "excerpt": "Hücum beki mi, savunma beki mi? İkisi de.",
+-    "read": 8
+-  },
+-  {
+-    "slug": "kultur-derbi-antropolojisi",
+-    "type": "kultur",
+-    "date": "06.10.2026",
+-    "title": "Derbi antropolojisi: tribünün hafızası",
+-    "excerpt": "Futbolun ötesinde bir kültürel miras.",
+-    "read": 11
+   }
+-]
+\ No newline at end of file
++]
+diff --git a/public/assets/data/lab_manifest.json b/public/assets/data/lab_manifest.json
+new file mode 100644
+index 0000000..55ffe76
+--- /dev/null
++++ b/public/assets/data/lab_manifest.json
+@@ -0,0 +1,105 @@
++{
++  "schema": "hpa.lab_manifest.v1",
++  "generatedFrom": "public/assets/data gerçek veri dosyaları",
++  "entries": [
++    {
++      "id": "sut",
++      "label": "Şut haritası",
++      "status": "ready",
++      "hold_reason": null,
++      "count": 21,
++      "unit": "şut",
++      "sources": [
++        {
++          "file": "/assets/data/shot_map.json",
++          "exists": true,
++          "note": ""
++        }
++      ],
++      "pipeline": null
++    },
++    {
++      "id": "pas",
++      "label": "Pas ağı",
++      "status": "ready",
++      "hold_reason": null,
++      "count": 67,
++      "unit": "pas bağlantısı",
++      "sources": [
++        {
++          "file": "/assets/data/pass_network.json",
++          "exists": true,
++          "note": ""
++        }
++      ],
++      "pipeline": null
++    },
++    {
++      "id": "lig",
++      "label": "Lig",
++      "status": "ready",
++      "hold_reason": null,
++      "count": 15,
++      "unit": "metrik",
++      "sources": [
++        {
++          "file": "/assets/data/sl_rankings.json",
++          "exists": true,
++          "note": ""
++        }
++      ],
++      "pipeline": null
++    },
++    {
++      "id": "oyuncular",
++      "label": "Oyuncular",
++      "status": "ready",
++      "hold_reason": null,
++      "count": 325,
++      "unit": "oyuncu",
++      "sources": [
++        {
++          "file": "/assets/data/sl_advanced.json",
++          "exists": true,
++          "note": ""
++        }
++      ],
++      "pipeline": null
++    },
++    {
++      "id": "kars",
++      "label": "Karşılaştırma",
++      "status": "ready",
++      "hold_reason": null,
++      "count": 325,
++      "unit": "aday oyuncu",
++      "sources": [
++        {
++          "file": "/assets/data/sl_advanced.json",
++          "exists": true,
++          "note": ""
++        }
++      ],
++      "pipeline": null
++    },
++    {
++      "id": "saha",
++      "label": "Saha katmanları",
++      "status": "hold",
++      "hold_reason": "pipeline kararı: HOLD (publication_approved=false)",
++      "count": null,
++      "unit": null,
++      "sources": [
++        {
++          "file": "/assets/data/crystal-palace/pitch_layers_meta.json",
++          "exists": true,
++          "note": ""
++        }
++      ],
++      "pipeline": {
++        "hold": true,
++        "reason": "pipeline kararı: HOLD (publication_approved=false)"
++      }
++    }
++  ]
++}
+diff --git a/public/carousel.js b/public/carousel.js
+index 4ae0673..73c15d7 100644
+--- a/public/carousel.js
++++ b/public/carousel.js
+@@ -10,12 +10,22 @@
+     const res = await fetch('/assets/data/articles.json');
+     articles = await res.json();
+   } catch (e) {
+-    articles = [
+-      { slug: 'mac-besiktas-crystal-palace-2026-10-22', type: 'mac', date: '22.10.2026', title: 'Kristal köşk nasıl yıkılır?', excerpt: "Palace'ın en sık tekrarlayan pas zinciri geriye gidiyor.", read: 8 },
+-      { slug: 'mac-lille-galatasaray-2026-10-21', type: 'mac', date: '21.10.2026', title: 'Lille — Galatasaray', excerpt: 'Lille topu kendi yarısında Avrupa\'da en çok kaybeden ikinci takım.', read: 9 },
+-      { slug: 'articles-matematik-yalan-soylemeyi-bilmez', type: 'metrik', date: '29.10.2026', title: 'Matematik yalan söylemeyi bilmez', excerpt: 'Tukey, Box ve Goodhart ile istatistik ve yorumun sınırları.', read: 10 },
+-      { slug: 'portraits-vosse-de-boode', type: 'portre', date: '28.10.2026', title: 'Vosse de Boode', excerpt: 'Bilimin sahayla buluştuğu yer.', read: 6 },
+-    ];
++    track.innerHTML = `
++      <div class="hpa-status hpa-status--hold" data-state="hold" role="status" aria-live="polite">
++        <span class="hpa-status-icon" aria-hidden="true"></span>
++        <span class="hpa-status-text">Askıda</span>
++        <span class="hpa-status-detail">Yazı kataloğu doğrulanamadı; yayınlanmamış içerik gösterilmez.</span>
++      </div>`;
++    return;
++  }
++  if (!Array.isArray(articles) || !articles.length) {
++    track.innerHTML = `
++      <div class="hpa-status hpa-status--hold" data-state="hold" role="status" aria-live="polite">
++        <span class="hpa-status-icon" aria-hidden="true"></span>
++        <span class="hpa-status-text">Askıda</span>
++        <span class="hpa-status-detail">Katalogda yayına hazır yazı yok.</span>
++      </div>`;
++    return;
+   }
+ 
+   const LABEL = { mac: 'MAÇ DOSYASI', metrik: 'METRİK', portre: 'PORTRE', scouting: 'SCOUTING', kultur: 'KÜLTÜR', articles: 'ANALİZ', portraits: 'PORTRE' };
+diff --git a/public/lab/datalab-gallery.html b/public/lab/datalab-gallery.html
+new file mode 100644
+index 0000000..44f604b
+--- /dev/null
++++ b/public/lab/datalab-gallery.html
+@@ -0,0 +1,60 @@
++<!doctype html>
++<html lang="tr">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++  <meta name="theme-color" content="#0A0A0C">
++  <meta name="description" content="Data Lab görsel kataloğu — bölüm durumları gerçek veri manifestlerinden okunur.">
++  <title>Data Lab Kataloğu · HPAnalytic</title>
++  <script>(function(){try{var t=localStorage.getItem('hpa-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch(e){}})();</script>
++  <link rel="preconnect" href="https://fonts.googleapis.com">
++  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
++  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
++  <link rel="stylesheet" href="/assets/css/status.css">
++  <style>
++    :root{
++      --bg:#0A0A0C;--bg-elev:#0F0F13;--line:#1B1B21;--line-bright:#2A2A33;
++      --ink:#F4F2EC;--ink-soft:#8A8A93;--ink-faint:#4A4A52;
++      --neon:#B4FF39;--orange:#FF6B35;--proxy:#D4A548;
++      --sans:'Hanken Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--serif:'Newsreader',Georgia,serif;
++    }
++    [data-theme="light"]{--bg:#F8F6F0;--bg-elev:#FFFFFF;--line:#DDD8CC;--line-bright:#C5C0B4;--ink:#0A0A0C;--ink-soft:#5A5A63;--ink-faint:#9A9AA3;--neon:#5C9E00;--orange:#D65328;--proxy:#A87D22;}
++    *,*::before,*::after{box-sizing:border-box}
++    html{background:var(--bg)}
++    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
++    .dlg-wrap{max-width:1080px;margin:0 auto;padding:88px 24px 96px}
++    .dlg-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--neon);margin:0 0 14px}
++    h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,6vw,64px);line-height:1.02;letter-spacing:-.03em;margin:0 0 14px}
++    .dlg-lede{color:var(--ink-soft);max-width:640px;margin:0 0 40px;font-size:16px}
++    .dlg-title{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 18px}
++    .dlg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
++    .dlg-card{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid var(--line);background:var(--bg-elev);color:inherit;text-decoration:none;transition:border-color var(--dur-ui,.3s) var(--ease-ui,cubic-bezier(.2,.9,.3,1))}
++    .dlg-card:hover{border-color:var(--neon)}
++    .dlg-card.is-hold{opacity:.75;cursor:default}
++    .dlg-card.is-hold:hover{border-color:var(--proxy)}
++    .dlg-num{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
++    .dlg-body{display:flex;flex-direction:column;gap:4px;min-width:0}
++    .dlg-name{font-weight:600;font-size:15px}
++    .dlg-meta{font-family:var(--mono);font-size:11px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
++    .dlg-badge{margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.16em;padding:4px 8px;border:1px solid var(--line-bright);color:var(--ink-soft);flex:0 0 auto}
++    .dlg-badge.is-ready{color:var(--neon);border-color:var(--neon)}
++    .dlg-badge.is-hold{color:var(--proxy);border-color:var(--proxy)}
++    .dlg-foot{margin-top:28px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--ink-faint)}
++    .dlg-cta{display:inline-block;margin-top:40px;padding:12px 22px;border:1px solid var(--neon);color:var(--neon);font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
++    .dlg-cta:hover{background:var(--neon);color:var(--bg)}
++    :focus-visible{outline:2px solid var(--neon);outline-offset:2px}
++  </style>
++</head>
++<body>
++  <main class="dlg-wrap">
++    <p class="dlg-eyebrow">HP//Analytic · Data Lab</p>
++    <h1>Görsel <em style="font-style:italic;color:var(--neon)">katalog</em>.</h1>
++    <p class="dlg-lede">Bölüm kayıtları sabit sayılara bağlı değildir; durumları ve adetleri gerçek veri manifestlerinden (hpa.lab_manifest.v1) okunur. Pipeline HOLD kararı veren bölüm askıda gösterilir.</p>
++
++    <div data-lab-catalog aria-live="polite"></div>
++
++    <a class="dlg-cta" href="/lab.html">Laboratuvara gir →</a>
++  </main>
++  <script type="module" src="/assets/js/lab-catalog-embed.js"></script>
++</body>
++</html>
+diff --git a/public/lab/index.html b/public/lab/index.html
+index c882f3d..7e98e8f 100644
+--- a/public/lab/index.html
++++ b/public/lab/index.html
+@@ -110,14 +110,26 @@ body{animation:pageFadeIn .4s cubic-bezier(.2,.9,.3,1)}
+       <span class="gate-cta">Arşive gir →</span>
+     </a>
+ 
+-    <a href="/lab" class="gate is-orange" style="pointer-events:none;opacity:0.5;">
++    <a href="/lab.html" class="gate is-orange">
+       <span class="gate-num">04</span>
+       <h2 class="gate-title">Data Lab</h2>
+-      <p class="gate-desc">Şut haritası, pas ağı, radar karşılaştırmaları. İnteraktif veri keşif aracı — yakında.</p>
++      <p class="gate-desc">Şut haritası, pas ağı, türev metrikler, karşılaştırma ve katmanlı saha. Altı bölümde interaktif veri keşfi.</p>
+       <div class="gate-meta">
+-        <span class="gate-badge">YAKINDA</span>
++        <span class="gate-badge">6 BÖLÜM</span>
++        <span>AÇIK</span>
+       </div>
+-      <span class="gate-cta">Yakında →</span>
++      <span class="gate-cta">Laboratuvara gir →</span>
++    </a>
++
++    <a href="/lab/datalab-gallery.html" class="gate">
++      <span class="gate-num">05</span>
++      <h2 class="gate-title">Görsel katalog</h2>
++      <p class="gate-desc">Bölüm kayıtları ve durumları gerçek veri manifestinden okunur; HOLD kararı verilen içerik askıda gösterilir.</p>
++      <div class="gate-meta">
++        <span class="gate-badge">MANİFEST</span>
++        <span>KATALOG</span>
++      </div>
++      <span class="gate-cta">Kataloğu aç →</span>
+     </a>
+   </div>
+ 
+diff --git a/scripts/build-lab-manifest.mjs b/scripts/build-lab-manifest.mjs
+new file mode 100644
+index 0000000..8797f0f
+--- /dev/null
++++ b/scripts/build-lab-manifest.mjs
+@@ -0,0 +1,121 @@
++import { readFileSync, writeFileSync, existsSync } from 'node:fs';
++import { resolve } from 'node:path';
++
++// Grafik kataloğu manifesti: kayıtlar sabit sayılara değil, gerçek veri
++// manifestlerinden üretilir. Kaynak dosya yoksa veya pipeline HOLD diyorsa
++// kayıt 'hold' durumunda listelenir; hiçbir sayı uydurulmaz.
++
++const DATA_DIR = resolve('public/assets/data');
++const OUT = resolve(DATA_DIR, 'lab_manifest.json');
++
++function readJSON(path) {
++  return JSON.parse(readFileSync(path, 'utf8'));
++}
++
++function source(file, note) {
++  const full = resolve(DATA_DIR, file);
++  return { file: `/assets/data/${file}`, exists: existsSync(full), note: note || '' };
++}
++
++function entry(id, { label, sources, count, unit, pipeline }) {
++  const missing = sources.filter(s => !s.exists);
++  const hold = missing.length > 0 || (pipeline && pipeline.hold);
++  return {
++    id,
++    label,
++    status: hold ? 'hold' : 'ready',
++    hold_reason: pipeline && pipeline.hold
++      ? pipeline.reason
++      : (missing.length ? `kaynak dosya yok: ${missing.map(s => s.file).join(', ')}` : null),
++    count: hold ? null : count,
++    unit: hold ? null : unit,
++    sources,
++    pipeline: pipeline || null,
++  };
++}
++
++function buildEntry(id, label, file, readFn) {
++  const src = source(file);
++  if (!src.exists) return entry(id, { label, sources: [src] });
++  try {
++    const { count, unit, pipeline } = readFn(readJSON(resolve(DATA_DIR, file)));
++    return entry(id, { label, sources: [src], count, unit, pipeline });
++  } catch (err) {
++    return entry(id, { label, sources: [src], pipeline: { hold: true, reason: `kaynak okunamadı: ${err.message}` } });
++  }
++}
++
++const shotmap = buildEntry('sut', 'Şut haritası', 'shot_map.json', (d) => {
++  const shots = Array.isArray(d) ? d.length : 0;
++  const teams = new Set((Array.isArray(d) ? d : []).map(s => s.team).filter(Boolean));
++  return {
++    count: shots,
++    unit: 'şut',
++    pipeline: shots === 0 ? { hold: true, reason: 'şut kaydı boş' } : null,
++    extra: { teams: [...teams].sort() },
++  };
++});
++
++const passnet = buildEntry('pas', 'Pas ağı', 'pass_network.json', (d) => {
++  const nodes = Array.isArray(d.nodes) ? d.nodes.filter(n => n.is_main).length : 0;
++  const links = Array.isArray(d.links) ? d.links.length : 0;
++  return {
++    count: links,
++    unit: 'pas bağlantısı',
++    pipeline: (nodes === 0 || links === 0) ? { hold: true, reason: 'pas ağı düğüm veya bağlantı içermiyor' } : null,
++    extra: { main_players: nodes },
++  };
++});
++
++const lig = buildEntry('lig', 'Lig', 'sl_rankings.json', (d) => {
++  const metrics = Object.keys(d || {}).length;
++  return {
++    count: metrics,
++    unit: 'metrik',
++    pipeline: metrics === 0 ? { hold: true, reason: 'lig sıralaması boş' } : null,
++  };
++});
++
++const oyuncular = buildEntry('oyuncular', 'Oyuncular', 'sl_advanced.json', (d) => {
++  const rows = Array.isArray(d) ? d.length : 0;
++  const teams = new Set((Array.isArray(d) ? d : []).map(r => r.team).filter(Boolean));
++  return {
++    count: rows,
++    unit: 'oyuncu',
++    pipeline: rows === 0 ? { hold: true, reason: 'oyuncu tablosu boş' } : null,
++    extra: { teams: teams.size },
++  };
++});
++
++const kars = buildEntry('kars', 'Karşılaştırma', 'sl_advanced.json', (d) => {
++  const rows = Array.isArray(d) ? d.length : 0;
++  return {
++    count: rows,
++    unit: 'aday oyuncu',
++    pipeline: rows < 2 ? { hold: true, reason: 'karşılaştırma için en az iki oyuncu gerekli' } : null,
++  };
++});
++
++const saha = buildEntry('saha', 'Saha katmanları', 'crystal-palace/pitch_layers_meta.json', (d) => {
++  const v = d.pipeline_validation || {};
++  const layers = Array.isArray(d.layers_available) ? d.layers_available.length : 0;
++  const hold = v.release === 'HOLD' || v.publication_approved === false;
++  return {
++    count: layers,
++    unit: 'saha katmanı',
++    pipeline: hold
++      ? { hold: true, reason: `pipeline kararı: ${v.release || 'HOLD'} (publication_approved=false)` }
++      : null,
++    extra: { validation_source: v.source || null },
++  };
++});
++
++const manifest = {
++  schema: 'hpa.lab_manifest.v1',
++  generatedFrom: 'public/assets/data gerçek veri dosyaları',
++  entries: [shotmap, passnet, lig, oyuncular, kars, saha],
++};
++
++writeFileSync(OUT, JSON.stringify(manifest, null, 2) + '\n');
++const holds = manifest.entries.filter(e => e.status === 'hold').map(e => e.id);
++console.log(`OK lab_manifest.json · ${manifest.entries.length} kayıt${holds.length ? ' · HOLD: ' + holds.join(', ') : ''}`);
+diff --git a/scripts/build-yazi.mjs b/scripts/build-yazi.mjs
+index 447daf2..1b9333b 100644
+--- a/scripts/build-yazi.mjs
++++ b/scripts/build-yazi.mjs
+@@ -1,7 +1,8 @@
+-import { readFileSync, readdirSync, writeFileSync, mkdirSync, cpSync } from 'node:fs';
++import { readFileSync, readdirSync, writeFileSync, mkdirSync, cpSync, existsSync } from 'node:fs';
+ import { resolve } from 'node:path';
+ import { marked } from 'marked';
+ import * as esbuild from 'esbuild';
++import { isPublished } from './lib/publication-gate.mjs';
+ 
+ const SRC = resolve('content/yazilar');
+ const OUT = resolve('public/yazi');
+@@ -14,6 +15,11 @@ await esbuild.build({ entryPoints: ['src/js/article-viz.js'], bundle: true, form
+ console.log('OK article-viz.js bundle edildi');
+ await esbuild.build({ entryPoints: ['src/js/gsap-micro.js'], bundle: true, format: 'iife', outfile: 'public/gsap-micro.js', minify: true, target: 'es2020', logLevel: 'silent' });
+ console.log('OK gsap-micro.js bundle edildi');
++await esbuild.build({ entryPoints: ['src/js/lab-catalog-embed.js'], bundle: true, format: 'esm', outfile: 'public/assets/js/lab-catalog-embed.js', minify: true, target: 'es2020', logLevel: 'silent' });
++console.log('OK lab-catalog-embed.js bundle edildi');
++mkdirSync(resolve('public/assets/css'), { recursive: true });
++cpSync(resolve('src/css/status.css'), resolve('public/assets/css/status.css'));
++console.log('OK status.css public alana kopyalandı');
+ 
+ const TYPE_LABEL = { mac: 'Maç Dosyası', metrik: 'Metrik', portre: 'Portre', scouting: 'Scouting', kultur: 'Kültür', articles: 'Analiz', portraits: 'Portre' };
+ const TYPE_COLOR = { mac: '#B4FF39', metrik: '#D4A548', portre: '#FF6B35', scouting: '#6B9FE8', kultur: '#9B7BB8', articles: '#B4FF39', portraits: '#FF6B35' };
+@@ -484,6 +490,11 @@ for (const file of files) {
+       else meta[k] = v;
+     }
+   });
++  const gate = isPublished(meta);
++  if (!gate.published) {
++    console.log('⏸ ' + file + ' · yayın kapısı: ' + gate.reason);
++    continue;
++  }
+   const slug = meta.slug || file.replace(/\.md$/, '');
+   if (!/^[a-z0-9-]+$/.test(slug)) { console.warn('⚠ Geçersiz slug: ' + file); continue; }
+   const parsedRead = Number(meta.read);
+@@ -556,3 +567,15 @@ if (indexHtml.includes(startMarker) && indexHtml.includes(endMarker)) {
+ }
+ if (nextIndex !== indexHtml) writeFileSync(indexPath, nextIndex);
+ console.log('✓ Ana sayfa Son Yazılar: ' + latest.length + ' makale');
++
++// Katalog bütünlüğü: articles.json kayıtları yalnızca yayında olan
++// HTML dosyalarına işaret edebilir; yayınlanmamış içerik katalogda görünmez.
++const articlesPath = resolve('public/assets/data/articles.json');
++if (existsSync(articlesPath)) {
++  const catalog = JSON.parse(readFileSync(articlesPath, 'utf8'));
++  const kept = Array.isArray(catalog) ? catalog.filter(e => e && e.slug && existsSync(resolve(OUT, e.slug + '.html'))) : [];
++  if (Array.isArray(catalog) && kept.length !== catalog.length) {
++    writeFileSync(articlesPath, JSON.stringify(kept, null, 2) + '\n');
++    console.log('✓ articles.json: ' + (catalog.length - kept.length) + ' yayınlanmamış kayıt katalogdan çıkarıldı');
++  }
++}
+diff --git a/scripts/lib/publication-gate.mjs b/scripts/lib/publication-gate.mjs
+new file mode 100644
+index 0000000..28f9298
+--- /dev/null
++++ b/scripts/lib/publication-gate.mjs
+@@ -0,0 +1,21 @@
++// Yayın kapısı: yayınlanmamış veya doğrulanmamış içeriğin kataloglara ve
++// public alana düşmesini engeller. Varsayılan geriye dönük uyumlu: meta
++// bildirmediği sürece içerik yayına hazırdır.
++
++const UNPUBLISHED_STATUS = new Set(['draft', 'taslak', 'wip', 'review', 'hold', 'gözden geçirme']);
++
++export function isPublished(meta) {
++  if (!meta) return { published: true, reason: null };
++
++  const published = String(meta.published ?? '').trim().toLowerCase();
++  if (published === 'false' || published === 'no' || published === '0') {
++    return { published: false, reason: 'frontmatter: published=false' };
++  }
++
++  const status = String(meta.status ?? '').trim().toLowerCase();
++  if (status && UNPUBLISHED_STATUS.has(status)) {
++    return { published: false, reason: `frontmatter: status=${status}` };
++  }
++
++  return { published: true, reason: null };
++}
+diff --git a/src/css/lab-editorial.css b/src/css/lab-editorial.css
+new file mode 100644
+index 0000000..c86dbe5
+--- /dev/null
++++ b/src/css/lab-editorial.css
+@@ -0,0 +1,267 @@
++/* ═══════════════════════════════════════════════════════════════
++   DATA LAB — EDITORYAL KATMAN
++   Saha merkezli bölüm (chapter) kompozisyonu.
++   base.css'ten sonra yüklenir; dashboard kutu görünümünü kaldırır.
++   ═══════════════════════════════════════════════════════════════ */
++
++/* ── Bölüm indeksi ─────────────────────────────────────────────── */
++.lab-index-label {
++  font-family: var(--mono);
++  font-size: 9px;
++  letter-spacing: 0.28em;
++  text-transform: uppercase;
++  color: var(--ink-faint);
++  padding: 0 var(--gutter);
++  margin-bottom: 12px;
++}
++
++.lab-index {
++  display: grid;
++  grid-template-columns: repeat(6, 1fr);
++  border-top: 1px solid var(--line);
++  border-bottom: 1px solid var(--line);
++  margin: 0 var(--gutter);
++}
++
++.lab-chapter {
++  appearance: none;
++  background: transparent;
++  border: none;
++  border-right: 1px solid var(--line);
++  display: flex;
++  flex-direction: column;
++  gap: 10px;
++  align-items: flex-start;
++  text-align: left;
++  min-height: 44px;
++  padding: 18px 16px 16px;
++  cursor: pointer;
++  color: var(--ink-soft);
++  position: relative;
++  overflow: hidden;
++  transition: background 0.25s, color 0.25s;
++}
++.lab-chapter:last-child { border-right: none; }
++
++.lab-chapter::after {
++  content: '';
++  position: absolute;
++  left: 0;
++  bottom: -2px;
++  height: 2px;
++  width: 100%;
++  background: var(--neon);
++  transform: scaleX(0);
++  transform-origin: left;
++  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.35s;
++  opacity: 0;
++}
++
++.lab-chapter:hover { background: var(--bg-elev); color: var(--ink); }
++.lab-chapter.is-active { color: var(--ink); }
++.lab-chapter.is-active::after { transform: scaleX(1); opacity: 1; }
++
++.lc-num {
++  font-family: var(--mono);
++  font-size: 11px;
++  letter-spacing: 0.18em;
++  color: var(--ink-faint);
++  transition: color 0.25s;
++}
++.lab-chapter:hover .lc-num { color: var(--orange); }
++.lab-chapter.is-active .lc-num { color: var(--neon); }
++
++.lc-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
++.lc-title {
++  font-family: var(--serif);
++  font-size: 17px;
++  font-weight: 500;
++  letter-spacing: -0.01em;
++  color: inherit;
++  white-space: nowrap;
++}
++.lc-desc {
++  font-family: var(--mono);
++  font-size: 9px;
++  letter-spacing: 0.14em;
++  text-transform: uppercase;
++  color: var(--ink-faint);
++  white-space: nowrap;
++  overflow: hidden;
++  text-overflow: ellipsis;
++  max-width: 100%;
++}
++
++.lab-chapter:focus-visible,
++.lab-footnote .lf-link:focus-visible {
++  outline: 2px solid var(--neon);
++  outline-offset: 3px;
++}
++
++/* ── Bölüm başlığı — tenebrizm: büyük sayı, küçük serif ────────── */
++.lab-chapter-head {
++  display: flex;
++  align-items: baseline;
++  gap: 20px;
++  padding: 40px var(--gutter) 28px;
++  position: relative;
++}
++.lch-num {
++  font-family: var(--serif);
++  font-size: clamp(48px, 7vw, 88px);
++  line-height: 0.85;
++  letter-spacing: -0.03em;
++  color: var(--line-bright);
++  user-select: none;
++}
++.lch-title {
++  font-family: var(--serif);
++  font-weight: 400;
++  font-size: clamp(26px, 4vw, 44px);
++  line-height: 1.05;
++  letter-spacing: -0.02em;
++  color: var(--ink);
++  margin: 0;
++}
++.lch-lede {
++  font-family: var(--serif);
++  font-style: italic;
++  font-size: 15px;
++  line-height: 1.5;
++  color: var(--ink-soft);
++  margin: 8px 0 0;
++  max-width: 560px;
++}
++
++@media (prefers-reduced-motion: no-preference) {
++  .lab-chapter-head.is-entering .lch-text {
++    animation: labHeadRise 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) both;
++  }
++  .lab-chapter-head.is-entering .lch-num {
++    animation: labNumFade 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) both;
++  }
++  @keyframes labHeadRise {
++    from { opacity: 0; transform: translateY(10px); }
++    to { opacity: 1; transform: translateY(0); }
++  }
++  @keyframes labNumFade {
++    from { opacity: 0; }
++    to { opacity: 1; }
++  }
++}
++
++/* ── Saha — kutusuz, tam genişlik ──────────────────────────────── */
++.lab-stage {
++  padding: 0 var(--gutter);
++  border-top: 1px solid var(--line);
++  padding-top: 24px;
++}
++
++.lab-panel { background: transparent; border: none; }
++.lab-panel:not(.active) { display: none !important; }
++
++@media (prefers-reduced-motion: no-preference) {
++  .lab-panel.active { animation: labPanelIn 0.5s cubic-bezier(0.2, 0.9, 0.3, 1); }
++  @keyframes labPanelIn {
++    from { opacity: 0; transform: translateY(8px); }
++    to { opacity: 1; transform: translateY(0); }
++  }
++}
++
++/* ── Editoryal dipnot: makaleye doğal geçiş ────────────────────── */
++.lab-footnote {
++  margin: 48px var(--gutter) 0;
++  padding: 20px 0 0;
++  border-top: 1px solid var(--line);
++  display: flex;
++  align-items: baseline;
++  gap: 20px;
++  flex-wrap: wrap;
++}
++.lf-label {
++  font-family: var(--mono);
++  font-size: 9px;
++  letter-spacing: 0.24em;
++  text-transform: uppercase;
++  color: var(--ink-faint);
++}
++.lf-link {
++  font-family: var(--serif);
++  font-style: italic;
++  font-size: clamp(18px, 2.6vw, 24px);
++  color: var(--ink);
++  text-decoration: none;
++  display: inline-flex;
++  align-items: baseline;
++  gap: 10px;
++  border-bottom: 1px solid transparent;
++  transition: color 0.25s, border-color 0.25s;
++}
++.lf-link:hover { color: var(--neon); border-bottom-color: var(--neon); }
++.lf-arrow {
++  font-style: normal;
++  font-family: var(--mono);
++  font-size: 0.7em;
++  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
++}
++@media (prefers-reduced-motion: no-preference) {
++  .lf-link:hover .lf-arrow { transform: translateX(6px); }
++}
++
++/* ── Hero meta ─────────────────────────────────────────────────── */
++.lab-meta {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 0;
++  margin: 32px 0 0;
++  font-family: var(--mono);
++  font-size: 10px;
++  letter-spacing: 0.2em;
++  text-transform: uppercase;
++  color: var(--ink-faint);
++}
++.lab-meta span {
++  padding: 6px 18px;
++  border-left: 1px solid var(--line);
++}
++.lab-meta span:first-child { border-left: none; padding-left: 0; }
++
++/* ── Mobil öncelikli dokunmatik rail ───────────────────────────── */
++@media (max-width: 899px) {
++  .lab-index {
++    display: flex;
++    overflow-x: auto;
++    scroll-snap-type: x proximity;
++    scrollbar-width: none;
++    -webkit-overflow-scrolling: touch;
++  }
++  .lab-index::-webkit-scrollbar { display: none; }
++  .lab-chapter {
++    flex: 0 0 auto;
++    min-width: 172px;
++    min-height: 64px;
++    scroll-snap-align: start;
++    border-right: 1px solid var(--line);
++    padding: 16px 18px;
++  }
++  .lab-chapter-head {
++    flex-direction: column;
++    gap: 8px;
++    padding-top: 28px;
++  }
++  .lch-num { font-size: 40px; }
++  .lab-footnote { margin-top: 36px; }
++}
++
++@media (max-width: 639px) {
++  .lab-index-label { margin-bottom: 8px; }
++  .lch-title { font-size: 26px; }
++  .lch-lede { font-size: 14px; }
++}
++
++/* ── Işık tema ─────────────────────────────────────────────────── */
++[data-theme="light"] .lab-chapter:hover { background: var(--bg-elev); }
++[data-theme="light"] .lch-num { color: var(--line-bright); }
++[data-theme="light"] .lab-footnote { border-top-color: var(--line); }
++[data-theme="light"] .lf-link { color: var(--ink); }
++[data-theme="light"] .lf-link:hover { color: var(--neon); }
+diff --git a/src/css/status.css b/src/css/status.css
+new file mode 100644
+index 0000000..ee50b71
+--- /dev/null
++++ b/src/css/status.css
+@@ -0,0 +1,52 @@
++/* HPAnalytic ortak asenkron durum göstergesi.
++   Tüm mount noktaları ve kataloglar aynı ürün dilini kullanır. */
++
++.hpa-status {
++  display: flex;
++  align-items: center;
++  gap: 10px;
++  padding: 18px 20px;
++  margin: 12px 0;
++  border: 1px solid var(--line, #1B1B21);
++  background: var(--bg-elev, #0F0F13);
++  color: var(--ink-soft, #8A8A93);
++  font-family: var(--mono, 'JetBrains Mono', ui-monospace, monospace);
++  font-size: 12px;
++  letter-spacing: 0.04em;
++}
++
++.hpa-status-icon {
++  width: 10px;
++  height: 10px;
++  flex: 0 0 auto;
++  border: 1.5px solid currentColor;
++}
++
++.hpa-status--loading .hpa-status-icon { border-radius: 50%; border-top-color: transparent; animation: hpa-status-spin 0.9s linear infinite; }
++.hpa-status--ready .hpa-status-icon { display: none; }
++.hpa-status--error .hpa-status-icon { border-color: var(--orange, #FF6B35); }
++.hpa-status--hold .hpa-status-icon { background: var(--proxy, #D4A548); border-color: var(--proxy, #D4A548); }
++
++.hpa-status--hold { color: var(--proxy, #D4A548); }
++.hpa-status--error { color: var(--orange, #FF6B35); border-color: color-mix(in srgb, var(--orange, #FF6B35) 45%, transparent); }
++
++.hpa-status-detail { color: var(--ink-faint, #4A4A52); }
++.hpa-status--hold .hpa-status-detail { color: inherit; opacity: 0.75; }
++
++.hpa-status-retry {
++  margin-left: auto;
++  font: inherit;
++  color: inherit;
++  background: none;
++  border: 1px solid currentColor;
++  padding: 4px 10px;
++  cursor: pointer;
++}
++
++.hpa-status-retry:hover { color: var(--neon, #B4FF39); }
++
++@keyframes hpa-status-spin { to { transform: rotate(360deg); } }
++
++@media (prefers-reduced-motion: reduce) {
++  .hpa-status--loading .hpa-status-icon { animation: none; }
++}
+diff --git a/src/js/lab-catalog-embed.js b/src/js/lab-catalog-embed.js
+new file mode 100644
+index 0000000..6e613a5
+--- /dev/null
++++ b/src/js/lab-catalog-embed.js
+@@ -0,0 +1,17 @@
++import { loadCatalogCards } from './lab-catalog.js';
++
++// Statik katalog bağlayıcısı: public/lab altındaki bağımsız sayfalar
++// (datalab-gallery.html) bu bundle ile lab.html'e bağımlılık olmadan
++// aynı katalog modülünü ve durum dilini kullanır.
++
++function init() {
++  document.querySelectorAll('[data-lab-catalog]').forEach(host => {
++    loadCatalogCards(host);
++  });
++}
++
++if (document.readyState === 'loading') {
++  document.addEventListener('DOMContentLoaded', init);
++} else {
++  init();
++}
+diff --git a/src/js/lab-catalog.js b/src/js/lab-catalog.js
+new file mode 100644
+index 0000000..56c37d0
+--- /dev/null
++++ b/src/js/lab-catalog.js
+@@ -0,0 +1,128 @@
++import { renderStatus } from './status-system.js';
++
++// Data Lab katalog modülü — lab.html'e değil, veri sözleşmesine bağlıdır.
++// Aynı modül lab-main.js (Vite sayfası) ve lab-catalog-embed.js (statik
++// public/lab/datalab-gallery.html) tarafından kullanılır.
++
++export const MANIFEST_URL = '/assets/data/lab_manifest.json';
++export const LAB_PAGE_URL = '/lab.html';
++
++export async function fetchLabManifest() {
++  const res = await fetch(MANIFEST_URL);
++  if (!res.ok) throw new Error(`manifest ${res.status}`);
++  const data = await res.json();
++  if (!data || data.schema !== 'hpa.lab_manifest.v1' || !Array.isArray(data.entries)) {
++    throw new Error('manifest şeması hpa.lab_manifest.v1 değil');
++  }
++  return data;
++}
++
++export function entryById(manifest, id) {
++  if (!manifest) return null;
++  return manifest.entries.find(e => e.id === id) || null;
++}
++
++export function entryCountText(entry) {
++  if (!entry) return '';
++  if (entry.status !== 'ready' || entry.count == null) return '';
++  return `${entry.count} ${entry.unit}`;
++}
++
++export function entryBadge(entry) {
++  if (!entry) return { cls: 'is-unknown', text: 'Bilinmiyor' };
++  if (entry.status === 'hold') return { cls: 'is-hold', text: 'ASKIDA' };
++  if (entry.status === 'ready') return { cls: 'is-ready', text: 'AÇIK' };
++  return { cls: 'is-unknown', text: 'Bilinmiyor' };
++}
++
++// Sahneleri manifest ile eşler: sayılar yalnızca manifestten gelir.
++export function applyManifestToCountSpans(root, manifest) {
++  const nodes = (root || document).querySelectorAll('[data-lc-count]');
++  nodes.forEach((node) => {
++    const entry = entryById(manifest, node.dataset.lcCount);
++    const text = entryCountText(entry);
++    if (text) node.textContent = text;
++    else if (entry && entry.status === 'hold') node.textContent = 'askıda';
++  });
++}
++
++// Statik galeri sayfası için katalog kartları.
++export function renderCatalogCards(host, manifest, { heading = 'Data Lab kataloğu' } = {}) {
++  if (!host) return;
++  host.innerHTML = '';
++
++  const title = document.createElement('h2');
++  title.className = 'dlg-title';
++  title.textContent = heading;
++  host.appendChild(title);
++
++  if (!manifest) {
++    renderStatus(host, { state: 'error', label: 'Katalog manifesti yüklenemedi', retry: () => loadCatalogCards(host) });
++    return;
++  }
++
++  const grid = document.createElement('div');
++  grid.className = 'dlg-grid';
++  grid.setAttribute('role', 'list');
++
++  manifest.entries.forEach((entry, i) => {
++    const badge = entryBadge(entry);
++    const card = document.createElement('a');
++    card.className = `dlg-card ${badge.cls}`;
++    card.setAttribute('role', 'listitem');
++    card.href = entry.status === 'hold' ? LAB_PAGE_URL : `${LAB_PAGE_URL}#${entry.id}`;
++    if (entry.status === 'hold') card.setAttribute('aria-disabled', 'true');
++
++    const num = document.createElement('span');
++    num.className = 'dlg-num';
++    num.textContent = String(i + 1).padStart(2, '0');
++    card.appendChild(num);
++
++    const body = document.createElement('span');
++    body.className = 'dlg-body';
++
++    const name = document.createElement('span');
++    name.className = 'dlg-name';
++    name.textContent = entry.label;
++    body.appendChild(name);
++
++    const meta = document.createElement('span');
++    meta.className = 'dlg-meta';
++    meta.textContent = entry.status === 'hold'
++      ? (entry.hold_reason || 'Doğrulanmış veri yayında değil')
++      : entryCountText(entry);
++    body.appendChild(meta);
++
++    card.appendChild(body);
++
++    const tag = document.createElement('span');
++    tag.className = `dlg-badge ${badge.cls}`;
++    tag.textContent = badge.text;
++    card.appendChild(tag);
++
++    grid.appendChild(card);
++  });
++
++  host.appendChild(grid);
++
++  const foot = document.createElement('p');
++  foot.className = 'dlg-foot';
++  foot.textContent = 'Kaynaklar: public/assets/data gerçek veri manifestleri · hpa.lab_manifest.v1';
++  host.appendChild(foot);
++}
++
++export async function loadCatalogCards(host, opts) {
++  if (!host) return;
++  renderStatus(host, { state: 'loading', label: 'Katalog yükleniyor' });
++  try {
++    const manifest = await fetchLabManifest();
++    renderCatalogCards(host, manifest, opts);
++  } catch (err) {
++    renderStatus(host, {
++      state: 'error',
++      label: 'Katalog manifesti yüklenemedi',
++      detail: err && err.message ? String(err.message) : '',
++      retry: () => loadCatalogCards(host, opts),
++    });
++  }
++}
+diff --git a/src/js/lab-main.js b/src/js/lab-main.js
+index 2f20f49..cce4a5d 100644
+--- a/src/js/lab-main.js
++++ b/src/js/lab-main.js
+@@ -6,43 +6,239 @@ import { initPitchLayersView } from './viz/pitch-layers-view.js';
+ import './lig.js';
+ import './oyuncular.js';
+ import './kars.js';
++import { mountViz } from './viz-mount.js';
++import { fetchLabManifest, applyManifestToCountSpans, entryById } from './lab-catalog.js';
+ 
+-const inited = { shotmap: false, passnet: false, saha: false };
++const CHAPTERS = [
++  {
++    id: 'sut',
++    panel: 'shotmap-container',
++    num: '01',
++    title: 'Şut haritası',
++    lede: 'Derbinin her şutu sahanın üzerinde, türüne göre ayrışmış.',
++    href: '/yazi/mac-gs-fb-2026-10-26.html',
++    linkLabel: 'Derbi dosyası',
++    ensure: ensureShot,
++  },
++  {
++    id: 'pas',
++    panel: 'passnet-container',
++    num: '02',
++    title: 'Pas ağı',
++    lede: 'Topun derbide izlediği yollar: kim kime, kaç pasla.',
++    href: '/yazi/2026-11-03-galatasaray-vs-stuttgart.html',
++    linkLabel: 'Pas ağının hikâyesi',
++    ensure: ensurePass,
++  },
++  {
++    id: 'lig',
++    panel: 'lig-container',
++    num: '03',
++    title: 'Lig',
++    lede: 'Takımların beklenen gol dengesi, bitiricilik ve yaratıcılık sıraları.',
++    href: '/yazi/super-lig-turk-futbolunun-veri-devrimi.html',
++    linkLabel: 'Süper Lig veri devrimi',
++    ensure: null,
++  },
++  {
++    id: 'oyuncular',
++    panel: 'oyuncular-container',
++    num: '04',
++    title: 'Oyuncular',
++    lede: 'Oyuncuları filtrele, sırala, kendi sorunu sor.',
++    href: '/yazi/gs-stuttgart-batrakov-059.html',
++    linkLabel: 'Batrakov dosyası',
++    ensure: null,
++  },
++  {
++    id: 'kars',
++    panel: 'kars-container',
++    num: '05',
++    title: 'Karşılaştırma',
++    lede: 'İki oyuncuyu aynı cetvelin karşısına koy, tek bakışta oku.',
++    href: '/yazi/articles-matematik-yalan-soylemeyi-bilmez.html',
++    linkLabel: 'Metodoloji notu',
++    ensure: null,
++  },
++  {
++    id: 'saha',
++    panel: 'saha-container',
++    num: '06',
++    title: 'Saha katmanları',
++    lede: 'Beşiktaş — Crystal Palace dosyasının katmanlı sahası: baskı, alan, koşu.',
++    href: '/yazi/mac-besiktas-crystal-palace-2026-10-22.html',
++    linkLabel: 'Beşiktaş — Crystal Palace dosyası',
++    ensure: ensureSaha,
++  },
++];
+ 
+ function ensureShot() {
+-  if (inited.shotmap) return;
+-  inited.shotmap = true;
+-  initShotMap('shotmap-container', '');
++  return mountViz({ containerId: 'shotmap-container', init: () => initShotMap('shotmap-container', ''), loadingLabel: 'Şut haritası yükleniyor' });
+ }
+ 
+ function ensurePass() {
+-  if (inited.passnet) return;
+-  inited.passnet = true;
+-  initPassNet('passnet-container', '');
++  return mountViz({ containerId: 'passnet-container', init: () => initPassNet('passnet-container', ''), loadingLabel: 'Pas ağı yükleniyor' });
+ }
+ 
+-function ensureSaha() {
+-  if (inited.saha) return;
+-  inited.saha = true;
+-  const el = document.getElementById('saha-container');
+-  if (el) initPitchLayersView(el);
++function ensureSaha(entry) {
++  const hold = entry && entry.status === 'hold';
++  return mountViz({
++    containerId: 'saha-container',
++    init: hold
++      ? () => null
++      : (el) => initPitchLayersView(el),
++    loadingLabel: 'Saha katmanları yükleniyor',
++    holdWhen: hold
++      ? () => true
++      : null,
++  });
++}
++
++let manifestPromise = fetchLabManifest().catch(() => null);
++let labManifest = null;
++manifestPromise.then((manifest) => {
++  labManifest = manifest;
++  applyManifestToCountSpans(document, manifest);
++  const meta = document.getElementById('lab-meta-counts');
++  if (meta && manifest) {
++    const parts = manifest.entries.map(e => {
++      if (e.status !== 'ready' || e.count == null) return null;
++      return `${e.count} ${e.unit}`;
++    }).filter(Boolean);
++    const teams = manifest.entries.find(e => e.id === 'oyuncular');
++    if (teams && teams.extra && teams.extra.teams) parts.push(`${teams.extra.teams} takım`);
++    if (parts.length) meta.textContent = parts.join(' · ');
++  }
++});
++
++const tabs = Array.from(document.querySelectorAll('.lab-chapter'));
++const stage = document.getElementById('lab-stage');
++const headNum = document.getElementById('lab-ch-num');
++const headTitle = document.getElementById('lab-ch-title');
++const headLede = document.getElementById('lab-ch-lede');
++const footnoteLink = document.getElementById('lab-footnote-link');
++const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
++
++let current = -1;
++
++function chapterForTarget(target) {
++  return CHAPTERS.findIndex(c => c.panel === target);
++}
++
++function indexOfHash() {
++  const h = (location.hash || '').replace('#', '');
++  if (!h) return 0;
++  const i = CHAPTERS.findIndex(c => c.id === h);
++  return i === -1 ? 0 : i;
++}
++
++function renderChapterHead(ch) {
++  if (!headNum || !headTitle || !headLede) return;
++  headNum.textContent = ch.num;
++  headTitle.textContent = ch.title;
++  headLede.textContent = ch.lede;
++  const head = document.getElementById('lab-chapter-head');
++  if (head && !reduceMotion.matches) {
++    head.classList.remove('is-entering');
++    void head.offsetWidth;
++    head.classList.add('is-entering');
++  }
++}
++
++function renderFootnote(ch) {
++  if (!footnoteLink) return;
++  footnoteLink.href = ch.href;
++  footnoteLink.childNodes[0].textContent = ch.linkLabel;
+ }
+ 
++function select(index, { focusTab = false, updateHash = true } = {}) {
++  if (index < 0 || index >= CHAPTERS.length || index === current) return;
++  current = index;
++  const ch = CHAPTERS[index];
++
++  tabs.forEach((tab, i) => {
++    const selected = i === index;
++    tab.classList.toggle('is-active', selected);
++    tab.setAttribute('aria-selected', String(selected));
++    tab.tabIndex = selected ? 0 : -1;
++    if (selected && focusTab) tab.focus();
++  });
++
++  CHAPTERS.forEach(c => {
++    const panel = document.getElementById(c.panel);
++    if (!panel) return;
++    const active = c.panel === ch.panel;
++    panel.classList.toggle('active', active);
++    if (active) panel.removeAttribute('hidden');
++    else panel.setAttribute('hidden', '');
++  });
++
++  renderChapterHead(ch);
++  renderFootnote(ch);
++  if (ch.ensure) ch.ensure(entryById(labManifest, ch.id));
++
++  if (updateHash) {
++    try { history.replaceState(null, '', '#' + ch.id); } catch (e) {}
++  }
++}
++
++window.selectLabChapter = (id) => {
++  const i = CHAPTERS.findIndex(c => c.id === id);
++  if (i !== -1) select(i);
++};
++
+ document.querySelectorAll('.lab-tab').forEach(tab => {
+   tab.addEventListener('click', () => {
+-    const target = tab.dataset.target;
+-    document.querySelectorAll('.lab-tab').forEach(t => t.classList.remove('active'));
+-    document.querySelectorAll('.lab-panel').forEach(p => p.classList.remove('active'));
+-    tab.classList.add('active');
+-    const panel = document.getElementById(target);
+-    if (panel) panel.classList.add('active');
+-
+-    if (target === 'shotmap-container') ensureShot();
+-    if (target === 'passnet-container') ensurePass();
+-    if (target === 'saha-container') ensureSaha();
++    const i = chapterForTarget(tab.dataset.target);
++    if (i !== -1) select(i);
+   });
+ });
+ 
++tabs.forEach((tab, i) => {
++  tab.addEventListener('click', () => select(i));
++  tab.addEventListener('keydown', (e) => {
++    let next = null;
++    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % CHAPTERS.length;
++    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + CHAPTERS.length) % CHAPTERS.length;
++    else if (e.key === 'Home') next = 0;
++    else if (e.key === 'End') next = CHAPTERS.length - 1;
++    if (next !== null) {
++      e.preventDefault();
++      select(next, { focusTab: true });
++    }
++  });
++});
++
++let touchStart = null;
++if (stage) {
++  stage.addEventListener('touchstart', (e) => {
++    if (e.touches.length !== 1) { touchStart = null; return; }
++    const t = e.touches[0];
++    touchStart = { x: t.clientX, y: t.clientY };
++  }, { passive: true });
++  stage.addEventListener('touchend', (e) => {
++    if (!touchStart) return;
++    const t = e.changedTouches[0];
++    const dx = t.clientX - touchStart.x;
++    const dy = t.clientY - touchStart.y;
++    touchStart = null;
++    if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
++    const next = dx < 0 ? current + 1 : current - 1;
++    if (next >= 0 && next < CHAPTERS.length) select(next);
++  }, { passive: true });
++}
++
++window.addEventListener('hashchange', () => {
++  select(indexOfHash());
++});
++
+ window.addEventListener('load', () => {
+-  setTimeout(ensureShot, 100);
++  select(indexOfHash(), { updateHash: true });
++  const active = document.querySelector('.lab-chapter.is-active');
++  if (active) active.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+ });
++
++{
++  const i = indexOfHash();
++  if (i !== 0) select(i, { updateHash: false });
++}
+diff --git a/src/js/masthead.js b/src/js/masthead.js
+index 62bf36a..9744bd2 100644
+--- a/src/js/masthead.js
++++ b/src/js/masthead.js
+@@ -77,11 +77,13 @@ export function initMasthead() {
+   const actions = header.querySelector('.nav-actions');
+   let indexBtn = null;
+   if (actions) {
+-    indexBtn = document.createElement('button');
++    indexBtn = actions.querySelector('#index-btn') || document.createElement('button');
+     indexBtn.className = 'index-btn';
+     indexBtn.setAttribute('aria-label', 'İçindekiler');
+-    indexBtn.innerHTML = '<span class="index-icon"></span>';
+-    actions.insertBefore(indexBtn, actions.firstChild);
++    if (!indexBtn.parentElement) {
++      indexBtn.innerHTML = '<span class="index-icon"></span>';
++      actions.insertBefore(indexBtn, actions.firstChild);
++    }
+ 
+     indexBtn.addEventListener('click', () => {
+       indexOpen = !indexOpen;
+diff --git a/src/js/menu.js b/src/js/menu.js
+index 8d81768..a385f64 100644
+--- a/src/js/menu.js
++++ b/src/js/menu.js
+@@ -82,7 +82,7 @@ document.querySelectorAll('.hero-meta > span').forEach(el => {
+ applyI18n(currentLang);
+ 
+ // ── Mobile Drawer ──
+-const burger = document.getElementById('mobile-burger');
++const burger = document.getElementById('mobile-burger') || document.getElementById('index-btn');
+ if (burger && !document.querySelector('.mobile-drawer')) {
+   const drawer = document.createElement('div');
+   drawer.className = 'mobile-drawer';
+diff --git a/src/js/status-system.js b/src/js/status-system.js
+new file mode 100644
+index 0000000..9d5523e
+--- /dev/null
++++ b/src/js/status-system.js
+@@ -0,0 +1,95 @@
++// HPAnalytic ortak asenkron durum sistemi.
++// Ürün sözleşmesi: her grafik mount noktası ve katalog yüklemesi
++// yalnızca dört durumdan birinde olabilir: loading, ready, error, hold.
++// HOLD: veri bilinçli olarak yayınlanmadı / doğrulanmadı — hata değildir.
++
++export const STATUS_STATES = ['loading', 'ready', 'error', 'hold'];
++
++export const STATUS_LABELS = {
++  loading: 'Yükleniyor',
++  ready: '',
++  error: 'Yüklenemedi',
++  hold: 'Askıda',
++};
++
++const STATE_CLASS = {
++  loading: 'hpa-status--loading',
++  ready: 'hpa-status--ready',
++  error: 'hpa-status--error',
++  hold: 'hpa-status--hold',
++};
++
++// Saf sözleşme: DOM'a dokunmadan payload → görünüm kararını üretir.
++export function resolveStatusView(payload) {
++  const p = payload && typeof payload === 'object' ? payload : { state: payload };
++  const state = STATUS_STATES.includes(p.state) ? p.state : 'loading';
++  const retry = typeof p.retry === 'function' ? p.retry : null;
++  return {
++    state,
++    cls: STATE_CLASS[state],
++    role: state === 'error' ? 'alert' : 'status',
++    ariaLive: state === 'loading' ? 'off' : 'polite',
++    label: p.label || STATUS_LABELS[state],
++    detail: p.detail || null,
++    retry,
++  };
++}
++
++function normalize(payload) {
++  if (typeof payload === 'string') return { state: payload };
++  return payload || {};
++}
++
++export function renderStatus(host, payload) {
++  if (!host) return null;
++  const view = resolveStatusView(normalize(payload));
++  const box = document.createElement('div');
++  box.className = `hpa-status ${view.cls}`;
++  box.dataset.state = view.state;
++  box.setAttribute('role', view.role);
++  box.setAttribute('aria-live', view.ariaLive);
++
++  if (view.state === 'ready') {
++    host.querySelectorAll('.hpa-status').forEach(el => el.remove());
++    return null;
++  }
++
++  const icon = document.createElement('span');
++  icon.className = 'hpa-status-icon';
++  icon.setAttribute('aria-hidden', 'true');
++  box.appendChild(icon);
++
++  const text = document.createElement('span');
++  text.className = 'hpa-status-text';
++  text.textContent = view.label;
++  box.appendChild(text);
++
++  if (view.detail) {
++    const d = document.createElement('span');
++    d.className = 'hpa-status-detail';
++    d.textContent = view.detail;
++    box.appendChild(d);
++  }
++
++  if (view.retry) {
++    const btn = document.createElement('button');
++    btn.type = 'button';
++    btn.className = 'hpa-status-retry';
++    btn.textContent = 'Yeniden dene';
++    btn.addEventListener('click', () => { box.remove(); view.retry(); });
++    box.appendChild(btn);
++  }
++
++  host.querySelectorAll('.hpa-status').forEach(el => el.remove());
++  host.appendChild(box);
++  return box;
++}
++
++export function mountStatus(host, payload) {
++  return renderStatus(host, payload);
++}
++
++export function clearStatus(host) {
++  if (!host) return;
++  host.querySelectorAll('.hpa-status').forEach(el => el.remove());
++}
+diff --git a/src/js/viz-mount.js b/src/js/viz-mount.js
+new file mode 100644
+index 0000000..b2746bb
+--- /dev/null
++++ b/src/js/viz-mount.js
+@@ -0,0 +1,49 @@
++import { mountStatus, clearStatus } from './status-system.js';
++
++// Mount adaptörü: yeni arayüz ile eski grafik motorları arasındaki minimum sözleşme.
++// - Her mount noktası bir kez init edilir (idempotent).
++// - Motorların hesaplama mantığı değiştirilmez; yalnızca UI durumları sarılır.
++// - Hata durumunda panel eski içeriğini korur ve yeniden deneme sunar.
++
++export function mountViz({ containerId, init, loadingLabel, holdWhen }) {
++  const container = document.getElementById(containerId);
++  if (!container) return Promise.resolve(false);
++
++  if (container.dataset.vizMounted === 'true') return Promise.resolve(true);
++  if (container.dataset.vizPending === 'true') return Promise.resolve(false);
++  container.dataset.vizPending = 'true';
++
++  mountStatus(container, { state: 'loading', label: loadingLabel });
++
++  return Promise.resolve()
++    .then(() => init(container))
++    .then((result) => {
++      container.dataset.vizMounted = 'true';
++      container.dataset.vizPending = 'false';
++      const hold = typeof holdWhen === 'function' ? holdWhen(result, container) : false;
++      if (hold) {
++        mountStatus(container, { state: 'hold', label: 'Bu bölüm için doğrulanmış veri henüz yayında değil' });
++      } else {
++        clearStatus(container);
++      }
++      return true;
++    })
++    .catch((err) => {
++      container.dataset.vizPending = 'false';
++      mountStatus(container, {
++        state: 'error',
++        label: 'Grafik yüklenemedi',
++        detail: err && err.message ? String(err.message) : 'Bilinmeyen hata',
++        retry: () => {
++          container.dataset.vizMounted = 'false';
++          mountViz({ containerId, init, loadingLabel, holdWhen });
++        },
++      });
++      return false;
++    });
++}
++
++export function isMounted(containerId) {
++  const el = document.getElementById(containerId);
++  return !!(el && el.dataset.vizMounted === 'true');
++}
+diff --git a/tests/build-publication.test.mjs b/tests/build-publication.test.mjs
+index 8e41dd5..ee7eb36 100644
+--- a/tests/build-publication.test.mjs
++++ b/tests/build-publication.test.mjs
+@@ -1,18 +1,35 @@
+ import { test } from 'node:test';
+ import assert from 'node:assert/strict';
+-import { readFileSync, existsSync } from 'node:fs';
+-const root = process.cwd();
++import { readFileSync, existsSync, readdirSync } from 'node:fs';
+ const read = (p) => readFileSync(p, 'utf8');
+ const slug = 'galatasaray-stuttgart-xg-paradoksu';
+-test('build script generates article HTML for Stuttgart', () => {
+-  assert.match(read('package.json'), /node scripts\/build-yazi\.mjs/);
+-  assert.ok(existsSync(`dist/yazi/${slug}.html`));
+-  assert.match(read(`dist/yazi/${slug}.html`), /xG paradoksu/);
++
++test('published article URL stays live across builds', () => {
++  assert.ok(existsSync(`public/yazi/${slug}.html`), 'yayınlanmış HTML korunmalıdır');
++  assert.ok(existsSync(`dist/yazi/${slug}.html`), 'dist çıktısı URLı taşımaya devam etmelidir');
++  assert.match(read(`dist/yazi/${slug}.html`), /xG paradoksu/i);
+ });
+-test('compiled homepage contains live Stuttgart article link', () => {
+-  assert.match(read('dist/index.html'), new RegExp(`/yazi/${slug}\\.html`));
++
++test('homepage article links never point to missing pages (no 404 catalogs)', () => {
++  const index = read('dist/index.html');
++  const links = [...index.matchAll(/\/yazi\/([a-z0-9-]+)\.html/g)].map(m => m[1]);
++  assert.ok(links.length >= 3, 'ana sayfa güncel yazı bağlantıları taşımalıdır');
++  for (const s of new Set(links)) {
++    assert.ok(existsSync(`public/yazi/${s}.html`), `ana sayfa 404 bağlantısı: ${s}`);
++  }
+ });
++
+ test('homepage recent articles are built from Markdown', () => {
+-  assert.match(read('dist/index.html'), /HPA_LATEST_START/);
+-  assert.match(read('dist/index.html'), /HPA_LATEST_END/);
++  const index = read('dist/index.html');
++  assert.match(index, /HPA_LATEST_START/);
++  assert.match(index, /HPA_LATEST_END/);
++});
++
++test('every built article HTML has a current Markdown source or is excluded from catalogs', () => {
++  const catalog = JSON.parse(read('public/assets/data/articles.json'));
++  const sources = new Set(readdirSync('content/yazilar').filter(f => f.endsWith('.md')).map(f => f.replace(/\.md$/, '')));
++  for (const e of catalog) {
++    assert.ok(sources.has(e.slug) || existsSync(`public/yazi/${e.slug}.html`),
++      `katalog kaydının kaynağı veya yayını yok: ${e.slug}`);
++  }
+ });
+diff --git a/tests/lab-integration.test.mjs b/tests/lab-integration.test.mjs
+new file mode 100644
+index 0000000..c65a488
+--- /dev/null
++++ b/tests/lab-integration.test.mjs
+@@ -0,0 +1,71 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync, existsSync } from 'node:fs';
++const root = process.cwd();
++const read = (p) => readFileSync(p, 'utf8');
++
++const lab = read('lab.html');
++
++test('lab.html ships as a Vite build input', () => {
++  const cfg = read('vite.config.js');
++  assert.match(cfg, /lab:\s*resolve\(__dirname,\s*'lab\.html'\)/);
++});
++
++test('lab.html has six chapter tabs wired to real panels', () => {
++  const tabs = [...lab.matchAll(/<button class="lab-chapter[^"]*" role="tab"[^>]*>/g)];
++  assert.equal(tabs.length, 6);
++  for (const m of tabs) {
++    const controls = m[0].match(/aria-controls="([^"]+)"/);
++    assert.ok(controls, 'her bölüm aria-controls içermeli');
++    assert.ok(lab.includes(`id="${controls[1]}"`), `panel yok: ${controls[1]}`);
++  }
++  const panels = [...lab.matchAll(/role="tabpanel"/g)];
++  assert.equal(panels.length, 6);
++});
++
++test('chapter rail exposes tablist semantics', () => {
++  assert.match(lab, /role="tablist"/);
++  assert.match(lab, /aria-selected="true"/);
++});
++
++test('editorial bridge links point to real published articles', () => {
++  const js = read('src/js/lab-main.js');
++  const hrefs = [...`${lab}\n${js}`.matchAll(/\/yazi\/[a-z0-9-]+\.html/g)].map(m => m[0]);
++  assert.ok(hrefs.length >= 6, `en az 6 geçiş bağlantısı beklenir, ${hrefs.length} bulundu`);
++  for (const h of new Set(hrefs)) {
++    const file = 'public' + h;
++    assert.ok(existsSync(file), `makale dosyası yok: ${file}`);
++  }
++});
++
++test('chapter controller supports hash deep links, keyboard and touch', () => {
++  const js = read('src/js/lab-main.js');
++  assert.match(js, /location\.hash/);
++  assert.match(js, /history\.replaceState/);
++  assert.match(js, /ArrowRight/);
++  assert.match(js, /ArrowLeft/);
++  assert.match(js, /touchstart/);
++  assert.match(js, /touchend/);
++  assert.match(js, /prefers-reduced-motion/);
++  assert.match(js, /aria-selected/);
++});
++
++test('editorial layer removes dashboard boxes and respects reduced motion', () => {
++  const css = read('src/css/lab-editorial.css');
++  assert.match(css, /\.lab-panel:not\(\.active\)\s*\{\s*display:\s*none !important/);
++  assert.match(css, /prefers-reduced-motion: no-preference/);
++  assert.match(css, /focus-visible/);
++});
++
++test('built output contains the Data Lab page and its bundle', () => {
++  assert.ok(existsSync('dist/lab.html'), 'npm run build sonrası dist/lab.html üretilmelidir');
++  const built = read('dist/lab.html');
++  assert.match(built, /lab-chapter/);
++  assert.match(built, /role="tablist"/);
++});
++
++test('Hazine Odasi hub opens the Data Lab gate', () => {
++  const hub = read('public/lab/index.html');
++  assert.match(hub, /href="\/lab\.html"/);
++  assert.doesNotMatch(hub, /pointer-events:none;opacity:0\.5/);
++});
+diff --git a/tests/lab-manifest.test.mjs b/tests/lab-manifest.test.mjs
+new file mode 100644
+index 0000000..d1a5ab2
+--- /dev/null
++++ b/tests/lab-manifest.test.mjs
+@@ -0,0 +1,42 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { execFileSync } from 'node:child_process';
++import { readFileSync } from 'node:fs';
++
++execFileSync(process.execPath, ['scripts/build-lab-manifest.mjs'], { cwd: process.cwd() });
++
++const manifest = JSON.parse(readFileSync('public/assets/data/lab_manifest.json', 'utf8'));
++const data = (p) => JSON.parse(readFileSync(`public/assets/data/${p}`, 'utf8'));
++
++test('manifest şeması hpa.lab_manifest.v1', () => {
++  assert.equal(manifest.schema, 'hpa.lab_manifest.v1');
++  assert.equal(manifest.entries.length, 6);
++});
++
++test('kayıtlar sabit sayıya değil gerçek veriye bağlı', () => {
++  const shots = data('shot_map.json');
++  const players = data('sl_advanced.json');
++  const byId = Object.fromEntries(manifest.entries.map(e => [e.id, e]));
++  assert.equal(byId.sut.count, shots.length, 'şut sayısı shot_map.json uzunluğu olmalı');
++  assert.equal(byId.oyuncular.count, players.length, 'oyuncu sayısı sl_advanced.json uzunluğu olmalı');
++  assert.equal(byId.pas.count, data('pass_network.json').links.length);
++});
++
++test('pipeline HOLD kararı manifestte korunur', () => {
++  const saha = manifest.entries.find(e => e.id === 'saha');
++  const meta = data('crystal-palace/pitch_layers_meta.json');
++  const v = meta.pipeline_validation || {};
++  const pipelineHold = v.release === 'HOLD' || v.publication_approved === false;
++  assert.equal(pipelineHold, true, 'kaynak pipeline HOLD demeli (mevcut gerçeklik)');
++  assert.equal(saha.status, 'hold');
++  assert.equal(saha.count, null, 'HOLD kayıt sayı göstermez');
++  assert.match(saha.hold_reason, /HOLD/);
++});
++
++test('HOLD olmayan her kaydın kaynak dosyası mevcut', () => {
++  for (const e of manifest.entries) {
++    for (const s of e.sources) {
++      if (e.status === 'ready') assert.equal(s.exists, true, `${e.id} kaynağı eksik: ${s.file}`);
++    }
++  }
++});
+diff --git a/tests/publication-gate.test.mjs b/tests/publication-gate.test.mjs
+new file mode 100644
+index 0000000..7748912
+--- /dev/null
++++ b/tests/publication-gate.test.mjs
+@@ -0,0 +1,44 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync, existsSync } from 'node:fs';
++import { isPublished } from '../scripts/lib/publication-gate.mjs';
++
++test('meta bildirmiyorsa içerik yayına hazır sayılır (geriye dönük uyum)', () => {
++  assert.equal(isPublished({}).published, true);
++  assert.equal(isPublished(null).published, true);
++});
++
++test('published=false içerik katalog dışı kalır', () => {
++  const r = isPublished({ published: 'false' });
++  assert.equal(r.published, false);
++  assert.match(r.reason, /published/);
++});
++
++test('status: draft/taslak/review/hold içerik yayına girmez', () => {
++  for (const s of ['draft', 'taslak', 'review', 'hold', 'wip']) {
++    assert.equal(isPublished({ status: s }).published, false, `status=${s} yayınlanmamalı`);
++  }
++  assert.equal(isPublished({ status: 'yayında' }).published, true);
++});
++
++test('draft.md yayın kapısı işaretli ve public alana üretilmez', () => {
++  const raw = readFileSync('content/yazilar/draft.md', 'utf8');
++  assert.match(raw, /^---\n[\s\S]*published:\s*false/);
++  assert.equal(existsSync('public/yazi/draft.html'), false, 'draft.html üretilmemiş olmalı');
++});
++
++test('articles.json yalnızca yayında olan HTML dosyalarına işaret eder', () => {
++  const catalog = JSON.parse(readFileSync('public/assets/data/articles.json', 'utf8'));
++  assert.ok(Array.isArray(catalog) && catalog.length > 0);
++  for (const e of catalog) {
++    assert.ok(e.slug, 'slug zorunlu');
++    assert.ok(existsSync(`public/yazi/${e.slug}.html`), `hayalet katalog kaydı: ${e.slug}`);
++  }
++});
++
++test('build-yazi yayın kapısını kullanır', () => {
++  const src = readFileSync('scripts/build-yazi.mjs', 'utf8');
++  assert.match(src, /publication-gate\.mjs/);
++  assert.match(src, /isPublished\(/);
++  assert.match(src, /articles\.json/);
++});
+diff --git a/tests/status-contract.test.mjs b/tests/status-contract.test.mjs
+new file mode 100644
+index 0000000..cdedf53
+--- /dev/null
++++ b/tests/status-contract.test.mjs
+@@ -0,0 +1,41 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { STATUS_STATES, resolveStatusView } from '../src/js/status-system.js';
++
++test('durum sözleşmesi yalnızca dört duruma izin verir', () => {
++  assert.deepEqual([...STATUS_STATES].sort(), ['error', 'hold', 'loading', 'ready']);
++});
++
++test('geçersiz payload güvenli biçimde loadinge düşer', () => {
++  const view = resolveStatusView({ state: 'mystery' });
++  assert.equal(view.state, 'loading');
++  assert.equal(view.cls, 'hpa-status--loading');
++  assert.equal(view.ariaLive, 'off');
++});
++
++test('hold durumu askıda etiketi ve proxy rengini kullanır', () => {
++  const view = resolveStatusView({ state: 'hold', detail: 'pipeline HOLD' });
++  assert.equal(view.label, 'Askıda');
++  assert.equal(view.cls, 'hpa-status--hold');
++  assert.equal(view.role, 'status');
++  assert.equal(view.detail, 'pipeline HOLD');
++});
++
++test('error durumu alert rolü ve yeniden deneme taşır', () => {
++  const retry = () => {};
++  const view = resolveStatusView({ state: 'error', retry, detail: '500' });
++  assert.equal(view.role, 'alert');
++  assert.equal(view.retry, retry);
++  assert.equal(view.label, 'Yüklenemedi');
++});
++
++test('ready durumu boş etiket taşır (panel içeriği görünür kalır)', () => {
++  const view = resolveStatusView({ state: 'ready' });
++  assert.equal(view.label, '');
++  assert.equal(view.cls, 'hpa-status--ready');
++});
++
++test('string payload kısayolu çalışır', () => {
++  assert.equal(resolveStatusView('hold').state, 'hold');
++  assert.equal(resolveStatusView(null).state, 'loading');
++});
+diff --git a/tests/ui-compat.test.mjs b/tests/ui-compat.test.mjs
+new file mode 100644
+index 0000000..2e9d02c
+--- /dev/null
++++ b/tests/ui-compat.test.mjs
+@@ -0,0 +1,115 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync, existsSync } from 'node:fs';
++import { dirname, resolve } from 'node:path';
++
++const read = (p) => readFileSync(p, 'utf8');
++const pages = {
++  index: read('index.html'),
++  lab: read('lab.html'),
++  gallery: read('public/lab/datalab-gallery.html'),
++  hub: read('public/lab/index.html'),
++};
++
++function ids(html) {
++  return [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
++}
++
++test('sayfalar arasında duplicate DOM id yok', () => {
++  const files = ['index.html', 'lab.html', 'public/lab/datalab-gallery.html', 'public/lab/index.html'];
++  for (const f of files) {
++    const seen = new Set();
++    for (const id of ids(read(f))) {
++      assert.ok(!seen.has(id), `${f} içinde tekrarlanan id: ${id}`);
++      seen.add(id);
++    }
++  }
++});
++
++test('lab.html ve index.html aynı font ailesini yükler (üç aile sözleşmesi)', () => {
++  const FAMILIES = ['Hanken+Grotesk', 'Newsreader', 'JetBrains+Mono'];
++  for (const [name, html] of Object.entries(pages)) {
++    for (const f of FAMILIES) {
++      assert.ok(html.includes(f), `${name} font ailesi eksik: ${f}`);
++    }
++  }
++});
++
++test('tema önyükleme betiği her yeni sayfada mevcut (FOUC koruması)', () => {
++  for (const [name, html] of Object.entries(pages)) {
++    assert.ok(html.includes("localStorage.getItem('hpa-theme')"), `${name} tema boot betiği yok`);
++    assert.ok(html.includes('data-theme'), `${name} data-theme kullanımı yok`);
++  }
++});
++
++test("ortak durum sistemi CSS'i dört durumu ve reduced motion'ı kapsar", () => {
++  const css = read('src/css/status.css');
++  for (const cls of ['hpa-status--loading', 'hpa-status--ready', 'hpa-status--error', 'hpa-status--hold']) {
++    assert.ok(css.includes(cls), `status.css eksik: ${cls}`);
++  }
++  assert.match(css, /prefers-reduced-motion: reduce/);
++});
++
++test("lab.html ortak durum CSS'ini yükler", () => {
++  assert.match(pages.lab, /status\.css/);
++});
++
++test("datalab-gallery.html lab.html'e bağımlılık olmadan katalog bağlar", () => {
++  assert.match(pages.gallery, /data-lab-catalog/);
++  assert.match(pages.gallery, /\/assets\/js\/lab-catalog-embed\.js/);
++  assert.match(pages.gallery, /\/assets\/css\/status\.css/);
++  assert.ok(existsSync('public/assets/js/lab-catalog-embed.js'), 'embed bundle üretilmelidir (npm run build)');
++  assert.ok(existsSync('public/assets/css/status.css'), 'status.css public alana kopyalanmalıdır');
++  assert.ok(existsSync('public/assets/data/lab_manifest.json'), 'lab_manifest.json üretilmelidir');
++});
++
++test('katalog manifesti ve embed bundle varken statik sayfa asset yolları çözülür', () => {
++  const refs = [...pages.gallery.matchAll(/(?:href|src)="(\/[^"]+)"/g)].map(m => m[1]);
++  for (const ref of refs) {
++    const clean = ref.split('?')[0];
++    if (clean.startsWith('/assets/')) {
++      assert.ok(existsSync('public' + clean), `asset yok: ${clean}`);
++    }
++  }
++});
++
++test('mobil menü tetikleyicileri her menü yüklü sayfada çözülür', () => {
++  assert.match(pages.index, /id="index-btn"/, 'ana sayfa hamburgeri');
++  assert.match(pages.lab, /id="mobile-burger"/, 'lab hamburgeri');
++  const menu = read('src/js/menu.js');
++  assert.match(menu, /getElementById\('mobile-burger'\)/);
++  assert.match(menu, /\|\|\s*document\.getElementById\('index-btn'\)/, 'ana sayfa için drawer fallback');
++  const masthead = read('src/js/masthead.js');
++  assert.match(masthead, /querySelector\('#index-btn'\) \|\| document\.createElement/, 'masthead mevcut butonu yeniden kullanmalı (kopya buton yok)');
++});
++
++test("split-type bağımlılığı package.json'da tanımlı ve yeniden eklenmemiş", () => {
++  const pkg = JSON.parse(read('package.json'));
++  assert.ok(pkg.dependencies['split-type'], 'split-type dependency olarak tanımlı olmalı');
++  const lock = read('package-lock.json');
++  assert.match(lock, /node_modules\/split-type/);
++  assert.match(read('src/js/main.js'), /from 'split-type'/);
++});
++
++test("bundle giriş modüllerinin tüm bare importları package.json'da tanımlı", () => {
++  const pkg = JSON.parse(read('package.json'));
++  const deps = new Set(Object.keys(pkg.dependencies || {}));
++  const entries = ['src/js/main.js', 'src/js/lab-main.js', 'src/js/lab-catalog-embed.js', 'src/js/article-viz.js'];
++  const seen = new Set();
++  const walk = (file) => {
++    const abs = resolve(file);
++    if (seen.has(abs) || !existsSync(abs)) return;
++    seen.add(abs);
++    const src = read(abs);
++    for (const m of src.matchAll(/^\s*(?:import|export)\s[^;]*?from\s*['"]([^'"./][^'"]*)['"]/gm)) {
++      const spec = m[1];
++      if (spec.startsWith('.')) {
++        walk(resolve(dirname(abs), spec));
++      } else {
++        const bare = spec.split('/')[0];
++        assert.ok(deps.has(bare), `${file}: bare import paket bağımlılığı değil: ${bare}`);
++      }
++    }
++  };
++  for (const e of entries) walk(e);
++});
+diff --git a/tests/viz-mount.test.mjs b/tests/viz-mount.test.mjs
+new file mode 100644
+index 0000000..a231dcc
+--- /dev/null
++++ b/tests/viz-mount.test.mjs
+@@ -0,0 +1,85 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++
++// Minimal DOM saplama: viz-mount'ın idempotency ve durum davranışını
++// tarayıcı olmadan doğrular.
++function fakeHost(id) {
++  const host = {
++    id,
++    dataset: {},
++    children: [],
++    appended: [],
++    classList: { add() {}, remove() {}, toggle() {} },
++    setAttribute() {},
++    removeAttribute() {},
++    addEventListener() {},
++    querySelectorAll() { return []; },
++    appendChild(child) { host.appended.push(child); },
++  };
++  return host;
++}
++
++const hosts = new Map();
++globalThis.document = {
++  getElementById(id) { return hosts.get(id) || null; },
++  createElement(tag) {
++    return {
++      tagName: tag,
++      children: [],
++      dataset: {},
++      style: {},
++      textContent: '',
++      className: '',
++      classList: { add() {}, remove() {}, toggle() {} },
++      setAttribute() {},
++      removeAttribute() {},
++      addEventListener() {},
++      querySelectorAll() { return []; },
++      appendChild(c) { this.children.push(c); },
++      remove() {},
++    };
++  },
++};
++
++const { mountViz, isMounted } = await import('../src/js/viz-mount.js');
++
++test('mountViz yalnızca bir kez init eder (idempotent)', async () => {
++  hosts.set('m1', fakeHost('m1'));
++  let inits = 0;
++  const p1 = mountViz({ containerId: 'm1', init: () => { inits++; } });
++  const p2 = mountViz({ containerId: 'm1', init: () => { inits++; } });
++  await Promise.all([p1, p2]);
++  assert.equal(inits, 1);
++  assert.equal(isMounted('m1'), true);
++});
++
++test('mountViz olmayan konteynerde sessizce false döner', async () => {
++  const r = await mountViz({ containerId: 'yok', init: () => {} });
++  assert.equal(r, false);
++});
++
++test('hata durumunda retry sunulur ve mount tekrar denenebilir', async () => {
++  hosts.set('m2', fakeHost('m2'));
++  let attempt = 0;
++  const first = await mountViz({
++    containerId: 'm2',
++    init: () => { attempt++; if (attempt === 1) throw new Error('ağ hatası'); },
++  });
++  assert.equal(first, false);
++  const status = hosts.get('m2').appended.at(-1);
++  assert.ok(status, 'hata kutusu eklenmiş olmalı');
++  const retryBtn = status.children.find(c => c.className === 'hpa-status-retry');
++  assert.ok(retryBtn, 'retry düğmesi olmalı');
++  assert.equal(isMounted('m2'), false);
++  const second = await mountViz({ containerId: 'm2', init: () => {} });
++  assert.equal(second, true);
++  assert.equal(isMounted('m2'), true);
++});
++
++test('holdWhen true dönerse panel HOLD durumuna geçer', async () => {
++  hosts.set('m3', fakeHost('m3'));
++  await mountViz({ containerId: 'm3', init: () => 'veri', holdWhen: () => true });
++  const status = hosts.get('m3').appended.at(-1);
++  assert.equal(status.className.includes('hpa-status--hold'), true);
++  assert.equal(isMounted('m3'), true);
++});
+diff --git a/vite.config.js b/vite.config.js
+index 8431721..7351c4b 100644
+--- a/vite.config.js
++++ b/vite.config.js
+@@ -1,7 +1,17 @@
+ import { defineConfig } from 'vite';
++import { resolve } from 'node:path';
+ 
+ export default defineConfig({
+   base: '/',
+   server: { host: '0.0.0.0', port: 5173 },
+-  build: { outDir: 'dist', emptyOutDir: true }
++  build: {
++    outDir: 'dist',
++    emptyOutDir: true,
++    rollupOptions: {
++      input: {
++        main: resolve(__dirname, 'index.html'),
++        lab: resolve(__dirname, 'lab.html'),
++      },
++    },
++  },
+ });

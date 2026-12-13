@@ -1,0 +1,238 @@
+{
+  "schema": "hpa/migration/test-results.v1",
+  "generatedAt": "2026-12-13T10:52:46.158674+00:00",
+  "environment": {
+    "node": "v22.23.5",
+    "os": "Linux",
+    "cwd": "Hikmetpinarbas/HPAnalytic.com"
+  },
+  "branch": "vibe/lab-product-migration-62ca0d",
+  "commands": {
+    "build": {
+      "cmd": "npm run build",
+      "status": "pass",
+      "note": "build-yazi + build-lab-manifest + vite build; dist/index.html, dist/lab.html, dist/lab/datalab-gallery.html üretildi"
+    },
+    "test": {
+      "cmd": "npm test",
+      "status": "pass",
+      "total": 42,
+      "pass": 42,
+      "fail": 0
+    }
+  },
+  "perFile": {
+    "tests/status-contract.test.mjs": {
+      "pass": 6,
+      "fail": 0,
+      "exit": 0
+    },
+    "tests/viz-mount.test.mjs": {
+      "pass": 4,
+      "fail": 0,
+      "exit": 0
+    },
+    "tests/lab-manifest.test.mjs": {
+      "pass": 4,
+      "fail": 0,
+      "exit": 0
+    },
+    "tests/publication-gate.test.mjs": {
+      "pass": 6,
+      "fail": 0,
+      "exit": 0
+    },
+    "tests/ui-compat.test.mjs": {
+      "pass": 10,
+      "fail": 0,
+      "exit": 0
+    },
+    "tests/build-publication.test.mjs": {
+      "pass": 4,
+      "fail": 0,
+      "exit": 0
+    },
+    "tests/lab-integration.test.mjs": {
+      "pass": 8,
+      "fail": 0,
+      "exit": 0
+    }
+  },
+  "cases": [
+    {
+      "status": "pass",
+      "name": "published article URL stays live across builds"
+    },
+    {
+      "status": "pass",
+      "name": "homepage article links never point to missing pages (no 404 catalogs)"
+    },
+    {
+      "status": "pass",
+      "name": "homepage recent articles are built from Markdown"
+    },
+    {
+      "status": "pass",
+      "name": "every built article HTML has a current Markdown source or is excluded from catalogs"
+    },
+    {
+      "status": "pass",
+      "name": "lab.html ships as a Vite build input"
+    },
+    {
+      "status": "pass",
+      "name": "lab.html has six chapter tabs wired to real panels"
+    },
+    {
+      "status": "pass",
+      "name": "chapter rail exposes tablist semantics"
+    },
+    {
+      "status": "pass",
+      "name": "editorial bridge links point to real published articles"
+    },
+    {
+      "status": "pass",
+      "name": "chapter controller supports hash deep links, keyboard and touch"
+    },
+    {
+      "status": "pass",
+      "name": "editorial layer removes dashboard boxes and respects reduced motion"
+    },
+    {
+      "status": "pass",
+      "name": "built output contains the Data Lab page and its bundle"
+    },
+    {
+      "status": "pass",
+      "name": "Hazine Odasi hub opens the Data Lab gate"
+    },
+    {
+      "status": "pass",
+      "name": "manifest şeması hpa.lab_manifest.v1"
+    },
+    {
+      "status": "pass",
+      "name": "kayıtlar sabit sayıya değil gerçek veriye bağlı"
+    },
+    {
+      "status": "pass",
+      "name": "pipeline HOLD kararı manifestte korunur"
+    },
+    {
+      "status": "pass",
+      "name": "HOLD olmayan her kaydın kaynak dosyası mevcut"
+    },
+    {
+      "status": "pass",
+      "name": "meta bildirmiyorsa içerik yayına hazır sayılır (geriye dönük uyum)"
+    },
+    {
+      "status": "pass",
+      "name": "published=false içerik katalog dışı kalır"
+    },
+    {
+      "status": "pass",
+      "name": "status: draft/taslak/review/hold içerik yayına girmez"
+    },
+    {
+      "status": "pass",
+      "name": "draft.md yayın kapısı işaretli ve public alana üretilmez"
+    },
+    {
+      "status": "pass",
+      "name": "articles.json yalnızca yayında olan HTML dosyalarına işaret eder"
+    },
+    {
+      "status": "pass",
+      "name": "build-yazi yayın kapısını kullanır"
+    },
+    {
+      "status": "pass",
+      "name": "durum sözleşmesi yalnızca dört duruma izin verir"
+    },
+    {
+      "status": "pass",
+      "name": "geçersiz payload güvenli biçimde loadinge düşer"
+    },
+    {
+      "status": "pass",
+      "name": "hold durumu askıda etiketi ve proxy rengini kullanır"
+    },
+    {
+      "status": "pass",
+      "name": "error durumu alert rolü ve yeniden deneme taşır"
+    },
+    {
+      "status": "pass",
+      "name": "ready durumu boş etiket taşır (panel içeriği görünür kalır)"
+    },
+    {
+      "status": "pass",
+      "name": "string payload kısayolu çalışır"
+    },
+    {
+      "status": "pass",
+      "name": "sayfalar arasında duplicate DOM id yok"
+    },
+    {
+      "status": "pass",
+      "name": "lab.html ve index.html aynı font ailesini yükler (üç aile sözleşmesi)"
+    },
+    {
+      "status": "pass",
+      "name": "tema önyükleme betiği her yeni sayfada mevcut (FOUC koruması)"
+    },
+    {
+      "status": "pass",
+      "name": "ortak durum sistemi CSS'i dört durumu ve reduced motion'ı kapsar"
+    },
+    {
+      "status": "pass",
+      "name": "lab.html ortak durum CSS'ini yükler"
+    },
+    {
+      "status": "pass",
+      "name": "datalab-gallery.html lab.html'e bağımlılık olmadan katalog bağlar"
+    },
+    {
+      "status": "pass",
+      "name": "katalog manifesti ve embed bundle varken statik sayfa asset yolları çözülür"
+    },
+    {
+      "status": "pass",
+      "name": "mobil menü tetikleyicileri her menü yüklü sayfada çözülür"
+    },
+    {
+      "status": "pass",
+      "name": "split-type bağımlılığı package.json'da tanımlı ve yeniden eklenmemiş"
+    },
+    {
+      "status": "pass",
+      "name": "bundle giriş modüllerinin tüm bare importları package.json'da tanımlı"
+    },
+    {
+      "status": "pass",
+      "name": "mountViz yalnızca bir kez init eder (idempotent)"
+    },
+    {
+      "status": "pass",
+      "name": "mountViz olmayan konteynerde sessizce false döner"
+    },
+    {
+      "status": "pass",
+      "name": "hata durumunda retry sunulur ve mount tekrar denenebilir"
+    },
+    {
+      "status": "pass",
+      "name": "holdWhen true dönerse panel HOLD durumuna geçer"
+    }
+  ],
+  "evidence": {
+    "splitType": "main dalında npm run build Rollup \"split-type\" hatasıyla kırılıyordu (doğrulandı); bu dalda bağımlılık tanımlı ve build geçiyor",
+    "draftLeak": "yayın kapısı öncesi build, content/yazilar/draft.md içeriğini public/yazi/draft.html ve index.html HPA_LATEST bloğuna yazıyordu; kapı sonrası çıkmıyor (tests/publication-gate.test.mjs)",
+    "ghostCatalog": "articles.json temizliği: HTML dosyası olmayan 15 katalog kaydı çıkarıldı (ör. portre-guardiola-sistemi, mac-trabzonspor-basaksehir-2026-10-26)",
+    "holdTruth": "saha bölümü, crystal-palace/pitch_layers_meta.json pipeline_validation.release=HOLD / publication_approved=false nedeniyle katalogda ASKIDA"
+  },
+  "mobileMenuEvidence": "index.html statik #index-btn butonunun handlerı yoktu; menu.js fallback + masthead yeniden kullanımı ile çözüldü (tests/ui-compat.test.mjs)"
+}
