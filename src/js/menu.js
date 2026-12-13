@@ -82,7 +82,7 @@ document.querySelectorAll('.hero-meta > span').forEach(el => {
 applyI18n(currentLang);
 
 // ── Mobile Drawer ──
-const burger = document.getElementById('mobile-burger');
+const burger = document.getElementById('mobile-burger') || document.getElementById('index-btn');
 if (burger && !document.querySelector('.mobile-drawer')) {
   const drawer = document.createElement('div');
   drawer.className = 'mobile-drawer';
