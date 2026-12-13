@@ -6,6 +6,8 @@ import { initPitchLayersView } from './viz/pitch-layers-view.js';
 import './lig.js';
 import './oyuncular.js';
 import './kars.js';
+import { mountViz } from './viz-mount.js';
+import { fetchLabManifest, applyManifestToCountSpans, entryById } from './lab-catalog.js';
 
 const CHAPTERS = [
   {
@@ -33,7 +35,7 @@ const CHAPTERS = [
     panel: 'lig-container',
     num: '03',
     title: 'Lig',
-    lede: '18 takımın beklenen gol dengesi, bitiricilik ve yaratıcılık sıraları.',
+    lede: 'Takımların beklenen gol dengesi, bitiricilik ve yaratıcılık sıraları.',
     href: '/yazi/super-lig-turk-futbolunun-veri-devrimi.html',
     linkLabel: 'Süper Lig veri devrimi',
     ensure: null,
@@ -43,7 +45,7 @@ const CHAPTERS = [
     panel: 'oyuncular-container',
     num: '04',
     title: 'Oyuncular',
-    lede: '325 oyuncu, filtrele, sırala, kendi sorunu sor.',
+    lede: 'Oyuncuları filtrele, sırala, kendi sorunu sor.',
     href: '/yazi/gs-stuttgart-batrakov-059.html',
     linkLabel: 'Batrakov dosyası',
     ensure: null,
@@ -53,7 +55,7 @@ const CHAPTERS = [
     panel: 'kars-container',
     num: '05',
     title: 'Karşılaştırma',
-    lede: 'İki oyuncuyu aynı cetvelin karşısına koy: 8 metrik, tek bakış.',
+    lede: 'İki oyuncuyu aynı cetvelin karşısına koy, tek bakışta oku.',
     href: '/yazi/articles-matematik-yalan-soylemeyi-bilmez.html',
     linkLabel: 'Metodoloji notu',
     ensure: null,
@@ -70,26 +72,44 @@ const CHAPTERS = [
   },
 ];
 
-const inited = { shotmap: false, passnet: false, saha: false };
-
 function ensureShot() {
-  if (inited.shotmap) return;
-  inited.shotmap = true;
-  initShotMap('shotmap-container', '');
+  return mountViz({ containerId: 'shotmap-container', init: () => initShotMap('shotmap-container', ''), loadingLabel: 'Şut haritası yükleniyor' });
 }
 
 function ensurePass() {
-  if (inited.passnet) return;
-  inited.passnet = true;
-  initPassNet('passnet-container', '');
+  return mountViz({ containerId: 'passnet-container', init: () => initPassNet('passnet-container', ''), loadingLabel: 'Pas ağı yükleniyor' });
 }
 
-function ensureSaha() {
-  if (inited.saha) return;
-  inited.saha = true;
-  const el = document.getElementById('saha-container');
-  if (el) initPitchLayersView(el);
+function ensureSaha(entry) {
+  const hold = entry && entry.status === 'hold';
+  return mountViz({
+    containerId: 'saha-container',
+    init: hold
+      ? () => null
+      : (el) => initPitchLayersView(el),
+    loadingLabel: 'Saha katmanları yükleniyor',
+    holdWhen: hold
+      ? () => true
+      : null,
+  });
 }
+
+let manifestPromise = fetchLabManifest().catch(() => null);
+let labManifest = null;
+manifestPromise.then((manifest) => {
+  labManifest = manifest;
+  applyManifestToCountSpans(document, manifest);
+  const meta = document.getElementById('lab-meta-counts');
+  if (meta && manifest) {
+    const parts = manifest.entries.map(e => {
+      if (e.status !== 'ready' || e.count == null) return null;
+      return `${e.count} ${e.unit}`;
+    }).filter(Boolean);
+    const teams = manifest.entries.find(e => e.id === 'oyuncular');
+    if (teams && teams.extra && teams.extra.teams) parts.push(`${teams.extra.teams} takım`);
+    if (parts.length) meta.textContent = parts.join(' · ');
+  }
+});
 
 const tabs = Array.from(document.querySelectorAll('.lab-chapter'));
 const stage = document.getElementById('lab-stage');
@@ -155,7 +175,7 @@ function select(index, { focusTab = false, updateHash = true } = {}) {
 
   renderChapterHead(ch);
   renderFootnote(ch);
-  if (ch.ensure) ch.ensure();
+  if (ch.ensure) ch.ensure(entryById(labManifest, ch.id));
 
   if (updateHash) {
     try { history.replaceState(null, '', '#' + ch.id); } catch (e) {}

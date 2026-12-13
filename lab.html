@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/src/css/tokens.css">
 <link rel="stylesheet" href="/src/css/base.css">
 <link rel="stylesheet" href="/src/css/lab-editorial.css">
+<link rel="stylesheet" href="/src/css/status.css">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -37,9 +38,9 @@
     <div class="lab-hero-inner">
       <a href="/" class="lab-back">← Ana sayfa</a>
       <h1 class="lab-h1">Data <em>Lab</em>.</h1>
-      <p class="lab-lede">Süper Lig sezonu, 325 oyuncu, 18 takım. Şut haritası, pas ağı, türev metrikler, karşılaştırma. Sayı burada bitmez, sahanın dilinde devam eder.</p>
-      <p class="lab-meta">
-        <span>325 oyuncu</span><span>18 takım</span><span>162 maç</span><span>6 bölüm</span>
+      <p class="lab-lede">Süper Lig sezonu. Şut haritası, pas ağı, türev metrikler, karşılaştırma. Sayı burada bitmez, sahanın dilinde devam eder.</p>
+      <p class="lab-meta" id="lab-meta-counts" aria-live="polite">
+        <span>6 bölüm</span>
       </p>
     </div>
   </section>
@@ -51,42 +52,42 @@
         <span class="lc-num" aria-hidden="true">01</span>
         <span class="lc-body">
           <span class="lc-title">Şut haritası</span>
-          <span class="lc-desc">GS — FB derbisi · 21 şut</span>
+          <span class="lc-desc">GS — FB derbisi · <span data-lc-count="sut"></span></span>
         </span>
       </button>
       <button class="lab-chapter" role="tab" id="tab-pas" aria-selected="false" aria-controls="passnet-container" data-target="passnet-container" tabindex="-1">
         <span class="lc-num" aria-hidden="true">02</span>
         <span class="lc-body">
           <span class="lc-title">Pas ağı</span>
-          <span class="lc-desc">Derbinin pas iskeleti</span>
+          <span class="lc-desc">Derbinin pas iskeleti · <span data-lc-count="pas"></span></span>
         </span>
       </button>
       <button class="lab-chapter" role="tab" id="tab-lig" aria-selected="false" aria-controls="lig-container" data-target="lig-container" tabindex="-1">
         <span class="lc-num" aria-hidden="true">03</span>
         <span class="lc-body">
           <span class="lc-title">Lig</span>
-          <span class="lc-desc">18 takım · türev metrikler</span>
+          <span class="lc-desc">Türev metrikler · <span data-lc-count="lig"></span></span>
         </span>
       </button>
       <button class="lab-chapter" role="tab" id="tab-oyuncular" aria-selected="false" aria-controls="oyuncular-container" data-target="oyuncular-container" tabindex="-1">
         <span class="lc-num" aria-hidden="true">04</span>
         <span class="lc-body">
           <span class="lc-title">Oyuncular</span>
-          <span class="lc-desc">325 oyuncu · sıralanabilir tablo</span>
+          <span class="lc-desc"><span data-lc-count="oyuncular"></span> · sıralanabilir tablo</span>
         </span>
       </button>
       <button class="lab-chapter" role="tab" id="tab-kars" aria-selected="false" aria-controls="kars-container" data-target="kars-container" tabindex="-1">
         <span class="lc-num" aria-hidden="true">05</span>
         <span class="lc-body">
           <span class="lc-title">Karşılaştırma</span>
-          <span class="lc-desc">Oyuncu vs oyuncu · 8 metrik</span>
+          <span class="lc-desc">Oyuncu vs oyuncu · <span data-lc-count="kars"></span></span>
         </span>
       </button>
       <button class="lab-chapter" role="tab" id="tab-saha" aria-selected="false" aria-controls="saha-container" data-target="saha-container" tabindex="-1">
         <span class="lc-num" aria-hidden="true">06</span>
         <span class="lc-body">
           <span class="lc-title">Saha katmanları</span>
-          <span class="lc-desc">Beşiktaş — Crystal Palace · katmanlı saha</span>
+          <span class="lc-desc">Beşiktaş — Crystal Palace · <span data-lc-count="saha"></span></span>
         </span>
       </button>
     </div>

@@ -1,0 +1,105 @@
+{
+  "schema": "hpa.lab_manifest.v1",
+  "generatedFrom": "public/assets/data gerçek veri dosyaları",
+  "entries": [
+    {
+      "id": "sut",
+      "label": "Şut haritası",
+      "status": "ready",
+      "hold_reason": null,
+      "count": 21,
+      "unit": "şut",
+      "sources": [
+        {
+          "file": "/assets/data/shot_map.json",
+          "exists": true,
+          "note": ""
+        }
+      ],
+      "pipeline": null
+    },
+    {
+      "id": "pas",
+      "label": "Pas ağı",
+      "status": "ready",
+      "hold_reason": null,
+      "count": 67,
+      "unit": "pas bağlantısı",
+      "sources": [
+        {
+          "file": "/assets/data/pass_network.json",
+          "exists": true,
+          "note": ""
+        }
+      ],
+      "pipeline": null
+    },
+    {
+      "id": "lig",
+      "label": "Lig",
+      "status": "ready",
+      "hold_reason": null,
+      "count": 15,
+      "unit": "metrik",
+      "sources": [
+        {
+          "file": "/assets/data/sl_rankings.json",
+          "exists": true,
+          "note": ""
+        }
+      ],
+      "pipeline": null
+    },
+    {
+      "id": "oyuncular",
+      "label": "Oyuncular",
+      "status": "ready",
+      "hold_reason": null,
+      "count": 325,
+      "unit": "oyuncu",
+      "sources": [
+        {
+          "file": "/assets/data/sl_advanced.json",
+          "exists": true,
+          "note": ""
+        }
+      ],
+      "pipeline": null
+    },
+    {
+      "id": "kars",
+      "label": "Karşılaştırma",
+      "status": "ready",
+      "hold_reason": null,
+      "count": 325,
+      "unit": "aday oyuncu",
+      "sources": [
+        {
+          "file": "/assets/data/sl_advanced.json",
+          "exists": true,
+          "note": ""
+        }
+      ],
+      "pipeline": null
+    },
+    {
+      "id": "saha",
+      "label": "Saha katmanları",
+      "status": "hold",
+      "hold_reason": "pipeline kararı: HOLD (publication_approved=false)",
+      "count": null,
+      "unit": null,
+      "sources": [
+        {
+          "file": "/assets/data/crystal-palace/pitch_layers_meta.json",
+          "exists": true,
+          "note": ""
+        }
+      ],
+      "pipeline": {
+        "hold": true,
+        "reason": "pipeline kararı: HOLD (publication_approved=false)"
+      }
+    }
+  ]
+}
