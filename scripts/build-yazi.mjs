@@ -1,7 +1,8 @@
-import { readFileSync, readdirSync, writeFileSync, mkdirSync, cpSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, cpSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { marked } from 'marked';
 import * as esbuild from 'esbuild';
+import { isPublished } from './lib/publication-gate.mjs';
 
 const SRC = resolve('content/yazilar');
 const OUT = resolve('public/yazi');
@@ -14,6 +15,11 @@ await esbuild.build({ entryPoints: ['src/js/article-viz.js'], bundle: true, form
 console.log('OK article-viz.js bundle edildi');
 await esbuild.build({ entryPoints: ['src/js/gsap-micro.js'], bundle: true, format: 'iife', outfile: 'public/gsap-micro.js', minify: true, target: 'es2020', logLevel: 'silent' });
 console.log('OK gsap-micro.js bundle edildi');
+await esbuild.build({ entryPoints: ['src/js/lab-catalog-embed.js'], bundle: true, format: 'esm', outfile: 'public/assets/js/lab-catalog-embed.js', minify: true, target: 'es2020', logLevel: 'silent' });
+console.log('OK lab-catalog-embed.js bundle edildi');
+mkdirSync(resolve('public/assets/css'), { recursive: true });
+cpSync(resolve('src/css/status.css'), resolve('public/assets/css/status.css'));
+console.log('OK status.css public alana kopyalandı');
 
 const TYPE_LABEL = { mac: 'Maç Dosyası', metrik: 'Metrik', portre: 'Portre', scouting: 'Scouting', kultur: 'Kültür', articles: 'Analiz', portraits: 'Portre' };
 const TYPE_COLOR = { mac: '#B4FF39', metrik: '#D4A548', portre: '#FF6B35', scouting: '#6B9FE8', kultur: '#9B7BB8', articles: '#B4FF39', portraits: '#FF6B35' };
@@ -484,6 +490,11 @@ for (const file of files) {
       else meta[k] = v;
     }
   });
+  const gate = isPublished(meta);
+  if (!gate.published) {
+    console.log('⏸ ' + file + ' · yayın kapısı: ' + gate.reason);
+    continue;
+  }
   const slug = meta.slug || file.replace(/\.md$/, '');
   if (!/^[a-z0-9-]+$/.test(slug)) { console.warn('⚠ Geçersiz slug: ' + file); continue; }
   const parsedRead = Number(meta.read);
@@ -556,3 +567,15 @@ if (indexHtml.includes(startMarker) && indexHtml.includes(endMarker)) {
 }
 if (nextIndex !== indexHtml) writeFileSync(indexPath, nextIndex);
 console.log('✓ Ana sayfa Son Yazılar: ' + latest.length + ' makale');
+
+// Katalog bütünlüğü: articles.json kayıtları yalnızca yayında olan
+// HTML dosyalarına işaret edebilir; yayınlanmamış içerik katalogda görünmez.
+const articlesPath = resolve('public/assets/data/articles.json');
+if (existsSync(articlesPath)) {
+  const catalog = JSON.parse(readFileSync(articlesPath, 'utf8'));
+  const kept = Array.isArray(catalog) ? catalog.filter(e => e && e.slug && existsSync(resolve(OUT, e.slug + '.html'))) : [];
+  if (Array.isArray(catalog) && kept.length !== catalog.length) {
+    writeFileSync(articlesPath, JSON.stringify(kept, null, 2) + '\n');
+    console.log('✓ articles.json: ' + (catalog.length - kept.length) + ' yayınlanmamış kayıt katalogdan çıkarıldı');
+  }
+}
