@@ -17,34 +17,16 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initPalette, initSectionIndicator, initScrollProgress } from './palette.js';
 import { ease, duration, staggerProfiles } from './motion-tokens.js';
 import { initMasthead } from './masthead.js';
-import './hub-standings.js';
-import './hub-europe.js';
+
+
 import './hub-formations.js';
-import './hub-spotlight.js';
-import './hub-marketvalue.js';
+
+
 import './core/hpa-cathedral-orchestrator.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
-async function runPreloader() {
-  const pre = document.getElementById('preloader');
-  if (!pre) return;
-  return new Promise(resolve => {
-    const tl = gsap.timeline({ onComplete: () => { pre.style.display='none'; resolve(); } });
-    pre.querySelectorAll('.pre-pitch path, .pre-pitch rect, .pre-pitch line, .pre-pitch circle').forEach(el => {
-      const len = el.getTotalLength ? el.getTotalLength() : 200;
-      el.style.strokeDasharray = len; el.style.strokeDashoffset = len;
-      tl.to(el, { strokeDashoffset: 0, duration: 0.6, ease: ease.draw }, 0);
-    });
-    tl.to('.pre-letter', { y: 0, opacity: 1, duration: 0.5, stagger: staggerProfiles.fast.each, ease: ease.cinematic }, 0.15);
-    const counter = pre.querySelector('.pre-count');
-    const obj = { v: 0 };
-    tl.to(obj, { v: 100, duration: 1.0, ease: ease.draw, onUpdate: () => { if (counter) counter.textContent = Math.round(obj.v) + '%'; } }, 0.1);
-    tl.to(pre, { opacity: 0, duration: 0.4, ease: ease.exit }, '+=0.1');
-  });
-}
 
-await runPreloader();
 
 const lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, smoothTouch: false });
 lenis.on('scroll', ScrollTrigger.update);

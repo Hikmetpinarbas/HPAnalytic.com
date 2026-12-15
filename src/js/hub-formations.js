@@ -1,5 +1,6 @@
 // HPA: Formation Gallery — publication_authorized=false; review_required=true
 // Kanıt sınırı: Diziliş koordinatları şablon/örnek görünüm içindir; doğrulanmamış xG veya olasılık üretmez.
+let catalogApi, sceneApi;
 (function() {
   const POS = {
     '4-3-3': {
@@ -47,8 +48,15 @@
     }
   };
 
+  catalogApi = () => Object.entries(DATA).flatMap(([family, variants]) => Object.entries(variants).map(([variant, d]) => ({id: family + ':' + variant, family, team:d.team, coach:d.coach, season:d.season})));
+  sceneApi = (id, phase) => {
+    const entry = catalogApi().find(t => t.id === id);
+    if (!entry || !Object.hasOwn(POS[entry.family], phase)) throw new RangeError('Unknown selection');
+    const d = DATA[entry.family][id.split(':')[1]];
+    return {...entry, xi:[...d.xi], positions:POS[entry.family][phase].map(p=>[...p]), phase, evidence:'CONCEPTUAL_TEMPLATE'};
+  };
   const STYLES = ['dengeli', 'ofansif', 'defansif'];
-  const LABEL = { dengeli: 'Dengeli', ofansif: 'Ofansif', defansif: 'Defansif' };
+  const LABEL = { dengeli: 'Referans şekil', ofansif: 'Genişleme modeli', defansif: 'Daralma modeli' };
   const CYCLE_MS = 4500;
   const ANIM_MS = 1200;
 
@@ -83,8 +91,11 @@
     return `<div class="hpa-formgal-card" data-name="${name}">
       <div class="hpa-formgal-head">
         <h3 class="hpa-formgal-name">${name}</h3>
-        <span class="hpa-formgal-style" data-role="style">Dengeli</span>
+        <span class="hpa-formgal-style" data-role="style">Referans şekil</span>
       </div>
+      <label style="display:block;font-size:.85rem;margin:.5rem 0">Takım örneği <select data-role="team" style="display:block;width:100%;min-height:44px;background:#101720;color:#F4F2EC;border:1px solid #657066;font:inherit">${Object.entries(DATA[name]).map(([key,d])=>`<option value="${key}">${d.coach} · ${d.team}</option>`).join('')}</select></label>
+      <label style="display:block;font-size:.85rem;margin:.5rem 0">Kavramsal şekil <select data-role="phase" style="display:block;width:100%;min-height:44px;background:#101720;color:#F4F2EC;border:1px solid #657066;font:inherit">${STYLES.map(key=>`<option value="${key}">${LABEL[key]}</option>`).join('')}</select></label>
+      <p style="font-size:.8rem;line-height:1.4;color:inherit">Sentetik koordinatlar · Tarihsel kadro ve diziliş doğrulaması bekliyor.</p>
       <div class="hpa-formgal-pitch" data-role="pitch">${buildPitch()}</div>
       <div class="hpa-formgal-caption" data-role="caption"></div>
       <div class="hpa-formgal-progress"><div class="hpa-formgal-progress-fill" data-role="progress"></div></div>
@@ -93,7 +104,7 @@
 
   function renderPlayers(card, name, style, animate, cardState) {
     const g = card.querySelector('.hpa-fg-players');
-    const data = DATA[name]?.[style];
+    const data = DATA[name]?.[card.dataset.variant || 'dengeli'];
     const positions = POS[name]?.[style];
     if (!g || !data || !positions) return;
 
@@ -170,10 +181,10 @@
   }
 
   function updateCaption(card, name, style) {
-    const data = DATA[name]?.[style];
+    const data = DATA[name]?.[card.dataset.variant || 'dengeli'];
     const cap = card.querySelector('[data-role="caption"]');
     if (!cap || !data) return;
-    cap.innerHTML = `<div class="hpa-formgal-cap-team"><strong>${data.team}</strong><span class="hpa-formgal-cap-season">${data.season}</span></div><div class="hpa-formgal-cap-detail"><span class="hpa-formgal-cap-coach">${data.coach}</span><span class="hpa-formgal-cap-stat">${data.stat}</span></div>`;
+    cap.innerHTML = `<div class="hpa-formgal-cap-team"><strong>${data.team}</strong><span class="hpa-formgal-cap-season">${data.season}</span></div><div class="hpa-formgal-cap-detail"><span class="hpa-formgal-cap-coach">${data.coach}</span><span class="hpa-formgal-cap-stat">Kavramsal örnek</span></div>`;
     if (!prefersReducedMotion()) {
       cap.style.animation = 'none';
       void cap.offsetWidth;
@@ -267,10 +278,13 @@
       cardStates.set(name, st);
       applyStyle(card, 'dengeli', false);
 
-      st.startTimeout = window.setTimeout(() => {
-        st.startTimeout = null;
-        if (!st.destroyed && !paused) startCycle(card);
-      }, idx * 400);
+      const team = card.querySelector('[data-role="team"]');
+      const phase = card.querySelector('[data-role="phase"]');
+      const onTeam = () => { card.dataset.variant = team.value; applyStyle(card, phase.value, false); };
+      const onPhase = () => { applyStyle(card, phase.value, !paused); };
+      team.addEventListener('change', onTeam);
+      phase.addEventListener('change', onPhase);
+      listeners.push({el:team,type:'change',fn:onTeam},{el:phase,type:'change',fn:onPhase});
 
       const onClick = (e) => {
         const c = e.target.closest('.hpa-fg-player');
@@ -320,7 +334,7 @@
               } else if (entry.isIntersecting && !paused && !destroyed) {
                 cards.forEach((c) => {
                   const st = cardStates.get(c.dataset.name);
-                  if (st && st.timer == null) startCycle(c);
+                  if (st && st.timer == null) applyStyle(c, st.style, false);
                 });
               }
             }
@@ -340,7 +354,7 @@
       resume() {
         if (destroyed || !paused) return;
         paused = false;
-        cards.forEach((c) => startCycle(c));
+        cards.forEach((c) => { const st=cardStates.get(c.dataset.name); if(st) applyStyle(c,st.style,false); });
       },
       destroy() {
         if (destroyed) return;
@@ -405,3 +419,6 @@ function attachFormationsActor(director) {
 }
 
 export { attachFormationsActor, FORMATIONS_ACTOR_ID };
+
+export const formationCatalog = () => catalogApi();
+export const formationScene = (id, phase) => sceneApi(id, phase);

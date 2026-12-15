@@ -95,10 +95,10 @@ applyI18n(currentLang);
       </div>
       <nav class="md-nav" aria-label="Site menüsü">
         <a href="/#yazilar">Yazılar</a>
-        <a href="/#hpa-standings-sec">Ligler</a>
-        <a href="/#hpa-europe-sec">Avrupa</a>
-        <a href="/#hpa-mv-sec">Piyasa değerleri</a>
-        <a href="/lab/">Data Lab</a>
+        <a href="/yazi/super-lig-turk-futbolunun-veri-devrimi.html">Ligler</a>
+        <a href="/yazi/avrupa-sampiyonlar-liginde-taktiksel-evrim.html">Avrupa</a>
+        
+        <a href="/lab/">Data Lab / Visual Lab</a>
         <a href="/lab/arsiv.html">Hazine Odası</a>
         <a href="/lab/veri-sozlugu.html">Veri Sözlüğü</a>
         <a href="/lab/manifesto.html">Manifesto</a>

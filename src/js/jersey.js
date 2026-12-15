@@ -66,7 +66,7 @@ function startAuto(cards) {
   timer = setInterval(() => {
     if (paused || document.hidden || !cards[0]?.isConnected) return;
     idx = (idx + 1) % cards.length;
-    setActive(cards, idx);
+    setActive(cards, idx, false);
   }, 4000);
 }
 
@@ -109,5 +109,7 @@ export function initJersey(deckId) {
   motion.addEventListener('change', updateMotion);
   previousMotionListener = () => motion.removeEventListener('change', updateMotion);
   updateMotion();
+  const pause = document.getElementById('jersey-pause');
+  if(pause) pause.onclick=()=>{paused=!paused;pause.textContent=paused?'Animasyonu sürdür':'Animasyonu duraklat';};
   deck.dataset.ready = '1';
 }
