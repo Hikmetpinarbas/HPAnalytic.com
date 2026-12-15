@@ -1,0 +1,62 @@
+/* HPAnalytic Design Tokens (publication_authorized=false; review_required=true) */
+:root {
+  --hpa-pitch-ground: #0B0F17;
+  --hpa-team-a: #B4FF39;
+  --hpa-team-b: #FF6B35;
+  --hpa-ink-primary: #F4F2EC;
+  --hpa-ink-secondary: #A3A8B8;
+  --hpa-surface-elevated: #111722;
+  --hpa-border-hairline: #1E2738;
+
+  --hpa-font-display: 'Newsreader', Georgia, serif;
+  --hpa-font-body: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+  --hpa-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --hpa-space-xs: 4px;
+  --hpa-space-sm: 8px;
+  --hpa-space-md: 16px;
+  --hpa-space-lg: 32px;
+  --hpa-space-xl: 64px;
+}
+
+[data-hpa-design-system="v1"] {
+  background-color: var(--hpa-pitch-ground);
+  color: var(--hpa-ink-primary);
+  font-family: var(--hpa-font-body);
+}
+
+[data-hpa-design-system="v1"] h1,
+[data-hpa-design-system="v1"] .hpa-display {
+  font-family: var(--hpa-font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+[data-hpa-design-system="v1"] h2,
+[data-hpa-design-system="v1"] .hpa-heading-2 {
+  font-family: var(--hpa-font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+}
+
+[data-hpa-design-system="v1"] p,
+[data-hpa-design-system="v1"] .hpa-body {
+  font-family: var(--hpa-font-body);
+  line-height: 1.65;
+}
+
+[data-hpa-design-system="v1"] code,
+[data-hpa-design-system="v1"] pre,
+[data-hpa-design-system="v1"] .hpa-mono {
+  font-family: var(--hpa-font-mono);
+}
+
+.hpa-team-a-accent {
+  color: var(--hpa-team-a);
+}
+
+.hpa-team-b-accent {
+  color: var(--hpa-team-b);
+}

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /staging/
+Disallow: /_arsiv/
+Disallow: /_hazine/
+
+Sitemap: https://hpanalytic.com/sitemap.xml

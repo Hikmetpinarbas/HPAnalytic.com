@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"/>
+<!doctype html><html data-hpa-design-system="v1" lang="tr"><head><meta charset="utf-8"/>
 <style>html{background:#08090B}body{background:#08090B;color:#F4F2EC;margin:0}html[data-theme="light"]{background:#F8F6F0}html[data-theme="light"] body{background:#F8F6F0;color:#0A0A0C}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" content="#08090B"/>
@@ -119,6 +119,7 @@ html.page-leaving{opacity:0}
 @keyframes pageFadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 body{animation:pageFadeIn .4s cubic-bezier(.2,.9,.3,1)}
 </style>
+  <link rel="stylesheet" href="/design/tokens.css" />
 </head>
 <body>
 
@@ -128,27 +129,22 @@ body{animation:pageFadeIn .4s cubic-bezier(.2,.9,.3,1)}
 <section class="hero">
   <div class="hero-kicker">DATA LAB · VERİ SÖZLÜĞÜ</div>
   <h1>Veri <em>Sözlüğü</em></h1>
-  <p class="lede">HPAnalytic'in semantik veri evrenini keşfet. Her metrik doğrulanmış, her varlık kayıtlı, her çatışma çözülmüş.</p>
-  <div class="hero-stats">
-    <span>12</span> Metrik ·
-    <span>2</span> Takım ·
-    <span>3</span> Maç ·
-    <span>1</span> Çözülen Çatışma
-  </div>
+  <p class="lede">Futbol analizinde kullanılan temel metrikler, tanımları ve ölçü birimleri.</p>
+  <div class="hero-stats"><span>12</span> Metrik</div>
 </section>
 
 <div class="container">
   <div class="search-wrap">
     <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-    <input type="text" class="search-input" id="search" placeholder="Metrik, takım veya maç ara... (xG, Galatasaray, PPDA...)" autocomplete="off"/>
+    <input type="text" class="search-input" id="search" placeholder="Metrik ara (xG, PPDA...)" autocomplete="off"/>
     <span class="search-kbd" id="search-kbd">⌘K</span>
   </div>
 
   <div class="tabs" id="tabs">
     <button class="tab active" data-tab="metrikler">Metrikler</button>
-    <button class="tab" data-tab="varliklar">Varlıklar</button>
-    <button class="tab" data-tab="catismalar">Çatışmalar</button>
-    <button class="tab" data-tab="beklemede">Beklemede</button>
+    
+    
+    
   </div>
 
   <div class="panel active" id="panel-metrikler">
@@ -174,18 +170,7 @@ body{animation:pageFadeIn .4s cubic-bezier(.2,.9,.3,1)}
     <div class="empty-state" id="hold-empty" style="display:none">Aramanızla eşleşen bekleyen tanım bulunamadı.</div>
   </div>
 
-  <section class="audit-section">
-    <h2 class="audit-title">HPFA Kabul <em>Denetimi</em></h2>
-    <div class="audit-grid">
-      <div class="audit-stat"><div class="audit-num">11</div><div class="audit-label">Artefakt</div></div>
-      <div class="audit-stat"><div class="audit-num">11/11</div><div class="audit-label">PASS</div></div>
-      <div class="audit-stat"><div class="audit-num">4</div><div class="audit-label">HPFA İlkesi</div></div>
-      <div class="audit-stat"><div class="audit-num">0</div><div class="audit-label">FAIL</div></div>
-    </div>
-    <blockquote class="audit-quote">
-      HPFA Kabul Heyeti adına; yukarıda listelenen tüm gereksinimlerin, semantik sözlüklerin, varlık kayıtlarının ve denetim raporlarının eksiksiz ve geçerli olduğu onaylanmıştır.
-    </blockquote>
-  </section>
+  
 </div>
 
 <footer class="site-footer"><span>© 2026 HP//Analytic</span><a href="/">Ana sayfa</a></footer>
@@ -202,21 +187,9 @@ body{animation:pageFadeIn .4s cubic-bezier(.2,.9,.3,1)}
       return headers.reduce(function(row, key, index){ row[key] = values[index] || ''; return row; }, {});
     });
   }
-  var loaded = await Promise.all([
-    fetch(DATA_ROOT+'SEMANTIC_DICTIONARY.json').then(function(r){ return r.json(); }),
-    fetch(DATA_ROOT+'ENTITY_REGISTRY.json').then(function(r){ return r.json(); }),
-    fetch(DATA_ROOT+'SCHEMA_CONFLICTS.csv').then(function(r){ return r.text(); }),
-    fetch(DATA_ROOT+'UNRESOLVED_SEMANTICS.csv').then(function(r){ return r.text(); })
-  ]);
-  var METRICS = loaded[0];
-  var ENTITIES = loaded[1];
-  var TEAMS = ENTITIES.teams || [];
-  var MATCHES = ENTITIES.matches || [];
-  var conflictRows = csvRows(loaded[2]);
-  var holdRows = csvRows(loaded[3]);
-  var CONFLICT = conflictRows[0] || {};
-  var HOLD = holdRows[0] || {};
-
+  var response = await fetch('/assets/data/public-metric-dictionary.json');
+  if(!response.ok) throw new Error('Metrik sözlüğü yüklenemedi');
+  var METRICS=await response.json(), ENTITIES={}, TEAMS=[], MATCHES=[], CONFLICT={}, HOLD={};
   // ── HELPERS ──
   function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
   function highlight(text, q){
@@ -241,7 +214,7 @@ body{animation:pageFadeIn .4s cubic-bezier(.2,.9,.3,1)}
       count++;
       html += '<div class="card">';
       html += '<div class="card-name">'+highlight(name,q)+'</div>';
-      html += '<span class="card-badge badge-verified">VERIFIED</span>';
+      html += '<span class="card-badge badge-verified">Tanım</span>';
       html += '<div class="card-def">'+highlight(m.definition,q)+'</div>';
       html += '<div class="card-meta">';
       if(m.scale) html += '<span><strong>Ölçek:</strong> '+esc(m.scale)+'</span>';
@@ -357,8 +330,8 @@ body{animation:pageFadeIn .4s cubic-bezier(.2,.9,.3,1)}
   function renderAll(){
     var q = searchInput.value.trim();
     renderMetrics(q);
-    renderEntities(q);
-    renderConflicts(q);
+
+
     renderHold(q);
   }
   searchInput.addEventListener('input', renderAll);

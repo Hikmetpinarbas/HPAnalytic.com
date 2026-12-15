@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "team": "galatasaray",
+    "team_id": 141,
+    "updated_at": "2026-11-10T17:11:23.412713",
+    "source": "Transfermarkt"
+  },
+  "players": [
+    {
+      "id": 401923,
+      "name": "Victor Osimhen",
+      "market_value": 65000000,
+      "market_value_str": "€65.00M"
+    },
+    {
+      "id": 357164,
+      "name": "Rafael Leão",
+      "market_value": 40000000,
+      "market_value_str": "€40.00M"
+    },
+    {
+      "id": 541537,
+      "name": "Barış Alper Yılmaz",
+      "market_value": 30000000,
+      "market_value_str": "€30.00M"
+    },
+    {
+      "id": 720286,
+      "name": "Aleksey Batrakov",
+      "market_value": 28000000,
+      "market_value_str": "€28.00M"
+    },
+    {
+      "id": 553469,
+      "name": "Gabriel Sara",
+      "market_value": 27000000,
+      "market_value_str": "€27.00M"
+    },
+    {
+      "id": 711999,
+      "name": "Lesley Ugochukwu",
+      "market_value": 22000000,
+      "market_value_str": "€22.00M"
+    },
+    {
+      "id": 648779,
+      "name": "Wilfried Singo",
+      "market_value": 20000000,
+      "market_value_str": "€20.00M"
+    },
+    {
+      "id": 787912,
+      "name": "El Chadaille Bitshiabu",
+      "market_value": 18000000,
+      "market_value_str": "€18.00M"
+    },
+    {
+      "id": 396908,
+      "name": "Yunus Akgün",
+      "market_value": 18000000,
+      "market_value_str": "€18.00M"
+    },
+    {
+      "id": 341429,
+      "name": "Davinson Sánchez",
+      "market_value": 16000000,
+      "market_value_str": "€16.00M"
+    },
+    {
+      "id": 192565,
+      "name": "Leroy Sané",
+      "market_value": 15000000,
+      "market_value_str": "€15.00M"
+    },
+    {
+      "id": 292199,
+      "name": "Uğurcan Çakır",
+      "market_value": 13000000,
+      "market_value_str": "€13.00M"
+    },
+    {
+      "id": 332798,
+      "name": "Roland Sallai",
+      "market_value": 12000000,
+      "market_value_str": "€12.00M"
+    },
+    {
+      "id": 1063292,
+      "name": "Deniz Gül",
+      "market_value": 10000000,
+      "market_value_str": "€10.00M"
+    },
+    {
+      "id": 318077,
+      "name": "Lucas Torreira",
+      "market_value": 9000000,
+      "market_value_str": "€9.00M"
+    },
+    {
+      "id": 375137,
+      "name": "Ismail Jakobs",
+      "market_value": 8000000,
+      "market_value_str": "€8.00M"
+    },
+    {
+      "id": 1396595,
+      "name": "Renato Nhaga",
+      "market_value": 6000000,
+      "market_value_str": "€6.00M"
+    },
+    {
+      "id": 199316,
+      "name": "Abdülkerim Bardakcı",
+      "market_value": 5500000,
+      "market_value_str": "€5.50M"
+    },
+    {
+      "id": 616894,
+      "name": "Eren Elmalı",
+      "market_value": 5000000,
+      "market_value_str": "€5.00M"
+    },
+    {
+      "id": 170934,
+      "name": "Mario Lemina",
+      "market_value": 3500000,
+      "market_value_str": "€3.50M"
+    }
+  ]
+}

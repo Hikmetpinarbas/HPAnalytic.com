@@ -1,0 +1,70 @@
+/* HPAnalytic article reading-first enhancements (OPENCODE patch)
+   Goals: reduce unnecessary motion/clutter, keep text readable, make viz usage easier. */
+
+:root {
+  --article-reading-max: 72ch;
+}
+
+/* Reading-first: article text always visible; JS may animate only hero/toc/related. */
+.article h2, .article h3, .article p, .article blockquote,
+.article table, .article ul, .article ol, .article hr,
+.article figure, .article pre {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none;
+}
+
+/* Improve reading rhythm */
+.article {
+  max-width: min(100%, var(--article-reading-max));
+  overflow-wrap: break-word;
+}
+.article p, .article li { line-height: 1.75; }
+.article h2, .article h3 { scroll-margin-top: 96px; }
+
+/* TOC: keep useful, reduce visual noise */
+.toc ol { border-left-color: var(--line, #1B1B21); }
+.toc li { transition: border-color .15s ease, color .15s ease; }
+
+/* Viz blocks: do not trap reading; fail open if JS doesn't activate. */
+[data-visual-body] {
+  opacity: 1;
+  transition: opacity .25s ease;
+  min-height: 120px;
+}
+[data-visual-body].viz-loading::before {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  opacity: .8;
+}
+/* If JS never adds viz-active, keep content visible after short delay. */
+[data-visual-body]:not(.viz-active):not(.viz-error) {
+  animation: hp-viz-fallback 0s 2.2s forwards;
+}
+@keyframes hp-viz-fallback { to { opacity: 1; } }
+
+/* Reduce unnecessary motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .progress-bar { transition: none !important; }
+  [data-visual-body], [data-visual-body].viz-loading::before { animation: none !important; opacity: 1 !important; }
+}
+
+/* Touch/keyboard usability */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--neon, #B4FF39);
+  outline-offset: 3px;
+}
+.back, .share-btn, .toc a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Mobile: keep controls readable */
+@media (max-width: 767px) {
+  .back { top: 12px; left: 12px; }
+  .article { font-size: 17px; }
+  .related-grid { grid-template-columns: 1fr; }
+}

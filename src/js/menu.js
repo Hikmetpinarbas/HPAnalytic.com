@@ -81,51 +81,63 @@ document.querySelectorAll('.hero-meta > span').forEach(el => {
 });
 applyI18n(currentLang);
 
-// ── Mobile Drawer ──
-const burger = document.getElementById('mobile-burger');
-if (burger && !document.querySelector('.mobile-drawer')) {
-  const drawer = document.createElement('div');
-  drawer.className = 'mobile-drawer';
-  drawer.innerHTML = `
-    <div class="md-header">
-      <span class="md-brand">HP<span class="a">A</span>NAL<span class="logo-y">Y</span>TIC</span>
-      <button class="md-close" aria-label="Kapat">×</button>
-    </div>
-    <nav class="md-nav">
-      <a href="#mac">Maç Dosyaları</a>
-      <a href="#metrik">Metrik</a>
-      <a href="#portre">Portre</a>
-      <a href="#lab">Data Lab</a>
-      <a href="#journal">Günlük</a>
-      <a href="/hakkinda">Hakkımda</a>
-    </nav>
-    <div class="md-footer">
-      <button class="md-theme" data-i18n="md_tema">Tema Değiştir</button>
-    </div>
-  `;
-  document.body.appendChild(drawer);
-  const close = () => { drawer.classList.remove('open'); document.body.style.overflow = ''; };
-  burger.addEventListener('click', () => { drawer.classList.add('open'); document.body.style.overflow = 'hidden'; });
-  drawer.querySelector('.md-close').addEventListener('click', close);
-  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
-  drawer.querySelector('.md-theme').addEventListener('click', toggleTheme);
-  applyI18n(currentLang);
-}
-
-// ── Mobil Tam Ekran Menü ──
-const mobileBurger = document.getElementById('mobile-burger');
-const mobileMenu = document.getElementById('mobile-menu');
-if (mobileBurger && mobileMenu) {
-  mobileBurger.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.toggle('is-open');
-    document.body.classList.toggle('menu-open', isOpen);
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-  });
-  mobileMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      mobileMenu.classList.remove('is-open');
-      document.body.classList.remove('menu-open');
-      document.body.style.overflow = '';
+// ═══ MOBİL MENÜ (masthead:index eventini dinler) ═══
+(function initMobileDrawer() {
+  function createDrawer() {
+    const existing = document.querySelector('.mobile-drawer');
+    if (existing) return existing;
+    const drawer = document.createElement('div');
+    drawer.className = 'mobile-drawer';drawer.id='hpa-mobile-drawer';drawer.setAttribute('aria-hidden','true');drawer.inert=true;
+    drawer.innerHTML = `
+      <div class="md-header">
+        <span class="md-brand">HP<span class="a">A</span>NAL<span class="logo-y">Y</span>TIC</span>
+        <button class="md-close" aria-label="Kapat">×</button>
+      </div>
+      <nav class="md-nav" aria-label="Site menüsü">
+        <a href="/#yazilar">Yazılar</a>
+        <a href="/#hpa-standings-sec">Ligler</a>
+        <a href="/#hpa-europe-sec">Avrupa</a>
+        <a href="/#hpa-mv-sec">Piyasa değerleri</a>
+        <a href="/lab/">Data Lab</a>
+        <a href="/lab/arsiv.html">Hazine Odası</a>
+        <a href="/lab/veri-sozlugu.html">Veri Sözlüğü</a>
+        <a href="/lab/manifesto.html">Manifesto</a>
+      </nav>
+      <div class="md-footer">
+      </div>
+    `;
+    document.body.appendChild(drawer);
+    drawer.querySelector('.md-close').addEventListener('click', closeDrawer);
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+    try { if (typeof applyI18n === 'function' && typeof currentLang !== 'undefined') applyI18n(currentLang); } catch(e) {}
+    return drawer;
+  }
+  function openDrawer() {
+    const d = createDrawer();
+    d.classList.add('open');d.inert=false;d.setAttribute('aria-hidden','false');d.querySelector('.md-close').focus();
+    document.body.style.overflow = 'hidden';
+    document.body.classList.add('menu-open');
+  }
+  function closeDrawer() {
+    const d = document.querySelector('.mobile-drawer');
+    if (!d || !d.classList.contains('open')) return;d.classList.remove('open');d.inert=true;d.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    document.body.classList.remove('menu-open');document.dispatchEvent(new CustomEvent('drawer:closed'));document.getElementById('index-btn')?.focus();
+  }
+  const mobileBurger = document.getElementById('mobile-burger');
+  if (mobileBurger) {
+    mobileBurger.addEventListener('click', () => {
+      const drawer = document.querySelector('.mobile-drawer');
+      if (drawer && drawer.classList.contains('open')) closeDrawer();
+      else openDrawer();
     });
+  }
+
+  document.addEventListener('masthead:index', (e) => {
+    if (e.detail && e.detail.open) openDrawer();
+    else closeDrawer();
   });
-}
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDrawer();
+  });
+})();

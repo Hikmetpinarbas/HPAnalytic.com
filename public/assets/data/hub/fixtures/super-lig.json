@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "slug": "super-lig",
+    "updated": "2026-11-10T16:31:08.709765"
+  },
+  "fixtures": [
+    {
+      "id": "401888253",
+      "date": "2026-11-08T10:30Z",
+      "short": "STATUS_FULL_TIME",
+      "detail": "FT",
+      "clock": "90'+4'",
+      "home": "Caykur Rizespor",
+      "away": "Erzurum BB",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7656.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19267.png",
+      "home_goals": "2",
+      "away_goals": "1",
+      "home_winner": true,
+      "away_winner": false
+    },
+    {
+      "id": "401888372",
+      "date": "2026-11-08T13:00Z",
+      "short": "STATUS_FULL_TIME",
+      "detail": "FT",
+      "clock": "90'+2'",
+      "home": "Çorum FK",
+      "away": "Fenerbahce",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132334.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png",
+      "home_goals": "0",
+      "away_goals": "5",
+      "home_winner": false,
+      "away_winner": true
+    },
+    {
+      "id": "401888254",
+      "date": "2026-11-08T15:30Z",
+      "short": "STATUS_FULL_TIME",
+      "detail": "FT",
+      "clock": "90'+5'",
+      "home": "Alanyaspor",
+      "away": "Trabzonspor",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9078.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
+      "home_goals": "0",
+      "away_goals": "2",
+      "home_winner": false,
+      "away_winner": true
+    },
+    {
+      "id": "401888251",
+      "date": "2026-11-08T18:00Z",
+      "short": "STATUS_FULL_TIME",
+      "detail": "FT",
+      "clock": "90'+3'",
+      "home": "Besiktas",
+      "away": "Genclerbirligi",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/996.png",
+      "home_goals": "3",
+      "away_goals": "0",
+      "home_winner": true,
+      "away_winner": false
+    }
+  ]
+}

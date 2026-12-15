@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "team": "fenerbahce",
+    "team_id": 36,
+    "updated_at": "2026-11-10T17:11:28.540068",
+    "source": "Transfermarkt"
+  },
+  "players": [
+    {
+      "id": 532826,
+      "name": "Mason Greenwood",
+      "market_value": 40000000,
+      "market_value_str": "€40.00M"
+    },
+    {
+      "id": 465830,
+      "name": "Mattéo Guendouzi",
+      "market_value": 27000000,
+      "market_value_str": "€27.00M"
+    },
+    {
+      "id": 671591,
+      "name": "Dorgeles Nene",
+      "market_value": 20000000,
+      "market_value_str": "€20.00M"
+    },
+    {
+      "id": 581329,
+      "name": "Archie Brown",
+      "market_value": 18000000,
+      "market_value_str": "€18.00M"
+    },
+    {
+      "id": 382528,
+      "name": "Kerem Aktürkoğlu",
+      "market_value": 18000000,
+      "market_value_str": "€18.00M"
+    },
+    {
+      "id": 591361,
+      "name": "Jayden Oosterwolde",
+      "market_value": 17000000,
+      "market_value_str": "€17.00M"
+    },
+    {
+      "id": 613725,
+      "name": "İsmail Yüksek",
+      "market_value": 15000000,
+      "market_value_str": "€15.00M"
+    },
+    {
+      "id": 1113451,
+      "name": "Kojo Oppong",
+      "market_value": 12000000,
+      "market_value_str": "€12.00M"
+    },
+    {
+      "id": 296622,
+      "name": "Marco Asensio",
+      "market_value": 12000000,
+      "market_value_str": "€12.00M"
+    },
+    {
+      "id": 177476,
+      "name": "Nathan Aké",
+      "market_value": 10000000,
+      "market_value_str": "€10.00M"
+    },
+    {
+      "id": 563749,
+      "name": "Oğuz Aydın",
+      "market_value": 9000000,
+      "market_value_str": "€9.00M"
+    },
+    {
+      "id": 204069,
+      "name": "Milan Škriniar",
+      "market_value": 8000000,
+      "market_value_str": "€8.00M"
+    },
+    {
+      "id": 238223,
+      "name": "Ederson",
+      "market_value": 8000000,
+      "market_value_str": "€8.00M"
+    },
+    {
+      "id": 256267,
+      "name": "Vedat Muriqi",
+      "market_value": 7000000,
+      "market_value_str": "€7.00M"
+    },
+    {
+      "id": 353922,
+      "name": "Mert Müldür",
+      "market_value": 7000000,
+      "market_value_str": "€7.00M"
+    },
+    {
+      "id": 231572,
+      "name": "Nélson Semedo",
+      "market_value": 4000000,
+      "market_value_str": "€4.00M"
+    },
+    {
+      "id": 225083,
+      "name": "N'Golo Kanté",
+      "market_value": 4000000,
+      "market_value_str": "€4.00M"
+    },
+    {
+      "id": 889136,
+      "name": "Yiğit Efe Demir",
+      "market_value": 4000000,
+      "market_value_str": "€4.00M"
+    },
+    {
+      "id": 96341,
+      "name": "Romelu Lukaku",
+      "market_value": null,
+      "market_value_str": null
+    },
+    {
+      "id": 388820,
+      "name": "Levent Mercan",
+      "market_value": null,
+      "market_value_str": null
+    }
+  ]
+}

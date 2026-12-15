@@ -42,10 +42,12 @@ function init() {
     }
   }
 
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let frameId = null;
   function frame() {
+    frameId = null;
     for (const n of nodes) {
-      n.x += n.vx;
-      n.y += n.vy;
+      if (!motion.matches) { n.x += n.vx; n.y += n.vy; }
       if (n.x < 40 || n.x > W - 40) n.vx *= -1;
       if (n.y < 40 || n.y > H - 40) n.vy *= -1;
       n.el.setAttribute('cx', n.x.toFixed(1));
@@ -62,8 +64,12 @@ function init() {
       l.el.setAttribute('y2', B.y.toFixed(1));
       l.el.setAttribute('opacity', (op * 0.5).toFixed(2));
     }
-    requestAnimationFrame(frame);
+    if (!motion.matches) frameId = requestAnimationFrame(frame);
   }
+  motion.addEventListener("change", () => {
+    if (frameId !== null) cancelAnimationFrame(frameId);
+    frame();
+  });
   frame();
 }
 

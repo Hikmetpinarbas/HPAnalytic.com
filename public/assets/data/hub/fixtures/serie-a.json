@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "slug": "serie-a",
+    "updated": "2026-11-10T16:31:08.292013"
+  },
+  "fixtures": [
+    {
+      "id": "401874810",
+      "date": "2026-11-08T11:30Z",
+      "short": "STATUS_FULL_TIME",
+      "detail": "FT",
+      "clock": "90'+4'",
+      "home": "Napoli",
+      "away": "Lazio",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+      "home_goals": "1",
+      "away_goals": "1",
+      "home_winner": false,
+      "away_winner": false
+    },
+    {
+      "id": "401875018",
+      "date": "2026-11-08T14:00Z",
+      "short": "STATUS_FULL_TIME",
+      "detail": "FT",
+      "clock": "90'+7'",
+      "home": "Genoa",
+      "away": "AC Milan",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "home_goals": "1",
+      "away_goals": "2",
+      "home_winner": false,
+      "away_winner": true
+    },
+    {
+      "id": "401874800",
+      "date": "2026-11-08T14:00Z",
+      "short": "STATUS_FULL_TIME",
+      "detail": "FT",
+      "clock": "90'+5'",
+      "home": "Monza",
+      "away": "Atalanta",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+      "home_goals": "0",
+      "away_goals": "1",
+      "home_winner": false,
+      "away_winner": true
+    },
+    {
+      "id": "401874808",
+      "date": "2026-11-08T17:00Z",
+      "short": "STATUS_FULL_TIME",
+      "detail": "FT",
+      "clock": "90'+3'",
+      "home": "Internazionale",
+      "away": "Como",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+      "home_goals": "2",
+      "away_goals": "0",
+      "home_winner": true,
+      "away_winner": false
+    },
+    {
+      "id": "401875003",
+      "date": "2026-11-08T19:45Z",
+      "short": "STATUS_FULL_TIME",
+      "detail": "FT",
+      "clock": "90'+5'",
+      "home": "Fiorentina",
+      "away": "Juventus",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+      "home_goals": "2",
+      "away_goals": "2",
+      "home_winner": false,
+      "away_winner": false
+    }
+  ]
+}

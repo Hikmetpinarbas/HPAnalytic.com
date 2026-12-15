@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "slug": "premier-league",
+    "updated": "2026-11-10T16:31:07.982086"
+  },
+  "fixtures": [
+    {
+      "id": "401879244",
+      "date": "2026-11-08T14:00Z",
+      "short": "STATUS_FULL_TIME",
+      "detail": "FT",
+      "clock": "90'+6'",
+      "home": "Brighton & Hove Albion",
+      "away": "Brentford",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+      "home_goals": "2",
+      "away_goals": "0",
+      "home_winner": true,
+      "away_winner": false
+    },
+    {
+      "id": "401879243",
+      "date": "2026-11-08T14:00Z",
+      "short": "STATUS_FULL_TIME",
+      "detail": "FT",
+      "clock": "90'+5'",
+      "home": "Crystal Palace",
+      "away": "Liverpool",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "home_goals": "1",
+      "away_goals": "3",
+      "home_winner": false,
+      "away_winner": true
+    },
+    {
+      "id": "401878759",
+      "date": "2026-11-08T14:00Z",
+      "short": "STATUS_FULL_TIME",
+      "detail": "FT",
+      "clock": "90'+10'",
+      "home": "Ipswich Town",
+      "away": "AFC Bournemouth",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "home_goals": "1",
+      "away_goals": "2",
+      "home_winner": false,
+      "away_winner": true
+    },
+    {
+      "id": "401879239",
+      "date": "2026-11-08T14:00Z",
+      "short": "STATUS_FULL_TIME",
+      "detail": "FT",
+      "clock": "90'+7'",
+      "home": "Sunderland",
+      "away": "Chelsea",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+      "home_goals": "1",
+      "away_goals": "0",
+      "home_winner": true,
+      "away_winner": false
+    },
+    {
+      "id": "401879240",
+      "date": "2026-11-08T16:30Z",
+      "short": "STATUS_FULL_TIME",
+      "detail": "FT",
+      "clock": "90'+9'",
+      "home": "Manchester United",
+      "away": "Aston Villa",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "home_goals": "4",
+      "away_goals": "4",
+      "home_winner": false,
+      "away_winner": false
+    }
+  ]
+}

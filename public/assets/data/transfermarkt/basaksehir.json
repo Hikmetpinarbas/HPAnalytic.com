@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "team": "basaksehir",
+    "team_id": 6890,
+    "updated_at": "2026-11-10T17:11:54.199870",
+    "source": "Transfermarkt"
+  },
+  "players": [
+    {
+      "id": 672803,
+      "name": "Bertuğ Yıldırım",
+      "market_value": 8000000,
+      "market_value_str": "€8.00M"
+    },
+    {
+      "id": 754037,
+      "name": "Abbosbek Fayzullaev",
+      "market_value": 7000000,
+      "market_value_str": "€7.00M"
+    },
+    {
+      "id": 358166,
+      "name": "Eldor Shomurodov",
+      "market_value": 7000000,
+      "market_value_str": "€7.00M"
+    },
+    {
+      "id": 408563,
+      "name": "Jerome Opoku",
+      "market_value": 7000000,
+      "market_value_str": "€7.00M"
+    },
+    {
+      "id": 432982,
+      "name": "Andreas Skov Olsen",
+      "market_value": 5000000,
+      "market_value_str": "€5.00M"
+    },
+    {
+      "id": 655902,
+      "name": "Emin Bayram",
+      "market_value": 4000000,
+      "market_value_str": "€4.00M"
+    },
+    {
+      "id": 517376,
+      "name": "Yusuf Sarı",
+      "market_value": 4000000,
+      "market_value_str": "€4.00M"
+    },
+    {
+      "id": 330871,
+      "name": "Muhammed Şengezer",
+      "market_value": 3500000,
+      "market_value_str": "€3.50M"
+    },
+    {
+      "id": 469976,
+      "name": "Christopher Operi",
+      "market_value": 3000000,
+      "market_value_str": "€3.00M"
+    },
+    {
+      "id": 422203,
+      "name": "Umut Güneş",
+      "market_value": 3000000,
+      "market_value_str": "€3.00M"
+    },
+    {
+      "id": 1193794,
+      "name": "Saba Kharebashvili",
+      "market_value": 2500000,
+      "market_value_str": "€2.50M"
+    },
+    {
+      "id": 699418,
+      "name": "Jakub Kaluzinski",
+      "market_value": 2500000,
+      "market_value_str": "€2.50M"
+    },
+    {
+      "id": 432752,
+      "name": "Ivan Brnic",
+      "market_value": 2000000,
+      "market_value_str": "€2.00M"
+    },
+    {
+      "id": 243725,
+      "name": "Olivier Kemen",
+      "market_value": 2000000,
+      "market_value_str": "€2.00M"
+    },
+    {
+      "id": 401604,
+      "name": "Michal Karbownik",
+      "market_value": 1800000,
+      "market_value_str": "€1.80M"
+    },
+    {
+      "id": 259025,
+      "name": "Umut Bozok",
+      "market_value": 1500000,
+      "market_value_str": "€1.50M"
+    },
+    {
+      "id": 178459,
+      "name": "Davie Selke",
+      "market_value": 1500000,
+      "market_value_str": "€1.50M"
+    },
+    {
+      "id": 842465,
+      "name": "Deniz Dilmen",
+      "market_value": 1500000,
+      "market_value_str": "€1.50M"
+    },
+    {
+      "id": 988247,
+      "name": "Hamza Güreler",
+      "market_value": 1500000,
+      "market_value_str": "€1.50M"
+    },
+    {
+      "id": 249952,
+      "name": "Berkay Özcan",
+      "market_value": 1000000,
+      "market_value_str": "€1.00M"
+    }
+  ]
+}

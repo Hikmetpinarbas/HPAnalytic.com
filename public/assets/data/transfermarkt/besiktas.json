@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "team": "besiktas",
+    "team_id": 114,
+    "updated_at": "2026-11-10T17:11:45.486964",
+    "source": "Transfermarkt"
+  },
+  "players": [
+    {
+      "id": 357498,
+      "name": "Dušan Vlahović",
+      "market_value": 32000000,
+      "market_value_str": "€32.00M"
+    },
+    {
+      "id": 454567,
+      "name": "Orkun Kökçü",
+      "market_value": 28000000,
+      "market_value_str": "€28.00M"
+    },
+    {
+      "id": 718303,
+      "name": "Ernest Poku",
+      "market_value": 22000000,
+      "market_value_str": "€22.00M"
+    },
+    {
+      "id": 144028,
+      "name": "Leandro Trossard",
+      "market_value": 18000000,
+      "market_value_str": "€18.00M"
+    },
+    {
+      "id": 639246,
+      "name": "Hyeon-gyu Oh",
+      "market_value": 15000000,
+      "market_value_str": "€15.00M"
+    },
+    {
+      "id": 571607,
+      "name": "Fabio Miretti",
+      "market_value": 15000000,
+      "market_value_str": "€15.00M"
+    },
+    {
+      "id": 683895,
+      "name": "Emmanuel Agbadou",
+      "market_value": 14000000,
+      "market_value_str": "€14.00M"
+    },
+    {
+      "id": 947360,
+      "name": "Kassoum Ouattara",
+      "market_value": 12000000,
+      "market_value_str": "€12.00M"
+    },
+    {
+      "id": 900938,
+      "name": "Junior Olaitan",
+      "market_value": 12000000,
+      "market_value_str": "€12.00M"
+    },
+    {
+      "id": 195778,
+      "name": "Alexander Nübel",
+      "market_value": 10000000,
+      "market_value_str": "€10.00M"
+    },
+    {
+      "id": 531332,
+      "name": "Emirhan Topçu",
+      "market_value": 9000000,
+      "market_value_str": "€9.00M"
+    },
+    {
+      "id": 958647,
+      "name": "Ümit Akdağ",
+      "market_value": 8000000,
+      "market_value_str": "€8.00M"
+    },
+    {
+      "id": 875334,
+      "name": "Semih Kılıçsoy",
+      "market_value": 8000000,
+      "market_value_str": "€8.00M"
+    },
+    {
+      "id": 420465,
+      "name": "Tiago Djaló",
+      "market_value": 8000000,
+      "market_value_str": "€8.00M"
+    },
+    {
+      "id": 477930,
+      "name": "Rıdvan Yılmaz",
+      "market_value": 7000000,
+      "market_value_str": "€7.00M"
+    },
+    {
+      "id": 1047101,
+      "name": "İlhan Fakılı",
+      "market_value": 7000000,
+      "market_value_str": "€7.00M"
+    },
+    {
+      "id": 354482,
+      "name": "Amir Murillo",
+      "market_value": 7000000,
+      "market_value_str": "€7.00M"
+    },
+    {
+      "id": 242063,
+      "name": "Vaclav Cerny",
+      "market_value": 7000000,
+      "market_value_str": "€7.00M"
+    },
+    {
+      "id": 274839,
+      "name": "Wilfred Ndidi",
+      "market_value": 6000000,
+      "market_value_str": "€6.00M"
+    },
+    {
+      "id": 244940,
+      "name": "Salih Özcan",
+      "market_value": 6000000,
+      "market_value_str": "€6.00M"
+    }
+  ]
+}

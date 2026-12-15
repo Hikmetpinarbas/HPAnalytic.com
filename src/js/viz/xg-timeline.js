@@ -63,7 +63,19 @@ function createSemanticHover(container, data) {
   return { show, hide };
 }
 
-function stepPath(events, { width, height, color }) {
+// A cumulative curve is exact only up to the first unknown xG.
+// Keep observed numeric zero. A missing value must not become a zero-sized event.
+function splitObserved(events) {
+  const firstUnknown = events.findIndex((ev) =>
+    !Number.isFinite(ev.xg) || ev.xg < 0 || ev.xg > 1);
+  return firstUnknown < 0
+    ? { events, complete: true, firstUnknownMinute: null }
+    : { events: events.slice(0, firstUnknown), complete: false,
+        firstUnknownMinute: events[firstUnknown].min };
+}
+
+function stepPath(series, { width, height, color }) {
+  const { events, complete, firstUnknownMinute } = series;
   const ns = 'http://www.w3.org/2000/svg';
   const path = document.createElementNS(ns, 'path');
 
@@ -77,7 +89,12 @@ function stepPath(events, { width, height, color }) {
     cumXg += ev.xg;
     points.push({ x: x0, y: height - (cumXg / 5) * height });
   });
-  points.push({ x: width, y: height - (cumXg / 5) * height });
+  if (complete) {
+    points.push({ x: width, y: height - (cumXg / 5) * height });
+  } else if (events.length && Number.isFinite(firstUnknownMinute)) {
+    const x = Math.max(0, Math.min(width, (firstUnknownMinute / maxMin) * width));
+    points.push({ x, y: height - (cumXg / 5) * height });
+  }
 
   const d = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ');
   path.setAttribute('d', d);
@@ -120,8 +137,21 @@ function renderChart(container, data) {
   svg.style.height = 'auto';
   container.appendChild(svg);
 
-  const homePath = stepPath(data.home, { width, height, color: HP_COLORS.home });
-  const awayPath = stepPath(data.away, { width, height, color: HP_COLORS.away });
+  const homeSeries = splitObserved(data.home);
+  const awaySeries = splitObserved(data.away);
+  const homePath = stepPath(homeSeries, { width, height, color: HP_COLORS.home });
+  const awayPath = stepPath(awaySeries, { width, height, color: HP_COLORS.away });
+  const incomplete = [
+    !homeSeries.complete ? data.homeLabel : null,
+    !awaySeries.complete ? data.awayLabel : null,
+  ].filter(Boolean);
+  if (incomplete.length) {
+    const note = document.createElement('p');
+    note.className = 'xg-evidence-note';
+    note.setAttribute('role', 'status');
+    note.textContent = `Eksik xG: ${incomplete.join(', ')}. Birikimli çizgi ilk eksik olayda durur.`;
+    container.appendChild(note);
+  }
   svg.appendChild(homePath);
   svg.appendChild(awayPath);
 
@@ -132,7 +162,7 @@ function renderChart(container, data) {
     let cumulative = 0;
     events.forEach((ev, index) => {
       const x = (ev.min / maxMin) * width;
-      cumulative += Number(ev.xg) || 0;
+      cumulative += ev.xg;
       const y = height - (cumulative / maxXg) * height;
       const marker = document.createElementNS(ns, 'circle');
       marker.setAttribute('cx', x);
@@ -156,8 +186,8 @@ function renderChart(container, data) {
       svg.appendChild(marker);
     });
   };
-  addEventMarkers(data.home, data.homeLabel, HP_COLORS.home);
-  addEventMarkers(data.away, data.awayLabel, HP_COLORS.away);
+  addEventMarkers(homeSeries.events, data.homeLabel, HP_COLORS.home);
+  addEventMarkers(awaySeries.events, data.awayLabel, HP_COLORS.away);
 
   const observer = new IntersectionObserver(
     ([entry]) => {

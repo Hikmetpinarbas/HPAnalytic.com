@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "week": "26/27 · Hafta 12",
+    "updated": "2026-11-10"
+  },
+  "spotlights": [
+    {
+      "rank": 1,
+      "player": "Victor Osimhen",
+      "team": "Galatasaray",
+      "comp": "UEL",
+      "stat": "3 gol · 1 asist",
+      "metric": "xG 2.4",
+      "accent": "green",
+      "note": "Tottenham'a karşı 90+4'te galibiyet golü"
+    },
+    {
+      "rank": 2,
+      "player": "Rafael Leão",
+      "team": "Milan",
+      "comp": "UCL",
+      "stat": "2 gol · 4 kilit pas",
+      "metric": "xT +0.82",
+      "accent": "orange",
+      "note": "Real Madrid karşısında sol kanadı domine etti"
+    },
+    {
+      "rank": 3,
+      "player": "Barış Alper Yılmaz",
+      "team": "Galatasaray",
+      "comp": "UEL",
+      "stat": "1 gol · 7 ikili mücadele",
+      "metric": "PPDA 6.2",
+      "accent": "green",
+      "note": "Derbide sağ kanadı kilitledi"
+    },
+    {
+      "rank": 4,
+      "player": "Mason Greenwood",
+      "team": "Fenerbahçe",
+      "comp": "UEL",
+      "stat": "2 gol · 3 şut",
+      "metric": "xG 1.8",
+      "accent": "orange",
+      "note": "Lazio deplasmanında fark yaratan isim"
+    },
+    {
+      "rank": 5,
+      "player": "Dusan Vlahović",
+      "team": "Beşiktaş",
+      "comp": "UECL",
+      "stat": "Hat-trick",
+      "metric": "xG 2.9",
+      "accent": "green",
+      "note": "Conference League'de haftanın en yüksek xG'si"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import {initJersey} from './jersey.js';const run=()=>{const deck=document.getElementById('jersey-deck');if(deck&&!deck.children.length)initJersey('jersey-deck')};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();

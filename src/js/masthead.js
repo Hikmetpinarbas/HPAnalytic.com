@@ -77,12 +77,17 @@ export function initMasthead() {
   const actions = header.querySelector('.nav-actions');
   let indexBtn = null;
   if (actions) {
-    indexBtn = document.createElement('button');
-    indexBtn.className = 'index-btn';
-    indexBtn.setAttribute('aria-label', 'İçindekiler');
-    indexBtn.innerHTML = '<span class="index-icon"></span>';
-    actions.insertBefore(indexBtn, actions.firstChild);
+    indexBtn = actions.querySelector('.index-btn');
+    if (!indexBtn) {
+      indexBtn = document.createElement('button');
+      indexBtn.className = 'index-btn';
+      indexBtn.setAttribute('aria-label', 'İçindekiler');
+      indexBtn.innerHTML = '<span class="index-icon"></span>';
+      actions.insertBefore(indexBtn, actions.firstChild);
+    }
 
+    indexBtn.setAttribute('aria-controls','hpa-mobile-drawer');indexBtn.setAttribute('aria-expanded','false');
+    document.addEventListener('drawer:closed',()=>{indexOpen=false;indexBtn.classList.remove('is-open');indexBtn.setAttribute('aria-expanded','false');const icon=indexBtn.querySelector('.index-icon');if(icon)gsap.set(icon,{rotation:0});});
     indexBtn.addEventListener('click', () => {
       indexOpen = !indexOpen;
       indexBtn.classList.toggle('is-open', indexOpen);

@@ -48,21 +48,23 @@ const SVG = (num) => `
 let timer = null;
 let idx = 0;
 let paused = false;
+let previousMotionListener = null;
 
 function setActive(cards, i, scroll = true) {
   cards.forEach((c, j) => c.classList.toggle('on', j === i));
   if (scroll) {
     const card = cards[i];
-    const deck = card.parentElement;
+    const deck = card?.parentElement;
+    if (!deck) return;
     const left = card.offsetLeft - deck.offsetWidth / 2 + card.offsetWidth / 2;
-    deck.scrollTo({ left, behavior: 'smooth' });
+    deck.scrollTo({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }
 }
 
 function startAuto(cards) {
   if (timer) clearInterval(timer);
   timer = setInterval(() => {
-    if (paused) return;
+    if (paused || document.hidden || !cards[0]?.isConnected) return;
     idx = (idx + 1) % cards.length;
     setActive(cards, idx);
   }, 4000);
@@ -98,6 +100,14 @@ export function initJersey(deckId) {
     });
   });
 
-  startAuto(cards);
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (previousMotionListener) previousMotionListener();
+  const updateMotion = () => {
+    if (timer !== null) { clearInterval(timer); timer = null; }
+    if (!motion.matches) startAuto(cards);
+  };
+  motion.addEventListener('change', updateMotion);
+  previousMotionListener = () => motion.removeEventListener('change', updateMotion);
+  updateMotion();
   deck.dataset.ready = '1';
 }

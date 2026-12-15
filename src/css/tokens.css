@@ -213,3 +213,15 @@
 
 [data-theme="light"] .type-badge { border-color: var(--line) !important; }
 
+/* ═══ HPA: inline style light override ═══ */
+/* index.html'deki sabit renkleri açık temada değişkene bağlar */
+[data-theme="light"] [style*="color: #F8F6F0"] { color: var(--ink) !important; }
+[data-theme="light"] [style*="color:#F8F6F0"] { color: var(--ink) !important; }
+[data-theme="light"] [style*="color: #8A8A93"] { color: var(--ink-soft) !important; }
+[data-theme="light"] [style*="color:#8A8A93"] { color: var(--ink-soft) !important; }
+[data-theme="light"] [style*="background: #0A0A0C"] { background: var(--bg-elev) !important; }
+[data-theme="light"] [style*="background:#0A0A0C"] { background: var(--bg-elev) !important; }
+[data-theme="light"] [style*="background: #08090B"] { background: var(--bg) !important; }
+[data-theme="light"] [style*="background:#08090B"] { background: var(--bg) !important; }
+[data-theme="light"] [style*="rgba(248,246,240,0.08)"] { border-color: var(--line) !important; }
+[data-theme="light"] [style*="rgba(248, 246, 240, 0.08)"] { border-color: var(--line) !important; }

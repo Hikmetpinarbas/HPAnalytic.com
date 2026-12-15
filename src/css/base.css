@@ -6376,3 +6376,441 @@ body { cursor: none; }
 
 .return-to-pitch-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--neon);text-decoration:none;padding:16px 24px;border:1px solid var(--neon);border-radius:4px;margin:40px auto;width:max-content;transition:all 0.3s}
 .return-to-pitch-btn:hover{background:rgba(180,255,57,0.1);box-shadow:0 0 20px rgba(180,255,57,0.2)}
+
+
+/* ═══ YENİ ANA SAYFA MİMARİSİ (MOBİL DESTEKLİ) ═══ */
+@media (min-width: 900px) {
+  .hp-manifesto { grid-template-columns: 5fr 7fr !important; align-items: center !important; }
+  .hp-datalab .bento-grid { grid-template-columns: repeat(12, 1fr) !important; }
+  /* Bento Grid sütun açılımları */
+  .hp-datalab > div > div > div:nth-child(1) { grid-column: span 5 !important; }
+  .hp-datalab > div > div > div:nth-child(2) { grid-column: span 4 !important; }
+  .hp-datalab > div > div > div:nth-child(3) { grid-column: span 3 !important; }
+  
+  /* Bölüm 6 (Portre & Seri) */
+  section[style*="grid-template-columns: 1fr; gap: 40px;"] { grid-template-columns: 1fr 1fr !important; }
+}
+
+/* HPA: cift ikon temizligi — dinamik + butonu gizle, statik hamburger kalsin */
+/* The sole navigation control must remain available at every viewport. */
+
+/* HPA: tema butonlari gizli — açık tema iptal */
+#theme-toggle { display: none !important; }
+.md-theme { display: none !important; }
+
+/* ═══ HPA: hero kompakt (mobil) ═══ */
+@media (max-width: 900px) {
+  .hero-diary {
+    min-height: 70svh !important;
+    padding: 90px 24px 50px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* ═══ HPA: bar chart saf CSS animasyon ═══ */
+.dl-bar {
+  transform-origin: bottom !important;
+  transform: scaleY(0);
+  animation: hpaBarRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.dl-bar:nth-of-type(1) { animation-delay: 0.1s; }
+.dl-bar:nth-of-type(2) { animation-delay: 0.22s; }
+.dl-bar:nth-of-type(3) { animation-delay: 0.34s; }
+.dl-bar:nth-of-type(4) { animation-delay: 0.46s; }
+.dl-bar:nth-of-type(5) { animation-delay: 0.58s; }
+@keyframes hpaBarRise {
+  to { transform: scaleY(1); }
+}
+
+/* ═══ HPA: carousel okları kart dışında ═══ */
+.son-analizler-wrapper {
+  padding: 0 52px !important;
+}
+.son-analizler-wrapper .carousel-prev {
+  left: 0 !important;
+}
+.son-analizler-wrapper .carousel-next {
+  right: 0 !important;
+}
+@media(max-width:900px){.hero-diary{min-height:60svh!important;padding:80px 24px 40px!important}}
+.son-analizler-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;gap:16px;flex-wrap:wrap}
+.son-analizler-header h2{margin:0!important}
+.son-analizler-arrows{display:flex;gap:8px}
+.son-analizler-arrows .carousel-arrow{width:40px;height:40px;border:1px solid rgba(180,255,57,.4);background:rgba(180,255,57,.04);color:#B4FF39;font-size:20px;cursor:pointer;transition:background .2s}
+.son-analizler-arrows .carousel-arrow:hover{background:rgba(180,255,57,.15)}
+.son-analizler-scroll>a{transition:transform .3s,box-shadow .3s,border-color .3s}
+.son-analizler-scroll>a:hover{transform:translateY(-4px);border-color:rgba(180,255,57,.35)!important;box-shadow:0 14px 36px rgba(180,255,57,.1)}
+.dl-bar{transform-origin:bottom!important;transform:scaleY(0);animation:hpaBarRise .9s cubic-bezier(.22,1,.36,1) forwards!important}
+.dl-bar:nth-of-type(1){animation-delay:.1s}.dl-bar:nth-of-type(2){animation-delay:.22s}.dl-bar:nth-of-type(3){animation-delay:.34s}.dl-bar:nth-of-type(4){animation-delay:.46s}.dl-bar:nth-of-type(5){animation-delay:.58s}
+@keyframes hpaBarRise{to{transform:scaleY(1)}}
+
+.dl-bar { position: relative; }
+.dl-bar::after {
+  content: attr(data-label);
+  position: absolute; top: -22px; left: 50%;
+  transform: translateX(-50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; font-weight: 500; color: #B4FF39;
+  opacity: 0; animation: hpaLabelFade 0.5s ease-out 1.1s forwards;
+  white-space: nowrap; letter-spacing: 0.05em;
+}
+.dl-bar[data-label="1.42"]::after { color: #FF6B35; }
+@keyframes hpaLabelFade { to { opacity: 1; } }
+
+/* ═══ HPA: FRAGMAN RİTMİ ═══ */
+main > section:nth-of-type(3) { padding-top: 60px !important; padding-bottom: 60px !important; }
+main > section:nth-of-type(4) { padding-top: 80px !important; padding-bottom: 80px !important; }
+main > section:nth-of-type(5) { padding-top: 130px !important; padding-bottom: 130px !important; }
+main > section:nth-of-type(6) { padding-top: 70px !important; padding-bottom: 70px !important; }
+main > section:nth-of-type(7) { padding-top: 60px !important; padding-bottom: 60px !important; }
+
+/* Featured — ilk analiz büyük, diğerleri teaser */
+.son-analizler-scroll > a:first-child {
+  flex: 0 0 440px !important;
+  background: linear-gradient(135deg, rgba(180,255,57,0.10), rgba(10,10,12,1) 60%) !important;
+  border-color: rgba(180,255,57,0.45) !important;
+  box-shadow: 0 20px 50px rgba(180,255,57,0.08) !important;
+}
+.son-analizler-scroll > a:first-child h3 {
+  font-size: 2rem !important;
+  color: #B4FF39 !important;
+}
+.son-analizler-scroll > a:first-child::before {
+  content: 'ÖNE ÇIKAN';
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.25em;
+  color: #B4FF39; opacity: 0.8;
+  margin-bottom: 12px;
+}
+
+/* Bölüm etiketleri — dramatik */
+main > section h2 + span,
+main > section > span:first-child {
+  font-size: 11px !important;
+  letter-spacing: 0.3em !important;
+}
+
+/* Featured kart: "ÖNE ÇIKAN" + orijinal tag çakışmasın */
+.son-analizler-scroll > a:first-child > span:first-child {
+  display: none !important;
+}
+.son-analizler-scroll > a:first-child::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 4px;
+  pointer-events: none;
+  box-shadow: inset 0 0 80px rgba(180,255,57,0.06);
+  animation: hpaFeaturedPulse 3s ease-in-out infinite;
+}
+@keyframes hpaFeaturedPulse {
+  0%, 100% { box-shadow: inset 0 0 80px rgba(180,255,57,0.06); }
+  50%      { box-shadow: inset 0 0 100px rgba(180,255,57,0.14); }
+}
+
+/* Veriye gir — sinematik CTA */
+main > section:last-of-type > div {
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+main > section:last-of-type > div:hover {
+  border-color: rgba(180,255,57,0.5) !important;
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(180,255,57,0.12) !important;
+}
+
+/* Mech saha: hover'da aura */
+#mech-teaser:hover {
+  box-shadow: 0 20px 60px rgba(180,255,57,0.18) !important;
+}
+
+/* ═══ HPA: Logline (fragmanın imzası) ═══ */
+main > section.hpa-logline {
+  padding: 180px 24px !important;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  border-bottom: 1px solid rgba(248,246,240,0.08);
+}
+.hpa-logline::before, .hpa-logline::after {
+  content: '';
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: 60px; height: 1px; background: #B4FF39; opacity: 0.5;
+}
+.hpa-logline::before { top: 60px; }
+.hpa-logline::after { bottom: 60px; }
+.hpa-logline-inner { max-width: 900px; margin: 0 auto; }
+.hpa-logline-kicker {
+  display: block; font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase;
+  color: #FF6B35; margin-bottom: 40px;
+}
+.hpa-logline-title {
+  font-family: 'Newsreader', serif; font-weight: 400;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  line-height: 1.05; color: var(--ink);
+  margin: 0 0 40px; letter-spacing: -0.02em;
+}
+.hpa-logline-title em { font-style: italic; color: #B4FF39; }
+.hpa-logline-sub {
+  display: block; font-family: 'Newsreader', serif; font-style: italic;
+  font-size: 1.15rem; color: var(--ink-soft); line-height: 1.6;
+  max-width: 500px; margin: 0 auto;
+}
+@media (max-width: 768px) {
+  main > section.hpa-logline { padding: 120px 24px !important; }
+  .hpa-logline::before { top: 40px; }
+  .hpa-logline::after { bottom: 40px; }
+}
+
+/* ═══ Sahaya nefes — node nabzı ═══ */
+#mech-teaser circle[opacity="0.95"],
+#mech-teaser circle[opacity="0.9"] {
+  animation: hpaNodePulse 2.4s ease-in-out infinite;
+}
+#mech-teaser circle[opacity="0.95"]:nth-child(2n) { animation-delay: 0.6s; }
+#mech-teaser circle[opacity="0.95"]:nth-child(3n) { animation-delay: 1.2s; }
+#mech-teaser circle[opacity="0.9"]:nth-child(2n) { animation-delay: 0.4s; }
+@keyframes hpaNodePulse {
+  0%, 100% { opacity: 0.85; }
+  50%      { opacity: 1; filter: drop-shadow(0 0 4px currentColor); }
+}
+
+/* ═══ HPA: kicker (class-based — hpa-num ile çakışmaz) ═══ */
+.hpa-kicker {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 6px;
+}
+.hpa-kicker::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  height: 1px;
+  width: 0;
+  background: currentColor;
+  opacity: 0.6;
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+main > section.hpa-in .hpa-kicker::after {
+  width: 100%;
+}
+
+/* ═══ HPA: h2 alt çizgisi (nefes alan) ═══ */
+main > section h2 {
+  position: relative;
+  padding-bottom: 8px;
+}
+main > section h2::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  height: 1px;
+  width: 0;
+  background: linear-gradient(90deg, #B4FF39, transparent);
+  transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+main > section.hpa-in h2::after {
+  width: 60%;
+}
+
+/* ═══ HPA: carousel ok basış feedback ═══ */
+.son-analizler-arrows .carousel-arrow:active {
+  transform: scale(0.9) translateY(-1px);
+  background: rgba(180,255,57,0.3) !important;
+}
+
+/* ═══ HPA: scroll progress bar (Awwwards klasiği) ═══ */
+#hpa-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, #B4FF39, #FF6B35);
+  z-index: 10000;
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(180,255,57,0.5);
+  transition: width 0.05s linear;
+}
+
+/* ═══ HPA: h2 word reveal (SplitType) ═══ */
+main > section h2 .word {
+  display: inline-block;
+  overflow: hidden;
+}
+
+/* ═══ HPA: hero canvas parallax ═══ */
+#matrix-canvas {
+  will-change: transform;
+  transition: none;
+}
+
+/* ═══ HPA: dev section numaraları (editoryal) ═══ */
+main > section.hpa-num-host { position: relative; }
+.hpa-num {
+  position: absolute;
+  top: 30px;
+  right: 3vw;
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-size: clamp(5rem, 18vw, 15rem);
+  line-height: 1;
+  color: rgba(180, 255, 57, 0.05);
+  font-weight: 400;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  transition: color 0.9s ease;
+  letter-spacing: -0.04em;
+}
+.hpa-num-final {
+  color: rgba(180, 255, 57, 0.11) !important;
+}
+@media (max-width: 768px) {
+  .hpa-num { top: 20px; right: 16px; font-size: clamp(4rem, 22vw, 8rem); }
+}
+
+/* ═══ HPA: SİNEMATİK BÖLÜM GEÇİŞLERİ ═══ */
+main > section {
+  position: relative;
+}
+
+/* Bölüm arka planlarında film "cut" hissi */
+main > section:nth-of-type(3) {
+  background: radial-gradient(ellipse 90% 70% at 50% 0%, rgba(180,255,57,0.06), transparent 70%);
+}
+main > section:nth-of-type(4) {
+  background: #0A0A0C;
+}
+main > section:nth-of-type(5) {
+  background: radial-gradient(ellipse 90% 70% at 50% 100%, rgba(255,107,53,0.05), transparent 70%);
+}
+main > section:nth-of-type(6) {
+  background: #060608;
+}
+main > section:nth-of-type(7) {
+  background: radial-gradient(ellipse 90% 70% at 50% 0%, rgba(180,255,57,0.03), transparent 70%);
+}
+
+/* Üst köşede "chapter card" — dev numara */
+.hpa-num {
+  font-size: clamp(10rem, 32vw, 24rem) !important;
+  color: rgba(180, 255, 57, 0.03) !important;
+  top: -3vw !important;
+  right: -2vw !important;
+  line-height: 0.8 !important;
+  letter-spacing: -0.06em !important;
+  font-weight: 400 !important;
+}
+.hpa-num-final {
+  color: rgba(180, 255, 57, 0.07) !important;
+}
+@media (max-width: 768px) {
+  .hpa-num {
+    font-size: clamp(8rem, 42vw, 16rem) !important;
+    top: -10px !important;
+    right: -8px !important;
+  }
+}
+
+/* Kicker'a film jenerik numarası hissi */
+.hpa-kicker {
+  font-size: 10px !important;
+  letter-spacing: 0.4em !important;
+  font-weight: 500 !important;
+}
+
+/* Son Analizler featured kart: film poster gibi */
+.son-analizler-scroll > a:first-child {
+  min-height: 340px !important;
+}
+
+/* HPA fix: overflow sadece flash içinde */
+.hpa-flash { overflow: hidden; }
+
+/* HPA fix: featured kart mobilde taşmasın */
+@media (max-width: 768px) {
+  .son-analizler-scroll > a:first-child {
+    flex: 0 0 85vw !important;
+    min-height: auto !important;
+    padding: 20px !important;
+  }
+}
+
+/* HPA fix: bar chart — zorla görünür */
+.dl-bar {
+  min-height: 4px;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Match viz — DNA devşrme #1: explain popups, play/pause, GIF export */
+.mv-explain { padding: 8px 8px; font-size: 12px; line-height: 1; }
+.mv-explain.on { color: var(--neon); border-color: var(--neon); }
+.mv-play { width: auto; padding: 8px 12px; }
+#mv-gif { width: auto; padding: 8px 12px; }
+.mv-timeline .mv-btn { min-width: 0; }
+.mv-tooltip {
+  display: none;
+  position: fixed;
+  left: 0; top: 0;
+  padding: 6px 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #F4F2EC;
+  background: rgba(10, 10, 12, 0.97);
+  border: 1px solid rgba(244, 242, 236, 0.15);
+  border-radius: 2px;
+  max-width: 320px;
+  white-space: normal;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.mv-ecg{
+  width:100%;
+  height:80px;
+  margin-bottom:12px;
+}
+
+.mv-ecg svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+.mv-ecg path{
+  filter:drop-shadow(0 0 8px rgba(180,255,57,.35));
+}
+
+
+.mv-control-rail{
+width:100%;
+height:90px;
+margin-bottom:14px;
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+#mv-control-rail{
+width:100%;
+height:90px;
+display:block;
+}
+
+.mv-sky{
+height:120px;
+margin-bottom:8px;
+overflow:hidden;
+position:relative;
+}
+
+#mv-sky{
+width:100%;
+height:120px;
+display:block;
+filter:blur(8px);
+opacity:.9;
+}

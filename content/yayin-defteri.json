@@ -1,0 +1,146 @@
+{
+  "schema": "hpa.publication_ledger.v1",
+  "policy": "Varsayılan RED. Bu defterde kaydı olmayan, kaynak SHA-256 değeri kayıtla eşleşmeyen veya taslak/inceleme işareti taşıyan hiçbir yazı derlenmez (scripts/publication-gate.mjs). Kayıt eklemek açık insan onayıdır; otomasyon bu dosyaya yazmaz.",
+  "baseline_note": "LIVE_BASELINE kayıtları 2026-11-17 tarihinde hpanalytic.com üzerinde HTTP 200 dönen ve fd1c639 (deploy run 42089613338) ile yayına çıkmış yazılardır. source_changed_since_deployed_commit=true olanlar canlı sürümden farklı, henüz deploy edilmemiş düzenleme taşır; bir sonraki deploy öncesi insan incelemesi gerekir.",
+  "entries": [
+    {
+      "slug": "2002-dunya-kupasi-sans-mi-mekanizma-mi",
+      "source": "2002-dunya-kupasi-sans-mi-mekanizma-mi.md",
+      "source_sha256": "8f6d4d83e0469a91d105c7623e409480507c08de5cb2892d1032453f4cf97f48",
+      "basis": "LIVE_BASELINE",
+      "evidence": {
+        "live_url": "https://hpanalytic.com/yazi/2002-dunya-kupasi-sans-mi-mekanizma-mi.html",
+        "http_status": 200,
+        "checked_at": "2026-11-17",
+        "deployed_commit": "fd1c639",
+        "deploy_run": "42089613338"
+      },
+      "source_changed_since_deployed_commit": false
+    },
+    {
+      "slug": "articles-matematik-yalan-soylemeyi-bilmez",
+      "source": "articles-matematik-yalan-soylemeyi-bilmez.md",
+      "source_sha256": "91aed3dbf0337f0cbca25a5e50627dcec9ac2f694d0c68707c5a95c2a053bde5",
+      "basis": "LIVE_BASELINE",
+      "evidence": {
+        "live_url": "https://hpanalytic.com/yazi/articles-matematik-yalan-soylemeyi-bilmez.html",
+        "http_status": 200,
+        "checked_at": "2026-11-17",
+        "deployed_commit": "fd1c639",
+        "deploy_run": "42089613338"
+      },
+      "source_changed_since_deployed_commit": false
+    },
+    {
+      "slug": "articles-valeriy-lobanovskyi-takimin-zekasini-tasarlamak",
+      "source": "articles-valeriy-lobanovskyi-takimin-zekasini-tasarlamak.md",
+      "source_sha256": "ca43acf14e7e3f4c0c3fb345daf5dbe4646c4cbce1e2265e3c2cc18e90d78242",
+      "basis": "LIVE_BASELINE",
+      "evidence": {
+        "live_url": "https://hpanalytic.com/yazi/articles-valeriy-lobanovskyi-takimin-zekasini-tasarlamak.html",
+        "http_status": 200,
+        "checked_at": "2026-11-17",
+        "deployed_commit": "fd1c639",
+        "deploy_run": "42089613338"
+      },
+      "source_changed_since_deployed_commit": false
+    },
+    {
+      "slug": "avrupa-sampiyonlar-liginde-taktiksel-evrim",
+      "source": "avrupa-sampiyonlar-liginde-taktiksel-evrim.md",
+      "source_sha256": "a0946933e9d6485b61426c530cd52705fa67387363644019030673319b0ae029",
+      "basis": "LIVE_BASELINE",
+      "evidence": {
+        "live_url": "https://hpanalytic.com/yazi/avrupa-sampiyonlar-liginde-taktiksel-evrim.html",
+        "http_status": 200,
+        "checked_at": "2026-11-17",
+        "deployed_commit": "fd1c639",
+        "deploy_run": "42089613338"
+      },
+      "source_changed_since_deployed_commit": false
+    },
+    {
+      "slug": "filenin-sultanlari-anatomi-ve-mekanizma",
+      "source": "filenin-sultanlari-anatomi-ve-mekanizma.md",
+      "source_sha256": "e531140de3cd7d008acfeab066eb011b5edca289ccf98e98abdaef35d5e2e6d1",
+      "basis": "LIVE_BASELINE",
+      "evidence": {
+        "live_url": "https://hpanalytic.com/yazi/filenin-sultanlari-anatomi-ve-mekanizma.html",
+        "http_status": 200,
+        "checked_at": "2026-11-17",
+        "deployed_commit": "fd1c639",
+        "deploy_run": "42089613338"
+      },
+      "source_changed_since_deployed_commit": false
+    },
+    {
+      "slug": "kadinlar-futbolun-anatomik-ve-taktiksel-evrimi",
+      "source": "kadinlar-futbolun-anatomik-ve-taktiksel-evrimi.md",
+      "source_sha256": "d5480e29a8e9b49fe614a521f7680d5858e5fcffe4442cc38543b1657192612a",
+      "basis": "LIVE_BASELINE",
+      "evidence": {
+        "live_url": "https://hpanalytic.com/yazi/kadinlar-futbolun-anatomik-ve-taktiksel-evrimi.html",
+        "http_status": 200,
+        "checked_at": "2026-11-17",
+        "deployed_commit": "fd1c639",
+        "deploy_run": "42089613338"
+      },
+      "source_changed_since_deployed_commit": false
+    },
+    {
+      "slug": "leicester-city-verinin-isyani",
+      "source": "leicester-city-verinin-isyani.md",
+      "source_sha256": "680da982c408c593af5237134277a1e42ca1a6adffa0951a47046df6400c8177",
+      "basis": "LIVE_BASELINE",
+      "evidence": {
+        "live_url": "https://hpanalytic.com/yazi/leicester-city-verinin-isyani.html",
+        "http_status": 200,
+        "checked_at": "2026-11-17",
+        "deployed_commit": "fd1c639",
+        "deploy_run": "42089613338"
+      },
+      "source_changed_since_deployed_commit": false
+    },
+    {
+      "slug": "portraits-vosse-de-boode",
+      "source": "portraits-vosse-de-boode.md",
+      "source_sha256": "5cdd987b7be507f4c2d68b650796ff5a20762da40ef0fcbb5660bdd59cbff10d",
+      "basis": "LIVE_BASELINE",
+      "evidence": {
+        "live_url": "https://hpanalytic.com/yazi/portraits-vosse-de-boode.html",
+        "http_status": 200,
+        "checked_at": "2026-11-17",
+        "deployed_commit": "fd1c639",
+        "deploy_run": "42089613338"
+      },
+      "source_changed_since_deployed_commit": false
+    },
+    {
+      "slug": "super-lig-turk-futbolunun-veri-devrimi",
+      "source": "super-lig-turk-futbolunun-veri-devrimi.md",
+      "source_sha256": "36326af5e718dea2f57177bff9321c397e6e38e405ba15bde18c175f7a381488",
+      "basis": "LIVE_BASELINE",
+      "evidence": {
+        "live_url": "https://hpanalytic.com/yazi/super-lig-turk-futbolunun-veri-devrimi.html",
+        "http_status": 200,
+        "checked_at": "2026-11-17",
+        "deployed_commit": "fd1c639",
+        "deploy_run": "42089613338"
+      },
+      "source_changed_since_deployed_commit": false
+    }
+  ],
+  "live_orphans": [],
+  "retired_entries": [
+    {
+      "retired_at": "2026-12-14",
+      "reason": "OWNER_INSTRUCTION_CANCEL_STUTTGART_ARTICLES_KEEP_VISUALS",
+      "slugs": [
+        "2026-11-03-galatasaray-vs-stuttgart",
+        "2026-11-03-galatasaray-vs-stuttgart-llm",
+        "galatasaray-stuttgart-xg-paradoksu",
+        "gs-stuttgart-batrakov-059"
+      ]
+    }
+  ]
+}

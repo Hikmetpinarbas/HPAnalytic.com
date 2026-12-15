@@ -1,0 +1,593 @@
+{
+  "schema": "hpa.release_allowlist.v1",
+  "files": [
+    {
+      "path": "_headers",
+      "sha256": "4b006188535c162295704de921582cdbb91dbc2552c6f4c816822c8823906ed7"
+    },
+    {
+      "path": "_redirects",
+      "sha256": "ba331ebf7e6521e76c71e8c8b3d0fad756ac1519cdc11ddb517b426384364b38"
+    },
+    {
+      "path": "assets/covers/2002-dunya-kupasi-sans-mi-mekanizma-mi.png",
+      "sha256": "8232559fd49ffdfe117490d416035c9d685b4cc1188fad02e92c00b1077db4d7"
+    },
+    {
+      "path": "assets/covers/2002-dunya-kupasi-sans-mi-mekanizma-mi.svg",
+      "sha256": "d73046d62e7c5a175992b58435a8d2ad44aa311566d58494dc5a821d931f185c"
+    },
+    {
+      "path": "assets/covers/avrupa-ucl.png",
+      "sha256": "20e1aa0e827ee9a45412220b106fc640414ee6f2cd32795285dfe30abcad375a"
+    },
+    {
+      "path": "assets/covers/avrupa-ucl.svg",
+      "sha256": "994e5aa91aa1ebd37f5353c7d8be9e481e50eeb8095aaca129cc8513d25d621a"
+    },
+    {
+      "path": "assets/covers/filenin-sultanlari-anatomi-ve-mekanizma.png",
+      "sha256": "44e61eb498cc1b42092e22918f2868b3b97d663ce2d9f2006564c6ee787074ce"
+    },
+    {
+      "path": "assets/covers/filenin-sultanlari-anatomi-ve-mekanizma.svg",
+      "sha256": "2fcedbae94c8c5905406addb2e02cfcf20e015474bcd72b3ae34215fb85cbff0"
+    },
+    {
+      "path": "assets/covers/kadinlar-futbol.png",
+      "sha256": "c9de0af99c95ddb4c4a23540fbf0073dd69eb752547d75c4e459dcee132f4c9a"
+    },
+    {
+      "path": "assets/covers/kadinlar-futbol.svg",
+      "sha256": "85221541627ce642190abd47e038c16f1948726eb63b52c1f24d1ea0e34493ba"
+    },
+    {
+      "path": "assets/covers/leicester-city-verinin-isyani.png",
+      "sha256": "4546d4a8ea7833caac25497faa668d301a931471a649466eea6f81ba8538aaa5"
+    },
+    {
+      "path": "assets/covers/leicester-city-verinin-isyani.svg",
+      "sha256": "207015b945134bc6d7b5b5bbbd23ecf70fed06460a1fbd831c6cddb6c550ba3f"
+    },
+    {
+      "path": "assets/covers/super-lig.png",
+      "sha256": "fb72722d671bcd017fdf76d7fca5ec8e24c944d6dc1ba63cd220ecd5c8f74db1"
+    },
+    {
+      "path": "assets/covers/super-lig.svg",
+      "sha256": "59efdddf8b4224e659ed1d9e70f839d1ef384f5819538f5b9fd1961915281678"
+    },
+    {
+      "path": "assets/css/article-reading.css",
+      "sha256": "6459c02f94c6ac89cb4293933ee06321e6791514f9a286b36e3f67e67209975e"
+    },
+    {
+      "path": "assets/data/advanced_metrics.json",
+      "sha256": "3524cb5b62db9f7b3098d9f890e97a95bb70f3d8998f598a2cd3d8e1b6bd45e5"
+    },
+    {
+      "path": "assets/data/articles.json",
+      "sha256": "92c70850c8278249ba9e27cd0d1c0c6b0d0876e1246dbe2c106052833cfcea2b"
+    },
+    {
+      "path": "assets/data/carriers_rising.json",
+      "sha256": "db0a3e3f7e7133ec3ea55124f68ba829ca7898a10ae800321ddc4d89dfcfad1f"
+    },
+    {
+      "path": "assets/data/hub/bundesliga.json",
+      "sha256": "3c969cdbf7b07cd785a8d7852539811438bb248a4353938b845b39a2c33f0b86"
+    },
+    {
+      "path": "assets/data/hub/champions-league.json",
+      "sha256": "06800eec17a07b22df7165b5253cf1be7d5241d241a035941f6c3d584e17bf36"
+    },
+    {
+      "path": "assets/data/hub/conference-league.json",
+      "sha256": "ae16c5f5da96b90c1b3e2e068aa5ad2cf9d28934fd2505f13f0ce32075a0eb74"
+    },
+    {
+      "path": "assets/data/hub/europa-league.json",
+      "sha256": "95e516fd1c27d956e1e4fdaf3db218d470999b46d005cdc596118ea6d76e07b4"
+    },
+    {
+      "path": "assets/data/hub/fixtures/bundesliga.json",
+      "sha256": "14efa28fc51a8e7c5b3f2df8f20cd56869dbd9b2603b116452fc3b1391a8e7d8"
+    },
+    {
+      "path": "assets/data/hub/fixtures/champions-league.json",
+      "sha256": "cea61b00214fd65ecc11ffe6253471d496418ecc9b3c5729d698674bb01783fd"
+    },
+    {
+      "path": "assets/data/hub/fixtures/conference-league.json",
+      "sha256": "be6223b33af06351542df19c8c4a6b56c7537650ff0e4d0fa91475e807e08984"
+    },
+    {
+      "path": "assets/data/hub/fixtures/europa-league.json",
+      "sha256": "d51dc0f0e6afc5d02e21a28e6c277827b8a91d40d80c34a5b3d4e5c4585a7c96"
+    },
+    {
+      "path": "assets/data/hub/fixtures/la-liga.json",
+      "sha256": "b7b0d32ada8a73214c681f62db22a87ef8e74a39ce8f5c6eaf29edff921039b0"
+    },
+    {
+      "path": "assets/data/hub/fixtures/ligue-1.json",
+      "sha256": "b9f11f6627840e8049e2bcf3f26cb499a89e3a2c707ab9657d31d0efd70eb89e"
+    },
+    {
+      "path": "assets/data/hub/fixtures/premier-league.json",
+      "sha256": "9039d504cdbc10577823fcf9c3854e795da0b9a108ab7ff5570457b867eadc49"
+    },
+    {
+      "path": "assets/data/hub/fixtures/serie-a.json",
+      "sha256": "7889e5c55d2fa178674a5e785d9d279d8af6675f0ebe3b6eaa2b5cda3de4c47f"
+    },
+    {
+      "path": "assets/data/hub/fixtures/super-lig.json",
+      "sha256": "9ae2d7799e5d10c8745e065dc574e005e343337e6a2de5a8c0b9e802f09e036c"
+    },
+    {
+      "path": "assets/data/hub/la-liga.json",
+      "sha256": "02bf52e238054c94380f9feda87141e151cf1d0effc287716e9d6fd3c2867a40"
+    },
+    {
+      "path": "assets/data/hub/ligue-1.json",
+      "sha256": "ccf4d9bbcd6faa58f1085900fafbf097e7e81d4eac0dfd15a263cd75b64cf343"
+    },
+    {
+      "path": "assets/data/hub/premier-league.json",
+      "sha256": "31e18d5f74d1a6a09d336d9102a9c0cb251efa8995d41fb5fbba122cffe022f4"
+    },
+    {
+      "path": "assets/data/hub/serie-a.json",
+      "sha256": "f45864b4bc1600708122f4393f951117049152e696302dcb0f7b4e84e7be3c78"
+    },
+    {
+      "path": "assets/data/hub/super-lig.json",
+      "sha256": "8a476985db17dc42b25e6553ac03ff17ed7ded74be64630a6fcfab2fdf5f3e09"
+    },
+    {
+      "path": "assets/data/matches.json",
+      "sha256": "fe5484f8ab891a256718965d50a22afbcb9a17fa98738dfc9bbcba07f8278d11"
+    },
+    {
+      "path": "assets/data/players.json",
+      "sha256": "f7552cb5550217cb7f02acb99d136273913d9909cd6d86dbf0a101f95f95d2b2"
+    },
+    {
+      "path": "assets/data/public-metric-dictionary.json",
+      "sha256": "a2a52070c6d732c247773f265dc0f1770377abb89f425c0fe9db1f6608ce4e2d"
+    },
+    {
+      "path": "assets/data/radar_data.json",
+      "sha256": "da53047fd3440847c117b95b3a26b91e597d8dc90def041e9a00aa02cf4f0999"
+    },
+    {
+      "path": "assets/data/rankings.json",
+      "sha256": "85d07b54ff86fb829afc9095d323f488f5e6873d3d7889bbdcde3cbc089b6675"
+    },
+    {
+      "path": "assets/data/sl_advanced.json",
+      "sha256": "71b54336c4306bd3012229c0c616faceaa2f8affb6bbf0bc60811028e05c4380"
+    },
+    {
+      "path": "assets/data/sl_rankings.json",
+      "sha256": "1ddced39f030932b1376ca9e3cb4c43c69eccbf9d1d38ba6af956780f3e86ba0"
+    },
+    {
+      "path": "assets/data/sl_standouts.json",
+      "sha256": "789951464d556ec14cf32aaff358a1572186a07364992ae4c30bb992d5b94234"
+    },
+    {
+      "path": "assets/data/sl_team_rankings.json",
+      "sha256": "36e1499d6c3a935b5f4d15302a558fdf3372b45728bde84e968168dfd86bd667"
+    },
+    {
+      "path": "assets/data/sl_teams.json",
+      "sha256": "166f0116c38883e11fb128acba0cfdc925865fce940e71a31c8259e6521a1d9c"
+    },
+    {
+      "path": "assets/data/spotlight.json",
+      "sha256": "87f95a4bc382e90edf05acb1226a2f083d372bf934a9044ec4423ad354cde0fd"
+    },
+    {
+      "path": "assets/data/standouts.json",
+      "sha256": "424f76c3e014186ef2453df6c4f0dc546f27ebf2b4238b735873db6779aa399e"
+    },
+    {
+      "path": "assets/data/team_highlights.json",
+      "sha256": "201b5f99f6684dec2272848bfadf6a10dfb01088d4ba063e3c495ccbe99bb25c"
+    },
+    {
+      "path": "assets/data/teams.json",
+      "sha256": "3b576bd5a7a753fd5266585ca180b2701b9616d5774480475a64b54e7f4328bb"
+    },
+    {
+      "path": "assets/data/transfermarkt/basaksehir.json",
+      "sha256": "3b5174d97035c7724a12a17ca1af1927524fe51b322a9abed9dfa7f99a62ab68"
+    },
+    {
+      "path": "assets/data/transfermarkt/besiktas.json",
+      "sha256": "d9d37b70fbe97e794340c4cfe53d14b632c690b7f1fe061a15436c0a7dc79179"
+    },
+    {
+      "path": "assets/data/transfermarkt/fenerbahce.json",
+      "sha256": "85e89fea9d6ddb0aa96a2350c4037f674461d67bbb4bed23253bc9c0499b2e29"
+    },
+    {
+      "path": "assets/data/transfermarkt/galatasaray.json",
+      "sha256": "1c6bc74d774870d39cc57148cd69d0b669a0d39aae5e537ff3b37ece4e7f8d0c"
+    },
+    {
+      "path": "assets/data/transfermarkt/trabzonspor.json",
+      "sha256": "040148dc7c0510da50c8f81efc6ec050392959b8814318ad03234679d804711f"
+    },
+    {
+      "path": "assets/hazine-manifest.json",
+      "sha256": "6d49af161e2b15145060584aff9d0cf44dc43ec25c807c466c8e2354c5af502e"
+    },
+    {
+      "path": "assets/heritage/jersey-mount.js",
+      "sha256": "f7e1c639d36dffe8f02d1cbc1587bc5ce86432c6e9b7879d4a53ae5aeb28d7d5"
+    },
+    {
+      "path": "assets/heritage/jersey.js",
+      "sha256": "d6e6807a01d40a667e4d2de5c3916610cf69db473b39213d1aaa7b9b6c18547f"
+    },
+    {
+      "path": "assets/hpa-editorial.css",
+      "sha256": "4668c3b0f21caf028fae9465829d2e7f24a0517367b000173a4ce8bdc14566c3"
+    },
+    {
+      "path": "assets/hpa-editorial.js",
+      "sha256": "2f2503164244d6f737a39505fd4738208e2cdad84c3bdaebb188b36598af0a3e"
+    },
+    {
+      "path": "assets/icons/hpa/bootstrap.svg",
+      "sha256": "408af61c0c8498034e95355146a17afd3a3881009ec7effad6b05bfcb9cfee76"
+    },
+    {
+      "path": "assets/icons/hpa/chart-layers.svg",
+      "sha256": "566c9dc575e59bcd1bec5439bebf9fee049c31570e3176fd62a88f6faf60fce8"
+    },
+    {
+      "path": "assets/icons/hpa/correlation.svg",
+      "sha256": "8370b624eb08d328302a3cf61916d63b61f3e2e3516a279961e4daba9c0a6f60"
+    },
+    {
+      "path": "assets/icons/hpa/counter-evidence.svg",
+      "sha256": "be1e5cd96ed2e0de5aaba4de26c6ba18b1a27d8b8f54e9d53f1eb7db890a8114"
+    },
+    {
+      "path": "assets/icons/hpa/data-source.svg",
+      "sha256": "8a1db27ce20da27989d9eb983058cb118ddc86b46fee617f20b5e4d5121e445c"
+    },
+    {
+      "path": "assets/icons/hpa/denominator.svg",
+      "sha256": "1f799bdf6ff2b155c2f6da3f5c2f6e7be00ddecd102bb9af2057519e638eeba1"
+    },
+    {
+      "path": "assets/icons/hpa/editorial.svg",
+      "sha256": "036a68a24446dca212141a536fd09902033898511424e7a707beae559be83f38"
+    },
+    {
+      "path": "assets/icons/hpa/entropy.svg",
+      "sha256": "a5030cbe0718e94b138276677dc4ea9acfe1201ff415eee9fd559f0598af0ba2"
+    },
+    {
+      "path": "assets/icons/hpa/europe.svg",
+      "sha256": "34e64944380f6642edb9d18bb05ed5ed87a4b56fcb825c15da65ae2e490d039d"
+    },
+    {
+      "path": "assets/icons/hpa/field-glyph.svg",
+      "sha256": "7fa68b04d6fce1a19f40b78e7e938d2c804d9013de2f845c95e634e900854efe"
+    },
+    {
+      "path": "assets/icons/hpa/field.svg",
+      "sha256": "cf4a34c4229a51055725359105155a796f9a036a144d6bf8f1e50e1dcd8c25a0"
+    },
+    {
+      "path": "assets/icons/hpa/fitness.svg",
+      "sha256": "33ae43142f09ba1d1f2e3f4a3738c2ff73c6089f64c1362837fd573cb023aad9"
+    },
+    {
+      "path": "assets/icons/hpa/hpa-home.svg",
+      "sha256": "0149945e3399f8efa1602121150dc8e591502f27ac4e4027d5dc1b60f54c7ad7"
+    },
+    {
+      "path": "assets/icons/hpa/hpa-menu.svg",
+      "sha256": "2b4a6924d19300c783679c182118b079a0036206dcbb66b81c683ab5f0afb95e"
+    },
+    {
+      "path": "assets/icons/hpa/hpa-person.svg",
+      "sha256": "a20872ae1821132e55d8afad9f31bec3e32aff7df2116a5284b58d3390ea596d"
+    },
+    {
+      "path": "assets/icons/hpa/hpa-search.svg",
+      "sha256": "3ee8800db7763e8dbadadc165b47b246643ac747810876dbdeb2c149f23141e7"
+    },
+    {
+      "path": "assets/icons/hpa/hpa-theme.svg",
+      "sha256": "27172f82c9397ef770b2eebb9a2160279bc726d476f4025ee03246d25389854c"
+    },
+    {
+      "path": "assets/icons/hpa/missing-data.svg",
+      "sha256": "a991ba951b6907a01bf65cdbad3e77913ec00fd0185f5017716ba2439a97a064"
+    },
+    {
+      "path": "assets/icons/hpa/model-estimate.svg",
+      "sha256": "b81358f7b72443837780d7d69d13729522066e61a5fe6516c06911ff072dc6dd"
+    },
+    {
+      "path": "assets/icons/hpa/normalization.svg",
+      "sha256": "dd46f389c9cf2fdf8a20e63e014d0cfbcdf182d36f9afbb7cf983370e0e45e0b"
+    },
+    {
+      "path": "assets/icons/hpa/pass.svg",
+      "sha256": "06b9a67a4a2add8064086585b3e043b237c7f3ff1102807730269a7d5dac7042"
+    },
+    {
+      "path": "assets/icons/hpa/physical-load.svg",
+      "sha256": "7cad69e9437e0a949e2078af7bcc5182cde784ccb4518589a64e62afd1b2be60"
+    },
+    {
+      "path": "assets/icons/hpa/portrait.svg",
+      "sha256": "5743d0f647ced7d3594758680f6233eecebaa6c443cfdeb33ee623ef5db98ab4"
+    },
+    {
+      "path": "assets/icons/hpa/press.svg",
+      "sha256": "e9e0b692afa48df6579bb3f15828cfbd2bed8d88e12fad5b60a17a246fdd16dc"
+    },
+    {
+      "path": "assets/icons/hpa/probability.svg",
+      "sha256": "0ae29cc776d4f550fde8273ba7648c9609f4c784ad370cc9617712b0700b54ea"
+    },
+    {
+      "path": "assets/icons/hpa/progression.svg",
+      "sha256": "4a186cacd89a4ac6f2555d1755ac002117bf0fd29886413fdc0b0f78ab257c1c"
+    },
+    {
+      "path": "assets/icons/hpa/recovery.svg",
+      "sha256": "26f69bc227b1dfaa0b910e9327309c3fe0ced37c39f05b31c4caa7252100bfdc"
+    },
+    {
+      "path": "assets/icons/hpa/relation.svg",
+      "sha256": "b00b8df0509c28ceb2e8d5def41fa5d715592d0a604da610f1fcee524709c19b"
+    },
+    {
+      "path": "assets/icons/hpa/revision-sprite.svg",
+      "sha256": "1df96c433c6f31b0aa257bd1d8c360f1e6c4edb3642c8efbdc3c68068d40523d"
+    },
+    {
+      "path": "assets/icons/hpa/sample.svg",
+      "sha256": "668fba4eeaf62e3043d99fe48bc5ad86132d04c37d268cef3b810ef478876422"
+    },
+    {
+      "path": "assets/icons/hpa/science.svg",
+      "sha256": "7c07ebbad91b6c147fe918b33cc020f4ee17758a2c8ac352c4ac75ae97cdedec"
+    },
+    {
+      "path": "assets/icons/hpa/semantic-icons.json",
+      "sha256": "0c9644260d449983168f5c2c054964df4f0541839fcc9b974631c736a17ff472"
+    },
+    {
+      "path": "assets/icons/hpa/shot.svg",
+      "sha256": "ecda817077507f475da369df208c39050077304b0f20d2d740c0d20280e7af3b"
+    },
+    {
+      "path": "assets/icons/hpa/source-chain.svg",
+      "sha256": "c314fbefda6321ec0b8c38c3c74451a093e4b5948419ee95219134e33761f19e"
+    },
+    {
+      "path": "assets/icons/hpa/spatial-density.svg",
+      "sha256": "38cc08c9511608a078601f759ff3a64946f6f792effbff1ca295c8573b475614"
+    },
+    {
+      "path": "assets/icons/hpa/time-window.svg",
+      "sha256": "923920d3ceec819da42a503d392c810759df9c21ea6464aeb83de8a769fe0b0d"
+    },
+    {
+      "path": "assets/icons/hpa/transition-play.svg",
+      "sha256": "3f004f538d9d109e22ccf6b8deb56dba36b8345f49276f10c63eccda49697889"
+    },
+    {
+      "path": "assets/icons/hpa/uncertainty.svg",
+      "sha256": "66cf191e70f2f32f809a3a4e767a7439f22844918b37bad198483f4dd2c669d6"
+    },
+    {
+      "path": "assets/images/portraits/lobanovskyi-1.jpg",
+      "sha256": "94ed108e89a95f61af8c03a2ee8719801e440d2bbd9528e723ab2392bfab8cb3"
+    },
+    {
+      "path": "assets/images/portraits/lobanovskyi-2.jpg",
+      "sha256": "cdac79e64dd5caf5d5c8db7f5c2101623725974bd9d8629fb2ac0c87fefc490e"
+    },
+    {
+      "path": "assets/images/portraits/lobanovskyi-3.jpg",
+      "sha256": "33e4672d3ae0d13c73b7d3f9f225c3aecabf49d3890f3b83bc4f597d7d1d3a91"
+    },
+    {
+      "path": "assets/images/portraits/lobanovskyi-4.jpg",
+      "sha256": "a626cfd35f4eb5a33293c188e289d9dabee01b958432b91b4ebbcdc6d8a365bb"
+    },
+    {
+      "path": "assets/images/portraits/vosse-1.jpg",
+      "sha256": "bca228dc722380dc8bbb5a06aa9c87119a2f647e70062f4c08e3b94151272b6c"
+    },
+    {
+      "path": "assets/images/portraits/vosse-2.jpg",
+      "sha256": "df4f0ca7aefefcae76487bb8eac8da5406fe3fe5a3ac4bbfca97bebdba01d4b7"
+    },
+    {
+      "path": "assets/images/portraits/vosse-3.jpg",
+      "sha256": "b01a3a230edefc878dd98bc7be3a5be4f29adb7043fb791b11de154095d7cab9"
+    },
+    {
+      "path": "assets/images/sources/lobanovskyi-2.jpg",
+      "sha256": "cdac79e64dd5caf5d5c8db7f5c2101623725974bd9d8629fb2ac0c87fefc490e"
+    },
+    {
+      "path": "assets/images/sources/lobanovskyi-group.jpg",
+      "sha256": "a626cfd35f4eb5a33293c188e289d9dabee01b958432b91b4ebbcdc6d8a365bb"
+    },
+    {
+      "path": "assets/images/sources/lobanovskyi-pointing.jpg",
+      "sha256": "33e4672d3ae0d13c73b7d3f9f225c3aecabf49d3890f3b83bc4f597d7d1d3a91"
+    },
+    {
+      "path": "assets/images/sources/lobanovskyi.jpg",
+      "sha256": "94ed108e89a95f61af8c03a2ee8719801e440d2bbd9528e723ab2392bfab8cb3"
+    },
+    {
+      "path": "assets/images/sources/vosse-1.jpg",
+      "sha256": "129a5574d09ff4dad51e84a1a8844f9488166be8aeb2eaddada17906a4b8fb93"
+    },
+    {
+      "path": "assets/images/sources/vosse-2.jpg",
+      "sha256": "a626cfd35f4eb5a33293c188e289d9dabee01b958432b91b4ebbcdc6d8a365bb"
+    },
+    {
+      "path": "assets/images/sources/vosse-3.jpg",
+      "sha256": "bca228dc722380dc8bbb5a06aa9c87119a2f647e70062f4c08e3b94151272b6c"
+    },
+    {
+      "path": "assets/images/sources/vosse-black.jpg",
+      "sha256": "bca228dc722380dc8bbb5a06aa9c87119a2f647e70062f4c08e3b94151272b6c"
+    },
+    {
+      "path": "assets/images/sources/vosse-red.jpg",
+      "sha256": "b01a3a230edefc878dd98bc7be3a5be4f29adb7043fb791b11de154095d7cab9"
+    },
+    {
+      "path": "assets/images/sources/vosse-telescope.jpg",
+      "sha256": "df4f0ca7aefefcae76487bb8eac8da5406fe3fe5a3ac4bbfca97bebdba01d4b7"
+    },
+    {
+      "path": "assets/index-B7GDTDHp.css",
+      "sha256": "f41445816bc5d00ee4c9300c7f5663903feb9f3393a9ac4886e4355f60238765"
+    },
+    {
+      "path": "assets/index-DmOwtbKF.js",
+      "sha256": "80604f37fd2dd300df8a126fa6115bb17783d5a961cea10e0e42661ea3a18694"
+    },
+    {
+      "path": "assets/js/article-viz.js",
+      "sha256": "cb90792530ca57456e1cec8380546484213ab4d187e140168296157c5271efeb"
+    },
+    {
+      "path": "assets/js/pitch-layers-view.js",
+      "sha256": "4714e307c95ad39e2655429126220603e2d5c2d1fcb72c49223ae81288253276"
+    },
+    {
+      "path": "carousel.js",
+      "sha256": "4996b2cc742c8676f8b07b7b62214d2fbacccbdf464768b82cc3f5435da18dcd"
+    },
+    {
+      "path": "design/tokens.css",
+      "sha256": "ab6738722f81ad13d46d4584a1c2d393d57fb31364dcf875847b4d40f21f2890"
+    },
+    {
+      "path": "extras.js",
+      "sha256": "e51333cc24c4dfe81433a3bbb020dd9d363b7fd14949324856380dfe88b5fdb4"
+    },
+    {
+      "path": "extras2.js",
+      "sha256": "3b138628e313bc8206eb0eac8d7630245570687682dffc9e14d1955b1a67e767"
+    },
+    {
+      "path": "favicon.ico",
+      "sha256": "15cc728db50f170319846d4cbcc6c12601a5ea40ee8d08cea9d0a83c9efe1d32"
+    },
+    {
+      "path": "feed.xml",
+      "sha256": "35b67520b5b2960f3353867b63671364e993bad38701fcdc15e807c7eb243e40"
+    },
+    {
+      "path": "gsap-micro.js",
+      "sha256": "dc043f19c75d416a6324d5ce4c9709fe81c21620958dc4e5fc94797d8de04d2d"
+    },
+    {
+      "path": "index.html",
+      "sha256": "975960a37dbc2eb919a6452ca37577230f65679828d7001165f5b99d897cee9a"
+    },
+    {
+      "path": "lab/arsiv.html",
+      "sha256": "fdd0309267518045cd9b1b428fbbf60be27131e332617e47fb4d2b1492666a13"
+    },
+    {
+      "path": "lab/index.html",
+      "sha256": "17ce33132e2668231053c341c56d378acaa7f1a2b9cc4f03a261b36e3a518a38"
+    },
+    {
+      "path": "lab/manifesto.html",
+      "sha256": "992598d32d6bf7045306950a2c742464dbb2b6adfb3f953b9970ab9f8195224f"
+    },
+    {
+      "path": "lab/veri-sozlugu.html",
+      "sha256": "04deaa64d68885cc250ee21fe61e5d1ca5b054267f6a8ab88fb01391de7c97bb"
+    },
+    {
+      "path": "page-transition.js",
+      "sha256": "c1af7aa72119071bd5213486b332375719eeb9e34d1ff9f7638bd9ae3d6a5d38"
+    },
+    {
+      "path": "progress-indicator.js",
+      "sha256": "4705ebccbe14c5e9838be62fa64e95f44308ca00c4d9a07fb237f18b890807db"
+    },
+    {
+      "path": "reveal.js",
+      "sha256": "be8137a80aba555dd54fa8f5711d841099364d67e3ddceb6e8920f3450c877c6"
+    },
+    {
+      "path": "robots.txt",
+      "sha256": "f4c9d26265d2d081e3a516651f2425ac1e9f6d61714626cdb97d81d0b48a9107"
+    },
+    {
+      "path": "scroll-build.js",
+      "sha256": "89f191c13de6d65386a6f111cbcb65942abaa8ec7b91e156cf816372d181b5c2"
+    },
+    {
+      "path": "search-index.json",
+      "sha256": "1b8c8affe51cd2193b5aa79532f4d8d1355366944ac06cb1b07b5505571c61b4"
+    },
+    {
+      "path": "sitemap.xml",
+      "sha256": "519baddd45928fbda5954e095f83c7c60c890178750ca46e8c95ed401fdf6aee"
+    },
+    {
+      "path": "yazi/2002-dunya-kupasi-sans-mi-mekanizma-mi.html",
+      "sha256": "7908528d3d8a6842977ec9054d5a72262960fac97bc759958ba089e8718bf2fb"
+    },
+    {
+      "path": "yazi/articles-matematik-yalan-soylemeyi-bilmez.html",
+      "sha256": "8ae751310ec5258bf613d47c8796a27ce24866cceb209c4aabda780a26411e68"
+    },
+    {
+      "path": "yazi/articles-valeriy-lobanovskyi-takimin-zekasini-tasarlamak.html",
+      "sha256": "08a513912ccac837a33dcc8c5395b6070c1b9826e6e2d0fa64a28fa0a17785d0"
+    },
+    {
+      "path": "yazi/avrupa-sampiyonlar-liginde-taktiksel-evrim.html",
+      "sha256": "069188fe74b1d83e8f9bbcd3a0fb4bb4da6cf11520174417c673c6f3f485db39"
+    },
+    {
+      "path": "yazi/filenin-sultanlari-anatomi-ve-mekanizma.html",
+      "sha256": "fbffc456f9075aac95f8345aea7626ea40c7fbd7f1716ff740b136cff9366006"
+    },
+    {
+      "path": "yazi/kadinlar-futbolun-anatomik-ve-taktiksel-evrimi.html",
+      "sha256": "2d47909b12e2cb85080150bfb2ea5783ad4f2032f6465f01a99ae07180fe3825"
+    },
+    {
+      "path": "yazi/leicester-city-verinin-isyani.html",
+      "sha256": "a7fda05211103735032f35dc7820f0138396d7f526455efcb2c1f0f28054eaa0"
+    },
+    {
+      "path": "yazi/portraits-vosse-de-boode.html",
+      "sha256": "aaf24c4517bfbcbce2130fba5e2f6eee57d7708d7c35dd770206b8a213cfd72e"
+    },
+    {
+      "path": "yazi/super-lig-turk-futbolunun-veri-devrimi.html",
+      "sha256": "0950b0ffea5c7bc6dc0d055a7e355072a755971a08043acc3908bcd14c25137c"
+    }
+  ]
+}

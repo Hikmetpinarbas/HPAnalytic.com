@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "team": "trabzonspor",
+    "team_id": 449,
+    "updated_at": "2026-11-10T17:11:49.990768",
+    "source": "Transfermarkt"
+  },
+  "players": [
+    {
+      "id": 929090,
+      "name": "Franculino",
+      "market_value": 22000000,
+      "market_value_str": "€22.00M"
+    },
+    {
+      "id": 985825,
+      "name": "Chibuike Nwaiwu",
+      "market_value": 18000000,
+      "market_value_str": "€18.00M"
+    },
+    {
+      "id": 148455,
+      "name": "Mohamed Salah",
+      "market_value": 17000000,
+      "market_value_str": "€17.00M"
+    },
+    {
+      "id": 514887,
+      "name": "Aral Şimşir",
+      "market_value": 15000000,
+      "market_value_str": "€15.00M"
+    },
+    {
+      "id": 1072017,
+      "name": "Wagner Pina",
+      "market_value": 12000000,
+      "market_value_str": "€12.00M"
+    },
+    {
+      "id": 671669,
+      "name": "Noah Saviolo",
+      "market_value": 12000000,
+      "market_value_str": "€12.00M"
+    },
+    {
+      "id": 583917,
+      "name": "Ernest Muci",
+      "market_value": 11000000,
+      "market_value_str": "€11.00M"
+    },
+    {
+      "id": 665048,
+      "name": "Arseniy Batagov",
+      "market_value": 10000000,
+      "market_value_str": "€10.00M"
+    },
+    {
+      "id": 611855,
+      "name": "Sidny Lopes Cabral",
+      "market_value": 10000000,
+      "market_value_str": "€10.00M"
+    },
+    {
+      "id": 234509,
+      "name": "André Onana",
+      "market_value": 8000000,
+      "market_value_str": "€8.00M"
+    },
+    {
+      "id": 225693,
+      "name": "Fabinho",
+      "market_value": 8000000,
+      "market_value_str": "€8.00M"
+    },
+    {
+      "id": 674241,
+      "name": "Tim Jabol-Folcarelli",
+      "market_value": 7000000,
+      "market_value_str": "€7.00M"
+    },
+    {
+      "id": 272855,
+      "name": "Paul Onuachu",
+      "market_value": 6000000,
+      "market_value_str": "€6.00M"
+    },
+    {
+      "id": 395234,
+      "name": "Batista Mendy",
+      "market_value": 5000000,
+      "market_value_str": "€5.00M"
+    },
+    {
+      "id": 390379,
+      "name": "Mustafa Eskihellaç",
+      "market_value": 4000000,
+      "market_value_str": "€4.00M"
+    },
+    {
+      "id": 783094,
+      "name": "Benjamin Bouchouari",
+      "market_value": 3500000,
+      "market_value_str": "€3.50M"
+    },
+    {
+      "id": 615350,
+      "name": "Cenk Özkacar",
+      "market_value": 3000000,
+      "market_value_str": "€3.00M"
+    },
+    {
+      "id": 892611,
+      "name": "Ali Habeşoğlu",
+      "market_value": 2200000,
+      "market_value_str": "€2.20M"
+    },
+    {
+      "id": 207877,
+      "name": "Ruslan Malinovskyi",
+      "market_value": 2000000,
+      "market_value_str": "€2.00M"
+    },
+    {
+      "id": 743376,
+      "name": "Cihan Çanak",
+      "market_value": 1800000,
+      "market_value_str": "€1.80M"
+    }
+  ]
+}
